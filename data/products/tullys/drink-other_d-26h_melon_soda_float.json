@@ -40,7 +40,7 @@
  "stores_note": "店舗により取り扱いや価格が異なる場合があります",
  "official_url": "https://www.tullys.co.jp/menu/drink/other_d/26h_melon_soda_float.html",
  "first_seen_at": "2026-11-22T22:53:40+09:00",
- "last_seen_at": "2026-11-28",
+ "last_seen_at": "2026-11-29",
  "status": "on_sale",
  "ended_observed_at": null,
  "missed_runs": 0,
@@ -54,6 +54,6 @@
  "source_list": [
   "www.tullys.co.jp/menu/seasonal_lineup/"
  ],
- "detail_checked_at": "2026-11-22",
+ "detail_checked_at": "2026-11-29",
  "nutrition_label": "COLD Grande"
 }
