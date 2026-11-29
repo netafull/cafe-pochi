@@ -70,6 +70,40 @@
     "title": "ドトールコーヒー、値上げへ"
    }
   ],
+  "excelsior": [
+   {
+    "date": "2019-04-22T08:00:00",
+    "id": 60424,
+    "link": "https://netaful.jp/smartphone-pay/060424.html",
+    "product_name": "dポイント",
+    "thumb": {
+     "height": 136,
+     "url": "https://netaful.jp/wp-content/uploads/2019/04/slproImg_201904220858120-1-300x136.jpg",
+     "width": 300
+    },
+    "title": "「dポイント」ドトール／エクセルシオールで利用可能に（2019年6月3日から）"
+   },
+   {
+    "date": "2008-10-03T13:29:32",
+    "id": 27605,
+    "link": "https://netaful.jp/eat/027605.html",
+    "product_name": "ティラミスラテ",
+    "thumb": {
+     "height": 225,
+     "url": "https://netaful.jp/wp-content/uploads/2008/10/cafe_R0017400-1-300x225.jpg",
+     "width": 300
+    },
+    "title": "エクセルシオールカフェで「ティラミスラテ」"
+   },
+   {
+    "date": "2008-03-03T06:20:40",
+    "id": 24635,
+    "link": "https://netaful.jp/eat/024635.html",
+    "product_name": "エクセルシオール・カフェ",
+    "thumb": null,
+    "title": "「エクセルシオール・カフェ」ドリンクを値上げ"
+   }
+  ],
   "komeda": [
    {
     "date": "2024-01-17T12:00:00",
@@ -154,6 +188,20 @@
      "width": 300
     },
     "title": "スタバはないがスナバはあるでお馴染みの鳥取県にあのカフェが！「コメダ珈琲店」出店！！"
+   }
+  ],
+  "saintmarc": [
+   {
+    "date": "2014-02-24T14:00:00",
+    "id": 45961,
+    "link": "https://netaful.jp/fast-food/045961.html",
+    "product_name": "ベトナム珈琲",
+    "thumb": {
+     "height": 225,
+     "url": "https://netaful.jp/wp-content/uploads/2014/02/caffe-7835-1-300x225.jpg",
+     "width": 300
+    },
+    "title": "「ベトナム珈琲」サンマルクカフェで飲んだ"
    }
   ],
   "starbucks": [
@@ -1121,15 +1169,7 @@
    }
   ]
  },
- "errors": [
-  "starbucks tag=1062 page=1: JSON解析失敗 Expecting value [13878バイト, text/html, 先頭: '<!DOCTYPE html> <html lang=\"en\"> <head>   <meta charset=\"utf8\">   <meta name=\"viewport\" content=\"width=device-width,init']: line 1 column 1 (char 0)",
-  "starbucks tag=1062 page=1: JSON解析失敗 Expecting value [14057バイト, text/html, 先頭: '<!DOCTYPE html> <html lang=\"en\"> <head>   <meta charset=\"utf8\">   <meta name=\"viewport\" content=\"width=device-width,init']: line 1 column 1 (char 0)",
-  "tullys tag=None page=1: JSON解析失敗 Expecting value [14013バイト, text/html, 先頭: '<!DOCTYPE html> <html lang=\"en\"> <head>   <meta charset=\"utf8\">   <meta name=\"viewport\" content=\"width=device-width,init']: line 1 column 1 (char 0)",
-  "komeda tag=None page=1: JSON解析失敗 Expecting value [13947バイト, text/html, 先頭: '<!DOCTYPE html> <html lang=\"en\"> <head>   <meta charset=\"utf8\">   <meta name=\"viewport\" content=\"width=device-width,init']: line 1 column 1 (char 0)",
-  "doutor tag=None page=1: JSON解析失敗 Expecting value [14038バイト, text/html, 先頭: '<!DOCTYPE html> <html lang=\"en\"> <head>   <meta charset=\"utf8\">   <meta name=\"viewport\" content=\"width=device-width,init']: line 1 column 1 (char 0)",
-  "saintmarc tag=None page=1: JSON解析失敗 Expecting value [14079バイト, text/html, 先頭: '<!DOCTYPE html> <html lang=\"en\"> <head>   <meta charset=\"utf8\">   <meta name=\"viewport\" content=\"width=device-width,init']: line 1 column 1 (char 0)",
-  "excelsior tag=None page=1: JSON解析失敗 Expecting value [14108バイト, text/html, 先頭: '<!DOCTYPE html> <html lang=\"en\"> <head>   <meta charset=\"utf8\">   <meta name=\"viewport\" content=\"width=device-width,init']: line 1 column 1 (char 0)"
- ],
- "fetched_at": "2026-11-29T07:21:53+09:00",
+ "errors": [],
+ "fetched_at": "2026-11-30T07:07:28+09:00",
  "matches": {}
 }
