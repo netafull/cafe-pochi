@@ -1,4 +1,10 @@
 {
+ "_health": {
+  "tullys": {
+   "days": 1,
+   "last_date": "2026-12-02"
+  }
+ },
  "doutor": {},
  "excelsior": {},
  "komeda": {},
