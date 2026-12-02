@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://cafe.netaful.jp/</loc><lastmod>2026-12-02</lastmod></url>
+<url><loc>https://cafe.netaful.jp/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://cafe.netaful.jp/archive/</loc><lastmod>2026-11-27</lastmod></url>
-<url><loc>https://cafe.netaful.jp/chains/</loc><lastmod>2026-12-02</lastmod></url>
+<url><loc>https://cafe.netaful.jp/chains/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://cafe.netaful.jp/chains/starbucks/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://cafe.netaful.jp/chains/tullys/</loc><lastmod>2026-12-02</lastmod></url>
-<url><loc>https://cafe.netaful.jp/chains/komeda/</loc><lastmod>2026-11-25</lastmod></url>
+<url><loc>https://cafe.netaful.jp/chains/komeda/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://cafe.netaful.jp/chains/doutor/</loc><lastmod>2026-11-27</lastmod></url>
 <url><loc>https://cafe.netaful.jp/chains/saintmarc/</loc><lastmod>2026-11-28</lastmod></url>
-<url><loc>https://cafe.netaful.jp/chains/excelsior/</loc><lastmod>2026-11-28</lastmod></url>
+<url><loc>https://cafe.netaful.jp/chains/excelsior/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://cafe.netaful.jp/archive/2026-09/</loc><lastmod>2026-11-23</lastmod></url>
 <url><loc>https://cafe.netaful.jp/archive/2026-10/</loc><lastmod>2026-11-23</lastmod></url>
 <url><loc>https://cafe.netaful.jp/archive/2026-11/</loc><lastmod>2026-11-27</lastmod></url>
@@ -89,6 +89,13 @@
 <url><loc>https://cafe.netaful.jp/items/komeda-11833.html</loc><lastmod>2026-11-03</lastmod></url>
 <url><loc>https://cafe.netaful.jp/items/komeda-11835.html</loc><lastmod>2026-11-03</lastmod></url>
 <url><loc>https://cafe.netaful.jp/items/komeda-11837.html</loc><lastmod>2026-11-11</lastmod></url>
+<url><loc>https://cafe.netaful.jp/items/komeda-11846.html</loc><lastmod>2026-12-03</lastmod></url>
+<url><loc>https://cafe.netaful.jp/items/komeda-11848.html</loc><lastmod>2026-12-03</lastmod></url>
+<url><loc>https://cafe.netaful.jp/items/komeda-11850.html</loc><lastmod>2026-12-03</lastmod></url>
+<url><loc>https://cafe.netaful.jp/items/komeda-11852.html</loc><lastmod>2026-12-03</lastmod></url>
+<url><loc>https://cafe.netaful.jp/items/komeda-11853.html</loc><lastmod>2026-12-03</lastmod></url>
+<url><loc>https://cafe.netaful.jp/items/komeda-11854.html</loc><lastmod>2026-12-03</lastmod></url>
+<url><loc>https://cafe.netaful.jp/items/komeda-11855.html</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://cafe.netaful.jp/items/komeda-11880.html</loc><lastmod>2026-11-25</lastmod></url>
 <url><loc>https://cafe.netaful.jp/items/doutor-20140818181442.html</loc><lastmod>2026-11-03</lastmod></url>
 <url><loc>https://cafe.netaful.jp/items/doutor-20260908084729.html</loc><lastmod>2026-11-27</lastmod></url>
@@ -124,4 +131,5 @@
 <url><loc>https://cafe.netaful.jp/items/excelsior-20261102160458.html</loc><lastmod>2026-11-28</lastmod></url>
 <url><loc>https://cafe.netaful.jp/items/excelsior-20261102161015.html</loc><lastmod>2026-11-28</lastmod></url>
 <url><loc>https://cafe.netaful.jp/items/excelsior-20261102161152.html</loc><lastmod>2026-11-28</lastmod></url>
+<url><loc>https://cafe.netaful.jp/items/excelsior-20261124123237.html</loc><lastmod>2026-12-03</lastmod></url>
 </urlset>
