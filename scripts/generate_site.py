@@ -6,7 +6,8 @@
 終了した季節限定メニューの開始月別アーカイブで構成する。
 
 4社(スターバックス・タリーズ・コメダ・ドトール)とも規約が複製・転載・引用を禁じているため、
-表示するのは事実(商品名・価格・日付・栄養成分・アレルゲン)と公式ページへのリンクだけ。
+表示するのは事実(商品名・価格・日付・栄養成分)と公式ページへのリンクだけ。
+アレルゲンは収集しても値を表示せず、公式サイトへの案内だけを出す(全ポチ共通の方針)。
 説明文・画像は載せない(保存もしていない)。
 """
 
@@ -1124,32 +1125,21 @@ def _render_nutrition(item: dict) -> str:
 
 
 def render_allergens(item: dict) -> str:
-    a = item.get("allergens")
-    if a is None:
-        src = item.get("allergen_source") or {}
-        if src.get("url"):
-            return ("<p class='note'>アレルギー情報は未取得です。公式サイトでご確認ください："
-                    f"{link_html(src.get('label') or '公式サイト', src['url'])}</p>")
-        return ""
-    contains = a.get("contains") or []
-    text = "、".join(contains) if contains else "公式ページに表示された品目はありません"
-    html_ = f"<p class='tags'><strong>アレルゲン（含む）：</strong>{esc(text)}</p>"
-    partial = a.get("partial") or []
-    if partial:
-        ptxt = "、".join(f"{p['name']}{p['mark']}" for p in partial)
-        html_ += (f"<p class='note'>条件つきの表示（△）：{esc(ptxt)}"
-                  "（公式の凡例：のり・しらすのえび・かに、二枚貝のかにの混入に由来）</p>")
-    if item.get("allergen_note"):
-        html_ += f"<p class='note'>{esc(item['allergen_note'].rstrip('。'))}。</p>"
+    """アレルゲンは値を転記せず、公式サイトへの案内だけを出す(2026-12-04の全ポチ共通方針)。
+
+    誤りが食べた人の体に直結する情報なので、収集(クロール・保存)は続けても表示は公式に委ねる。
+    アレルゲンの出典(allergen_source)があればそのページへ、無ければ文面だけの案内にする。
+    アレルゲン情報そのものが無い商品(サンマルクなど)には何も出さない。
+    """
     src = item.get("allergen_source") or {}
     if src.get("url"):
         vt = src.get("version_text")
-        html_ += ("<p class='note'>最新のアレルギー情報は公式サイトでご確認ください："
-                  + link_html(src.get("label") or "公式サイト", src["url"])
-                  + (f"（{esc(vt)}）" if vt else "") + "</p>")
-    else:
-        html_ += "<p class='note'>最新のアレルギー情報は公式サイトでご確認ください。</p>"
-    return html_
+        return ("<p class='note'>アレルギー情報は公式サイトでご確認ください："
+                + link_html(src.get("label") or "公式サイト", src["url"])
+                + (f"（{esc(vt)}）" if vt else "") + "</p>")
+    if item.get("allergens") is not None or item.get("allergen_note"):
+        return "<p class='note'>アレルギー情報は公式サイトでご確認ください。</p>"
+    return ""
 
 
 def render_price_variants(item: dict) -> str:
@@ -1407,8 +1397,6 @@ def chain_seo(chain: dict, chain_items: list[dict]) -> tuple[str, str]:
         facts.append("価格")
     if any(it.get("nutrition") for it in chain_items):
         facts.append("栄養成分")
-    if any(it.get("allergens") for it in chain_items):
-        facts.append("アレルゲン")
     tail = ("・".join(facts) + "を掲載。") if facts else ""
     head = f"{name}の季節限定メニュー{len(chain_items)}件（販売中{on}件）を発売日順に記録。"
     desc = ""
