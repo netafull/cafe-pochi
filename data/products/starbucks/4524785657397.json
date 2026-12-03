@@ -3,7 +3,7 @@
  "product_id": "4524785657397",
  "name": "ストロベリー ルージュ フラペチーノ® ※12/4発売（12/2JSR会員先行発売）",
  "category": "ビバレッジ",
- "price": null,
+ "price": 790,
  "price_max": null,
  "price_note": null,
  "price_variants": null,
@@ -51,15 +51,20 @@
  },
  "allergen_note": "ミルクは標準(ミルク変更なし)の場合の情報です",
  "limited_kind": "季節のおすすめ",
- "stores_note": null,
+ "stores_note": "スターバックス コーヒー",
  "official_url": "https://menu.starbucks.co.jp/4524785657397",
  "first_seen_at": "2026-12-02T07:05:21+09:00",
- "last_seen_at": "2026-12-03",
+ "last_seen_at": "2026-12-04",
  "status": "on_sale",
  "ended_observed_at": null,
  "missed_runs": 0,
- "price_history": [],
- "launch_search_runs": 2,
+ "price_history": [
+  {
+   "date": "2026-12-04",
+   "price": 790
+  }
+ ],
+ "launch_search_runs": 3,
  "source_list": [
   "menu.starbucks.co.jp/api/v1/list?tag=new",
   "product.starbucks.co.jp/allergy/json/nutritions.json"
