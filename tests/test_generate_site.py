@@ -235,7 +235,8 @@ class TestChainSeo(unittest.TestCase):
         self.assertIn("スターバックスの季節限定メニュー5件（販売中5件）を発売日順に記録。", d)
         self.assertIn("「新作4」「新作3」「新作2」", d)
         self.assertNotIn("新作1", d)
-        self.assertIn("カロリー・価格・栄養成分・アレルゲンを掲載", d)
+        self.assertIn("カロリー・価格・栄養成分を掲載", d)
+        self.assertNotIn("アレルゲン", d)  # アレルゲンは表示しないので説明文にも入れない
         self.assertLessEqual(len(d), 140)
 
     def test_facts_only_what_exists(self):
@@ -419,15 +420,24 @@ class TestItemPage(unittest.TestCase):
         h = g.render_item_page(item(nutrition=None, allergens=None))
         self.assertIn("栄養成分は未取得です", h)
         self.assertIn("https://nutrition.example/", h)
-        self.assertIn("アレルギー情報は未取得です", h)
+        # アレルゲンは未取得でも値があっても、公式への案内だけを出す
+        self.assertIn("アレルギー情報は公式サイトでご確認ください", h)
         self.assertIn("https://allergen.example/", h)
 
-    def test_allergens_contains_none_and_partial(self):
+    def test_allergen_values_are_not_shown(self):
+        # 値(品目・条件つき表示・注記)は転記せず、公式サイトへの案内に替える(2026-12-04の方針)
         h = g.render_item_page(item(allergens={"contains": [], "partial": [], "none_listed": True}))
-        self.assertIn("公式ページに表示された品目はありません", h)
+        self.assertNotIn("公式ページに表示された品目はありません", h)
+        self.assertIn("アレルギー情報は公式サイトでご確認ください", h)
         h = g.render_item_page(item(allergens={"contains": ["卵"], "partial": [{"name": "えび", "mark": "△"}]}))
-        self.assertIn("条件つきの表示（△）：えび△", h)
-        self.assertIn("最新のアレルギー情報は公式サイトでご確認ください", h)
+        self.assertNotIn("アレルゲン（含む）", h)
+        self.assertNotIn("条件つきの表示", h)
+        self.assertNotIn("えび△", h)
+        self.assertIn("アレルギー情報は公式サイトでご確認ください", h)
+        self.assertIn("https://allergen.example/", h)
+        # 既定のフィクスチャ(contains=["乳","小麦"])でも値の見出しは出ない
+        h = g.render_item_page(item())
+        self.assertNotIn("アレルゲン（含む）", h)
 
     def test_price_history_only_when_changed(self):
         self.assertNotIn("価格の履歴", g.render_item_page(item()))
@@ -486,7 +496,7 @@ class TestItemPage(unittest.TestCase):
         # 栄養ページが商品の出典リンクと同じURLなら出さない
         h = g.render_item_page(item(official_url="https://nutrition.example/"))
         self.assertNotIn("栄養成分の出典：", h)
-        self.assertIn("最新のアレルギー情報は公式サイトでご確認ください", h)  # アレルゲンの案内は残す
+        self.assertIn("アレルギー情報は公式サイトでご確認ください", h)  # アレルゲンの案内は残す
         h = g.render_item_page(item(nutrition_note="ミルクは標準の値です"))
         self.assertIn("ミルクは標準の値です。", h)
 
