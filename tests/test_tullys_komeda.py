@@ -190,6 +190,20 @@ class TestKomeda(unittest.TestCase):
             self.assertEqual(prod("komeda", M1)["launch_date"], "2026-10-28")  # 本文の「10月28日（水）より」
             self.assertEqual(prod("komeda", M2)["launch_date"], "2026-10-14")
 
+    def test_planned_end_from_notice(self):
+        # お知らせ本文の終了予定の文が planned_end_text に入る。文が無い商品は None のまま
+        site = komeda_site(notices=S.komeda_notices_json([
+            ("季節のケーキ販売のお知らせ", "2026.10.20",
+             "<div>「テストケーキ」を10月28日（水）より販売いたします。"
+             "※2026年12月下旬頃までの販売予定ですが、季節限定につき各店なくなり次第終了となります。</div>"),
+            ("バーガー販売のお知らせ", "2026.10.06", "<div>「テストバーガー」を10月14日（水）より販売</div>"),
+        ]))
+        with TempData():
+            km(site, D1)
+            self.assertEqual(prod("komeda", M1)["planned_end_text"],
+                             "2026年12月下旬頃までの販売予定ですが、季節限定につき各店なくなり次第終了となります")
+            self.assertIsNone(prod("komeda", M2)["planned_end_text"])
+
     def test_allergy_not_refetched_daily(self):
         site = komeda_site()
         with TempData():

@@ -522,6 +522,25 @@ def parse_komeda_allergy(text: str) -> dict:
     return {"kcal": to_float(d.get("calori")), "contains": contains, "note": note}
 
 
+_KOMEDA_END_RE = re.compile(r"[^。\n]*(?:なくなり次第|無くなり次第)[^。\n]*終了[^。\n]*")
+
+
+def komeda_planned_end(text: str | None) -> str | None:
+    """お知らせ本文の終了予定の文を返す(公式の文言そのまま)。
+
+    コメダの飲食物のお知らせは「※2026年11月下旬頃までの販売予定ですが、季節限定に
+    つき各店なくなり次第終了となります。」のように、販売予定の目安と売り切れ次第
+    終了を1文で書く。その文を planned_end_text に使う。先頭の「※」は落とす。
+    「販売期間:M月D日〜M月D日」形式は飲食物のお知らせでは使われていない(福袋等の
+    グッズだけ)ので対象にしない。"""
+    t = unicodedata.normalize("NFKC", text or "")
+    m = _KOMEDA_END_RE.search(t)
+    if not m:
+        return None
+    s = m.group(0).strip().lstrip("※").strip()
+    return s or None
+
+
 def parse_komeda_notices(text: str) -> list[dict]:
     """/v1/hp/notice?limit=20&type=2 -> [{id, title, date(YYYY-MM-DD), text(平文。照合専用で保存しない)}]。"""
     d = json.loads(text)

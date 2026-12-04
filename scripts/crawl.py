@@ -1100,9 +1100,18 @@ def crawl_komeda(getter, pending: dict, stats: dict, today: str | None = None) -
 
     def enrich(p, e, is_new):
         if needs_launch(p) and (is_new or int(p.get("launch_search_runs") or 0) < LAUNCH_SEARCH_RUNS_MAX):
-            hit = find_launch(p["name"], press.get(), launch_ref(p), all_names)
+            sources = press.get()
+            hit = find_launch(p["name"], sources, launch_ref(p), all_names)
             if hit:
                 apply_launch(p, hit, "official_news")
+                # お知らせ本文に終了予定の文(「…頃までの販売予定ですが、…なくなり
+                # 次第終了となります」)があれば、その文言を planned_end_text に入れる
+                src = next((s for s in sources if s.get("title") == hit.get("title")
+                            and s.get("date") == hit.get("date")), None)
+                if src:
+                    end = parsers.komeda_planned_end(src.get("text"))
+                    if end:
+                        p["planned_end_text"] = end
             else:
                 p["launch_search_runs"] = int(p.get("launch_search_runs") or 0) + 1
         if not is_new:
