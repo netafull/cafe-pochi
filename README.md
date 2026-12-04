@@ -236,7 +236,7 @@ python3 -m unittest discover -s tests       # 合成フィクスチャでテス�
 
 ## ブランド
 
-アイコン類は `~/Desktop/Claude/pochi-branding/` で生成（`sites.py` に `cafe`、`make_branding.py` の配置先に cafe）。**`python3 make_branding.py cafe` で cafe 分だけを生成・配置**
+アイコン類は `~/Documents/Claude/Code/pochi-branding/` で生成（`sites.py` に `cafe`、`make_branding.py` の配置先に cafe）。**`python3 make_branding.py cafe` で cafe 分だけを生成・配置**
 （引数にサイトのキーを書くとそのサイトだけ。引数なしは従来どおり全サイトで、他サイトのリポジトリのアセットを上書きする）。
 `docs/assets/` の favicon.png(96) / logo.png(96) / apple-touch-icon.png(180) / ogp.jpg(1200×630)。
 
