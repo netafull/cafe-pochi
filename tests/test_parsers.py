@@ -153,6 +153,23 @@ class TestKomedaParsers(unittest.TestCase):
         self.assertEqual(n[0]["date"], "2026-10-20")
         self.assertIn("10月28日", n[0]["text"])
 
+    def test_planned_end_from_notice_text(self):
+        # 実のお知らせの型: 販売予定の目安+なくなり次第終了が1文で書かれる
+        t = ("「テストケーキ」を10月28日（水）より販売いたします。"
+             "※2026年12月下旬頃までの販売予定ですが、季節限定につき各店なくなり次第終了となります。"
+             "※価格は店舗により異なります。")
+        self.assertEqual(P.komeda_planned_end(t),
+                         "2026年12月下旬頃までの販売予定ですが、季節限定につき各店なくなり次第終了となります")
+        # 「無くなり次第販売を終了」型
+        t2 = "※2026年11月中旬頃までの販売予定ですが、数量限定につき無くなり次第販売を終了いたします。"
+        self.assertEqual(P.komeda_planned_end(t2),
+                         "2026年11月中旬頃までの販売予定ですが、数量限定につき無くなり次第販売を終了いたします")
+        # 終了の文が無ければ None(「販売期間:〜」形式は飲食物では対象外)
+        self.assertIsNone(P.komeda_planned_end("10月28日（水）より販売いたします。"))
+        self.assertIsNone(P.komeda_planned_end("販売期間：2027年1月1日（金）～2027年1月6日（水）"))
+        self.assertIsNone(P.komeda_planned_end(""))
+        self.assertIsNone(P.komeda_planned_end(None))
+
 
 class TestDoutorParsers(unittest.TestCase):
     def test_name_keys_handle_subtitles_and_width(self):

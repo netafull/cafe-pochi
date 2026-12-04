@@ -1470,6 +1470,10 @@ def jp_date_jiten(d: str) -> str:
 
 def render_facts(item: dict) -> str:
     rows = [("販売期間", period_text(item, detailed=True))]
+    # 終了日の公式発表が無い販売中の商品は、その旨を明記する(2026-12-04 オーナー決定。
+    # 「○○ いつまで」という検索に、調べた結果を正直に答えるため)
+    if not is_ended(item) and not item.get("planned_end_text"):
+        rows.append(("いつまで", "公式発表が見当たりません"))
     if item.get("category"):
         rows.append(("カテゴリ", item["category"]))
     if item.get("stores_note"):
