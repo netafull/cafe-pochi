@@ -391,6 +391,22 @@ class TestItemPage(unittest.TestCase):
         self.assertNotIn("<th>いつまで</th>", h3)
         self.assertNotIn("公式発表が見当たりません", h3)
 
+    def test_end_date_row_komeda_wording(self):
+        # コメダは公式のお知らせ本文に終了予定の発表があるが既存商品は遡及収集できず
+        # 終了情報が無いため、文言を「公式サイトでご確認ください」に変える
+        # (2026-12-04 オーナー判断)
+        h = g.render_item_page(item(chain="komeda"))
+        self.assertIn("<tr><th>いつまで</th><td>公式サイトでご確認ください</td></tr>", h)
+        self.assertNotIn("公式発表が見当たりません", h)
+        # コメダでも終了予定が取れた商品(今後の新商品)は「いつまで」行自体を出さない
+        h2 = g.render_item_page(item(chain="komeda", planned_end_text="2026年11月下旬頃までの販売予定"))
+        self.assertNotIn("<th>いつまで</th>", h2)
+        # コメダの終了した商品にも出さない
+        # (ページ全体ではアレルゲン案内にも同文言があるため、「いつまで」行の形で確認する)
+        h3 = g.render_item_page(item(chain="komeda", status="ended", ended_observed_at="2026-12-01"))
+        self.assertNotIn("<th>いつまで</th>", h3)
+        self.assertNotIn("<tr><th>いつまで</th><td>公式サイトでご確認ください</td></tr>", h3)
+
     def test_jp_date_no_zero_padding(self):
         self.assertEqual(g.jp_date_jiten("2026-01-05"), "2026年1月5日")
         self.assertEqual(g.jp_date_jiten("2026-10-27"), "2026年10月27日")
