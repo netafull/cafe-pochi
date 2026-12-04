@@ -549,7 +549,7 @@ class TestChainColors(unittest.TestCase):
 
 
 class TestAdSlots(unittest.TestCase):
-    """広告(AdSense)。ヘッダー下1枠＋カード一覧の中(JSが差し込む。最大ADS_MAX_PER_GRID枠)、商品ページは1枠。"""
+    """広告(AdSense)。ヘッダー下1枠＋カード一覧の中(JSが差し込む。最大ADS_MAX_PER_GRID枠)、商品ページは2枠(ヘッダー下＋本文中の1枠)。"""
 
     def setUp(self):
         from unittest import mock
@@ -596,13 +596,16 @@ class TestAdSlots(unittest.TestCase):
             self.assertEqual(h.split("<body>")[1].count('<ins class="adsbygoogle"'), 2, name)
         self.assertEqual((g.ADS_EVERY, g.ADS_MAX_PER_GRID), (12, 3))
 
-    def test_item_page_has_one_ad(self):
+    def test_item_page_has_two_ads(self):
+        # ヘッダー下(トップと同じ枠)＋本文中の1枠で計2枠。ヘッダー下はパンくずより前に出る
         h = self.pages()["item"]
-        self.assertEqual(h.split("<body>")[1].count('<ins class="adsbygoogle"'), 1)
+        self.assertEqual(h.split("<body>")[1].count('<ins class="adsbygoogle"'), 2)
+        self.assertLess(h.index('<ins class="adsbygoogle"'), h.index('<nav class="crumbs"'))
+        self.assertIn(g.render_ad_slot(), h)  # トップのヘッダー広告とまったく同じ枠
         self.assertNotIn("<template", h)
         self.assertEqual(h.count("adsbygoogle || []).push"), 1)  # syncAdsの1回だけ(枠ごとのinline pushなし)
         h2 = g.render_item_page(item(nutrition=None, allergens=None, price_history=[]))
-        self.assertEqual(h2.split("<body>")[1].count('<ins class="adsbygoogle"'), 1)
+        self.assertEqual(h2.split("<body>")[1].count('<ins class="adsbygoogle"'), 2)
 
     def test_nothing_when_unset(self):
         from unittest import mock
