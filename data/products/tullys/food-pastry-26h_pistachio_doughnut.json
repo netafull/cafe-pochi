@@ -42,9 +42,9 @@
  "official_url": "https://www.tullys.co.jp/menu/food/pastry/26h_pistachio_doughnut.html",
  "first_seen_at": "2026-11-22T22:53:40+09:00",
  "last_seen_at": "2026-12-01",
- "status": "on_sale",
- "ended_observed_at": null,
- "missed_runs": 1,
+ "status": "ended",
+ "ended_observed_at": "2026-12-05",
+ "missed_runs": 2,
  "price_history": [
   {
    "date": "2026-11-22",
@@ -57,5 +57,5 @@
  ],
  "detail_checked_at": "2026-11-30",
  "nutrition_label": "",
- "last_miss_date": "2026-12-04"
+ "last_miss_date": "2026-12-05"
 }
