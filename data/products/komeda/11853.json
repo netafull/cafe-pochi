@@ -53,7 +53,7 @@
    "price_max": 800
   }
  ],
- "launch_search_runs": 2,
+ "launch_search_runs": 3,
  "source_list": [
   "eu.komeda.co.jp/v1/hp/menu?brand_type=1&category=903"
  ],
