@@ -22,6 +22,7 @@ import unicodedata
 from pathlib import Path
 
 from icon_guess import guess_icon
+from jsonio import load_json
 
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
@@ -191,10 +192,8 @@ def load_all_products() -> list[dict]:
         if not d.is_dir():
             continue
         for f in sorted(d.glob("*.json")):
-            try:
-                items.append(json.loads(f.read_text(encoding="utf-8")))
-            except json.JSONDecodeError:
-                continue
+            # 壊れた商品JSONは黙って飛ばさず止める(飛ばすとページが掃除で消え、sitemapからも消えるため)
+            items.append(load_json(f, None))
     return items
 
 
