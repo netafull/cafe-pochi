@@ -823,6 +823,14 @@ SEARCH_JS = """
   var results = document.getElementById('search-results');
   if (!box || !results) return;
   var index = null;
+  function esc(v) {
+    return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  function safeUrl(u) {
+    u = String(u == null ? '' : u);
+    return (/^(https?:\\/\\/|\\/)/.test(u) && u.indexOf('//') !== 0) ? u : '#';
+  }
   box.addEventListener('input', function () {
     var q = box.value.trim();
     if (!q) { results.innerHTML = ''; return; }
@@ -832,9 +840,9 @@ SEARCH_JS = """
         return it.n.toLowerCase().indexOf(lower) !== -1;
       }).slice(0, 50);
       results.innerHTML = hits.map(function (it) {
-        return '<a class="item" data-chain="' + it.c + '" href="' + it.u + '">' +
-          '<div class="badge">' + it.cn + '</div><div class="t">' + it.n +
-          '</div><div class="meta">' + (it.d || '') + (it.s === 'ended' ? '　終了' : '') + '</div></a>';
+        return '<a class="item" data-chain="' + esc(it.c) + '" href="' + esc(safeUrl(it.u)) + '">' +
+          '<div class="badge">' + esc(it.cn) + '</div><div class="t">' + esc(it.n) +
+          '</div><div class="meta">' + esc(it.d || '') + (it.s === 'ended' ? '　終了' : '') + '</div></a>';
       }).join('');
     }
     if (index) { render(); return; }
