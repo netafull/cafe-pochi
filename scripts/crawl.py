@@ -55,7 +55,9 @@ RECHECK_DAYS = int(CONFIG.get("recheck_days", 7))
 RECHECK_MAX = int(CONFIG.get("recheck_max_per_run", 6))
 # 記録対象の件数が前回の半分未満になったら、3日続くまで「一覧が壊れた」とみなして終了判定をしない
 RATIO_MIN = 0.5
-RATIO_MIN_PREV = 8
+# 前回2件以上なら判定する(タリーズ4件・ドトール7件のような小さい一覧でも、4→1のような欠け取得を止める)。
+# 本当の入れ替えなら3日遅れで反映されるだけ。
+RATIO_MIN_PREV = 2
 RATIO_ACCEPT_DAYS = 3
 
 
