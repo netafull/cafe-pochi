@@ -93,10 +93,28 @@ class TestRatioGuard(unittest.TestCase):
             self.assertTrue(crawl.ratio_ok("komeda", 5, "2026-11-04"))  # 3日続いたので本当の入れ替えとして受け入れる
             self.assertTrue(crawl.ratio_ok("komeda", 5, "2026-11-05"))
 
-    def test_small_lists_are_exempt(self):
+    def test_small_list_sudden_drop_is_held(self):
         with TempData():
-            self.assertTrue(crawl.ratio_ok("tullys", 6, "2026-11-01"))
-            self.assertTrue(crawl.ratio_ok("tullys", 2, "2026-11-02"))
+            self.assertTrue(crawl.ratio_ok("tullys", 4, "2026-11-01"))
+            self.assertFalse(crawl.ratio_ok("tullys", 1, "2026-11-02"))  # 4件→1件は保留
+            self.assertFalse(crawl.ratio_ok("tullys", 1, "2026-11-03"))
+            self.assertTrue(crawl.ratio_ok("tullys", 1, "2026-11-04"))  # 3日続けば受け入れ
+
+    def test_small_list_mild_drop_passes(self):
+        with TempData():
+            self.assertTrue(crawl.ratio_ok("tullys", 4, "2026-11-01"))
+            self.assertTrue(crawl.ratio_ok("tullys", 3, "2026-11-02"))  # 4件→3件は通る
+            self.assertTrue(crawl.ratio_ok("tullys", 2, "2026-11-03"))  # 3件→2件(半分以上)も通る
+
+    def test_seven_to_one_is_held(self):
+        with TempData():
+            self.assertTrue(crawl.ratio_ok("doutor", 7, "2026-11-01"))
+            self.assertFalse(crawl.ratio_ok("doutor", 1, "2026-11-02"))
+
+    def test_single_item_list_is_exempt(self):
+        with TempData():
+            self.assertTrue(crawl.ratio_ok("doutor", 1, "2026-11-01"))
+            self.assertTrue(crawl.ratio_ok("doutor", 1, "2026-11-02"))
 
     def test_drop_does_not_end_products(self):
         with TempData():
