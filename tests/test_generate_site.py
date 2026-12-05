@@ -869,6 +869,29 @@ class TestVisibleBreadcrumbs(unittest.TestCase):
         self.assertNotIn('aria-label="パンくずリスト"', html)
 
 
+class TestSearchJsEscapes(unittest.TestCase):
+    """検索JSはresults.innerHTMLに入れる値をすべてesc()で包む(商品名の「<」等によるXSS対策)。"""
+
+    JS = g.SEARCH_JS
+
+    def test_esc_defined_with_all_five_entities(self):
+        self.assertIn("function esc(v)", self.JS)
+        for ent in ("&amp;", "&lt;", "&gt;", "&quot;", "&#39;"):
+            self.assertIn(ent, self.JS)
+
+    def test_every_field_goes_through_esc(self):
+        for field in ("it.c", "it.cn", "it.n", "it.d"):
+            self.assertIn("esc(" + field, self.JS)
+        self.assertIn("esc(safeUrl(it.u))", self.JS)
+
+    def test_no_raw_field_in_html_concatenation(self):
+        # innerHTMLに入れる連結式から esc(...) を除くと、it.xxx が残らないこと
+        body = self.JS.split("results.innerHTML = hits.map", 1)[1].split(".join(", 1)[0]
+        stripped = re.sub(r"esc\((?:safeUrl\()?it\.\w+[^)]*\)+", "", body)
+        for field in ("it.c", "it.cn", "it.n", "it.u", "it.d"):
+            self.assertNotRegex(stripped, re.escape(field) + r"\b")
+
+
 if __name__ == "__main__":
     unittest.main()
 
