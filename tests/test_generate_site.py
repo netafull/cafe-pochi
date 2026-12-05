@@ -227,6 +227,39 @@ class TestHeadingsAndBreadcrumbs(unittest.TestCase):
         self.assertEqual(ld.count("</script>"), 1)  # 末尾の閉じタグだけ
 
 
+class TestListPageBreadcrumb(unittest.TestCase):
+    """一覧系ページ(アーカイブ・チェーン一覧・月別)にも BreadcrumbList が入る。"""
+
+    @staticmethod
+    def _els(h):
+        lds = re.findall(r'<script type="application/ld\+json">(\{"@context": "https://schema.org", "@type": "BreadcrumbList".*?)</script>', h)
+        assert len(lds) == 1
+        return json.loads(lds[0])["itemListElement"]
+
+    def _check(self, els, expected):
+        self.assertEqual([e["position"] for e in els], list(range(1, len(expected) + 1)))
+        self.assertEqual([(e["name"], e["item"]) for e in els], expected)
+
+    def test_archive_index(self):
+        for items in ([], [item(status="ended", ended_observed_at="2026-10-01")]):
+            self._check(self._els(g.render_archive_index(items)), [
+                ("トップ", "https://cafe.netaful.jp/"),
+                ("終了した季節限定メニュー", "https://cafe.netaful.jp/archive/")])
+
+    def test_chains_top(self):
+        self._check(self._els(g.render_chains_top()), [
+            ("トップ", "https://cafe.netaful.jp/"), ("チェーン一覧", "https://cafe.netaful.jp/chains/")])
+
+    def test_archive_month(self):
+        ld = g.archive_month_breadcrumb_ld("2026-09", "2026年9月に始まった季節限定メニュー")
+        h = g.render_grid_page("2026年9月に始まった季節限定メニュー", "d", [item()],
+                               "https://cafe.netaful.jp/archive/2026-09/", extra_head=ld)
+        self._check(self._els(h), [
+            ("トップ", "https://cafe.netaful.jp/"),
+            ("終了した季節限定メニュー", "https://cafe.netaful.jp/archive/"),
+            ("2026年9月に始まった季節限定メニュー", "https://cafe.netaful.jp/archive/2026-09/")])
+
+
 class TestChainSeo(unittest.TestCase):
     def test_title_and_description(self):
         items = [item(product_id=str(i), name=f"新作{i}", launch_date=f"2026-10-{i + 1:02d}") for i in range(5)]

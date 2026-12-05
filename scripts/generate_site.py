@@ -1023,15 +1023,26 @@ def render_archive_index(items: list[dict]) -> str:
 <div class="monthlist">
 {rows}
 </div>"""
+    site_url = CONFIG.get("site_url", "")
     return page_shell("終了した季節限定メニュー", f"販売が終わった{CHAIN_LIST_TEXT}の季節限定メニューを、販売開始月ごとにまとめたアーカイブ",
-                       body, CONFIG.get("site_url", "") + "archive/")
+                       body, site_url + "archive/",
+                       extra_head=breadcrumb_ld([("トップ", site_url), ("終了した季節限定メニュー", site_url + "archive/")]))
+
+
+def archive_month_breadcrumb_ld(month: str, label: str) -> str:
+    """月別アーカイブ(/archive/YYYY-MM/)の BreadcrumbList。トップ > 終了した季節限定メニュー > 月。"""
+    site_url = CONFIG.get("site_url", "")
+    return breadcrumb_ld([("トップ", site_url), ("終了した季節限定メニュー", site_url + "archive/"),
+                          (label, site_url + f"archive/{month}/")])
 
 
 def render_chains_top() -> str:
     links = "\n".join(f'<a href="/chains/{c["slug"]}/">{esc(c["name"])}</a>' for c in CHAINS)
     body = f'<h1 class="pt">チェーン一覧</h1><div class="chainlist">{links}</div>'
+    site_url = CONFIG.get("site_url", "")
     return page_shell("チェーン一覧", f"{CHAIN_LIST_TEXT}の季節限定メニュー一覧", body,
-                       CONFIG.get("site_url", "") + "chains/")
+                       site_url + "chains/",
+                       extra_head=breadcrumb_ld([("トップ", site_url), ("チェーン一覧", site_url + "chains/")]))
 
 
 NUTRITION_LABELS = [
@@ -1649,6 +1660,7 @@ def main() -> int:
         page = render_grid_page(
             label, f"{m[:4]}年{int(m[5:7])}月に販売が始まり、すでに終了した{CHAIN_LIST_TEXT}の季節限定メニュー一覧",
             month_items, CONFIG.get("site_url", "") + f"archive/{m}/", show_filters=True,
+            extra_head=archive_month_breadcrumb_ld(m, label),
         )
         (mdir / "index.html").write_text(page, encoding="utf-8")
     stale_months = 0
