@@ -45,6 +45,8 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
+from jsonio import write_text_atomic
+
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
 PRODUCTS = ROOT / "data" / "products"
@@ -188,10 +190,7 @@ def load_cache() -> dict:
 
 
 def save_cache(cache: dict) -> None:
-    CACHE_PATH.parent.mkdir(parents=True, exist_ok=True)
-    CACHE_PATH.write_text(
-        json.dumps(cache, ensure_ascii=False, indent=1, sort_keys=True), encoding="utf-8"
-    )
+    write_text_atomic(CACHE_PATH, json.dumps(cache, ensure_ascii=False, indent=1, sort_keys=True))
 
 
 def title_passes_filter(chain: str, title: str) -> bool:
