@@ -52,7 +52,7 @@
  "stores_note": "店舗により取り扱いや価格が異なる場合があります",
  "official_url": "https://www.tullys.co.jp/menu/drink/coffee/26cinnamon_churros_soy_latte.html",
  "first_seen_at": "2026-12-02T07:06:19+09:00",
- "last_seen_at": "2026-12-08",
+ "last_seen_at": "2026-12-09",
  "status": "on_sale",
  "ended_observed_at": null,
  "missed_runs": 0,
@@ -66,6 +66,6 @@
  "source_list": [
   "www.tullys.co.jp/menu/seasonal_lineup/"
  ],
- "detail_checked_at": "2026-12-02",
+ "detail_checked_at": "2026-12-09",
  "nutrition_label": "HOT Tall"
 }
