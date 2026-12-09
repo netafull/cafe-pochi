@@ -106,6 +106,18 @@
   ],
   "komeda": [
    {
+    "date": "2026-12-09T09:00:00",
+    "id": 217270,
+    "link": "https://netaful.jp/neta-eat/0217270.html",
+    "product_name": "HAPPY BAG 2027",
+    "thumb": {
+     "height": 434,
+     "url": "https://netaful.jp/wp-content/uploads/2026/12/komeda-holo-2026.jpg",
+     "width": 433
+    },
+    "title": "【コメダ】オンライン限定「HAPPY BAG 2027」ホーローポットがSNSで話題！16,280円相当、1万円の福袋の中身は？"
+   },
+   {
     "date": "2024-01-17T12:00:00",
     "id": 144094,
     "link": "https://netaful.jp/ranking/0144094.html",
@@ -1170,6 +1182,6 @@
   ]
  },
  "errors": [],
- "fetched_at": "2026-12-09T07:07:41+09:00",
+ "fetched_at": "2026-12-10T07:07:46+09:00",
  "matches": {}
 }
