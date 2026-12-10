@@ -269,3 +269,16 @@ python3 -m unittest discover -s tests       # 合成フィクスチャでテス�
 4. 通知を使うなら GitHub Secrets に `NTFY_TOPIC`。
 5. 広告を出すなら `config.json` の `adsense_client_id` / `adsense_ad_slot`、計測するなら `ga_measurement_id` を入れる（最初は空）。
 6. 公開後、初日の実行結果（件数・list_failed の有無）を確認する。
+
+## アクセスランキング(直近7日)
+
+別サービス(集計係。GA4を読む)が返すJSONを `config.json` の `ranking_url` から取得し、
+トップ(検索のすぐ下)に上位5件、`/ranking/` に上位20件を出す。**表示回数は画面に出さない。**
+
+- `ranking_url` が空なら機能オフ(何も表示せず、ネットワークにも行かない。出力は機能追加前と完全に同じ)。既定は集計係の `/ranking/cafe.json`
+- `scripts/access_ranking.py`(update.yml の「アクセスランキングを取得」ステップ、`generate_site.py` の前)が
+  1回だけGET(タイムアウト10秒)し、`data/access_ranking.json` に保存する。失敗・形式不正・site違い・
+  `generated_at` が14日より古いJSONは保存せず、保存済みのファイルを使う(それも無ければ表示しない)。常に正常終了する
+- `generate_site.py` は保存済みファイルだけを読む。パスを自サイトの販売中のメニューページ(`/items/…`)と
+  突き合わせ、終了したメニュー・一覧ページ・無いパスは落として順位を詰め直す。0件ならトップの欄・`/ranking/`・
+  フッターのリンク・sitemapの項目を出さない
