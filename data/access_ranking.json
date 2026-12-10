@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "site": "cafe",
+  "generated_at": "2026-12-10T12:05:48+09:00",
+  "period": {
+    "start": "2026-12-03",
+    "end": "2026-12-09"
+  },
+  "items": [
+    {
+      "rank": 1,
+      "path": "/items/starbucks-4524785657397.html"
+    },
+    {
+      "rank": 2,
+      "path": "/items/komeda-11852.html"
+    },
+    {
+      "rank": 3,
+      "path": "/items/komeda-10477.html"
+    },
+    {
+      "rank": 4,
+      "path": "/items/tullys-drink-coffee-26cinnamon_churros_soy_latte.html"
+    },
+    {
+      "rank": 5,
+      "path": "/items/doutor-20261109113352.html"
+    },
+    {
+      "rank": 6,
+      "path": "/items/tullys-drink-tea-26h_cabernet_sauvignon_fruit_tea.html"
+    },
+    {
+      "rank": 7,
+      "path": "/items/komeda-11853.html"
+    },
+    {
+      "rank": 8,
+      "path": "/items/komeda-11855.html"
+    },
+    {
+      "rank": 9,
+      "path": "/items/starbucks-4524785657380.html"
+    },
+    {
+      "rank": 10,
+      "path": "/items/komeda-11854.html"
+    },
+    {
+      "rank": 11,
+      "path": "/items/tullys-drink-tea-2tiramisu_royal_milk_tea.html"
+    },
+    {
+      "rank": 12,
+      "path": "/items/tullys-food-pastry-26_cinnamonroll.html"
+    },
+    {
+      "rank": 13,
+      "path": "/items/komeda-11848.html"
+    },
+    {
+      "rank": 14,
+      "path": "/items/komeda-11846.html"
+    },
+    {
+      "rank": 15,
+      "path": "/items/starbucks-4524785651944.html"
+    },
+    {
+      "rank": 16,
+      "path": "/items/tullys-drink-coffee-26h_dubai_chocolate_latte.html"
+    },
+    {
+      "rank": 17,
+      "path": "/items/doutor-20261109113720.html"
+    },
+    {
+      "rank": 18,
+      "path": "/items/starbucks-4524785614468.html"
+    },
+    {
+      "rank": 19,
+      "path": "/items/starbucks-4524785658097.html"
+    },
+    {
+      "rank": 20,
+      "path": "/items/tullys-food-pastry-caramel_churro_doughnut.html"
+    }
+  ]
+}
