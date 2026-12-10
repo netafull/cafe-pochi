@@ -10,6 +10,14 @@ on:
   #   cafe-pochi-update、毎朝1回を想定)。
   #   公式サイトの季節限定・新作メニューの掲載は日次で十分なので1日1回。
   workflow_dispatch:
+    inputs:
+      pages_only:
+        # 手動実行用。true にすると公式サイトの巡回・ネタフルのレビュー照合・新着の通知を飛ばし、
+        # サイトの生成だけを行う(表示の変更をすぐ本番に出したいとき用。数十秒で終わる)。
+        # Cloud Scheduler からの定期実行は inputs を渡さないので false のまま(従来どおり全部やる)
+        description: "ページだけ作り直す（巡回しない）"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -36,9 +44,11 @@ jobs:
           python-version: "3.12"
 
       - name: メニューを取得
+        if: ${{ !inputs.pages_only }}
         run: python3 scripts/crawl.py
 
       - name: ネタフルのレビュー記事を取得・照合
+        if: ${{ !inputs.pages_only }}
         # ネタフル側の失敗はサイト更新全体を止めない(スクリプト内でエラーを
         # 記録するだけで常に正常終了する)
         run: python3 scripts/fetch_netaful_reviews.py
@@ -83,7 +93,7 @@ jobs:
       # 新規」だけを送る作りなので、停止中の分は再開しても送られない。
       # 注意: 失敗通知も止まるので、停止中は更新が止まっても鳴らない
       - name: 新メニュー・終了を通知
-        if: success() && vars.NTFY_PAUSED != 'true'
+        if: success() && vars.NTFY_PAUSED != 'true' && !inputs.pages_only
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
         run: python3 scripts/notify.py --summary
