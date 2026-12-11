@@ -1,10 +1,10 @@
 {
   "version": 1,
   "site": "cafe",
-  "generated_at": "2026-12-11T07:07:27+09:00",
+  "generated_at": "2026-12-12T07:07:28+09:00",
   "period": {
-    "start": "2026-12-04",
-    "end": "2026-12-10"
+    "start": "2026-12-05",
+    "end": "2026-12-11"
   },
   "items": [
     {
@@ -13,31 +13,31 @@
     },
     {
       "rank": 2,
-      "path": "/items/starbucks-4524785657397.html"
-    },
-    {
-      "rank": 3,
       "path": "/items/komeda-11853.html"
     },
     {
-      "rank": 4,
-      "path": "/items/starbucks-4524785657380.html"
-    },
-    {
-      "rank": 5,
-      "path": "/items/tullys-drink-tea-26h_cabernet_sauvignon_fruit_tea.html"
-    },
-    {
-      "rank": 6,
+      "rank": 3,
       "path": "/items/doutor-20261109113352.html"
     },
     {
-      "rank": 7,
+      "rank": 4,
       "path": "/items/komeda-10477.html"
     },
     {
+      "rank": 5,
+      "path": "/items/starbucks-4524785657380.html"
+    },
+    {
+      "rank": 6,
+      "path": "/items/tullys-drink-tea-26h_cabernet_sauvignon_fruit_tea.html"
+    },
+    {
+      "rank": 7,
+      "path": "/items/komeda-11840.html"
+    },
+    {
       "rank": 8,
-      "path": "/items/komeda-11855.html"
+      "path": "/items/tullys-drink-coffee-26cinnamon_churros_soy_latte.html"
     },
     {
       "rank": 9,
@@ -45,11 +45,11 @@
     },
     {
       "rank": 10,
-      "path": "/items/tullys-drink-coffee-26cinnamon_churros_soy_latte.html"
+      "path": "/items/komeda-11855.html"
     },
     {
       "rank": 11,
-      "path": "/items/komeda-11840.html"
+      "path": "/items/starbucks-4524785657397.html"
     },
     {
       "rank": 12,
@@ -65,27 +65,27 @@
     },
     {
       "rank": 15,
-      "path": "/items/tullys-drink-coffee-26h_dubai_chocolate_latte.html"
-    },
-    {
-      "rank": 16,
-      "path": "/items/komeda-11846.html"
-    },
-    {
-      "rank": 17,
-      "path": "/items/starbucks-4524785614468.html"
-    },
-    {
-      "rank": 18,
-      "path": "/items/starbucks-4524785651944.html"
-    },
-    {
-      "rank": 19,
       "path": "/items/tullys-food-pastry-caramel_churro_doughnut.html"
     },
     {
+      "rank": 16,
+      "path": "/items/starbucks-4524785651944.html"
+    },
+    {
+      "rank": 17,
+      "path": "/items/tullys-drink-coffee-26h_dubai_chocolate_latte.html"
+    },
+    {
+      "rank": 18,
+      "path": "/items/starbucks-4524785343986.html"
+    },
+    {
+      "rank": 19,
+      "path": "/items/starbucks-4524785614468.html"
+    },
+    {
       "rank": 20,
-      "path": "/items/doutor-20261009160520.html"
+      "path": "/items/starbucks-4524785656369.html"
     }
   ]
 }
