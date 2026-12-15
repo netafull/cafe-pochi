@@ -1181,15 +1181,7 @@
    }
   ]
  },
- "errors": [
-  "starbucks tag=1062 page=1: JSON解析失敗 Expecting value [13854バイト, text/html, 先頭: '<!DOCTYPE html> <html lang=\"en\"> <head>   <meta charset=\"utf8\">   <meta name=\"viewport\" content=\"width=device-width,init']: line 1 column 1 (char 0)",
-  "starbucks tag=1062 page=1: JSON解析失敗 Expecting value [14040バイト, text/html, 先頭: '<!DOCTYPE html> <html lang=\"en\"> <head>   <meta charset=\"utf8\">   <meta name=\"viewport\" content=\"width=device-width,init']: line 1 column 1 (char 0)",
-  "tullys tag=None page=1: JSON解析失敗 Expecting value [14036バイト, text/html, 先頭: '<!DOCTYPE html> <html lang=\"en\"> <head>   <meta charset=\"utf8\">   <meta name=\"viewport\" content=\"width=device-width,init']: line 1 column 1 (char 0)",
-  "komeda tag=None page=1: JSON解析失敗 Expecting value [13950バイト, text/html, 先頭: '<!DOCTYPE html> <html lang=\"en\"> <head>   <meta charset=\"utf8\">   <meta name=\"viewport\" content=\"width=device-width,init']: line 1 column 1 (char 0)",
-  "doutor tag=None page=1: JSON解析失敗 Expecting value [14026バイト, text/html, 先頭: '<!DOCTYPE html> <html lang=\"en\"> <head>   <meta charset=\"utf8\">   <meta name=\"viewport\" content=\"width=device-width,init']: line 1 column 1 (char 0)",
-  "saintmarc tag=None page=1: JSON解析失敗 Expecting value [14056バイト, text/html, 先頭: '<!DOCTYPE html> <html lang=\"en\"> <head>   <meta charset=\"utf8\">   <meta name=\"viewport\" content=\"width=device-width,init']: line 1 column 1 (char 0)",
-  "excelsior tag=None page=1: JSON解析失敗 Expecting value [14110バイト, text/html, 先頭: '<!DOCTYPE html> <html lang=\"en\"> <head>   <meta charset=\"utf8\">   <meta name=\"viewport\" content=\"width=device-width,init']: line 1 column 1 (char 0)"
- ],
- "fetched_at": "2026-12-15T07:21:32+09:00",
+ "errors": [],
+ "fetched_at": "2026-12-16T07:08:08+09:00",
  "matches": {}
 }
