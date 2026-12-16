@@ -54,7 +54,7 @@
  "last_seen_at": "2026-12-16",
  "status": "on_sale",
  "ended_observed_at": null,
- "missed_runs": 0,
+ "missed_runs": 1,
  "price_history": [
   {
    "date": "2026-11-26",
@@ -69,5 +69,6 @@
   "www.doutor.co.jp/dcs/menu/list/sweets.html"
  ],
  "detail_checked_at": "2026-11-26",
- "nutrition_label": null
+ "nutrition_label": null,
+ "last_miss_date": "2026-12-17"
 }
