@@ -290,8 +290,8 @@ ICON_LABELS = {
 }
 
 
-def category_icon(item: dict) -> tuple[str, str] | None:
-    """商品のアイコン (slug, 代替テキスト)。なければ None(「その他」にはしない)。
+def category_icon(item: dict) -> tuple[str, str]:
+    """商品のアイコン (slug, 代替テキスト)。決まらなければ「その他」(other.svg。2026-12-17 オーナー決定で新発売ポチと揃えた)。
     推定した slug はアイコンと代替テキストにだけ使い、カテゴリ名としては表示しない。"""
     cat = item.get("category")
     slug = CATEGORY_ICONS.get(cat) if cat else None
@@ -305,7 +305,7 @@ def category_icon(item: dict) -> tuple[str, str] | None:
             slug = FOOD_FALLBACK_ICON
     if slug and slug in ICON_LABELS and has_asset(f"icons/cat/{slug}.svg"):
         return slug, ICON_LABELS[slug]
-    return None
+    return "other", ICON_LABELS["other"]
 
 
 def icon_img(item: dict, cls: str, size: int) -> str:
@@ -1633,7 +1633,7 @@ def render_item_page(item: dict, items: list[dict] | None = None) -> str:
         relaunch += (f"<p class='note'>一度販売終了を確認した後（{esc(r.get('ended_observed_at') or '')}）、"
                      f"{esc(r.get('reappeared_at') or '')}に公式サイトの一覧へ再び登場しました。</p>")
     notes = render_notes(item) + relaunch
-    h1_icon = icon_img(item, "cat-icon", 64)  # 一覧カードと同じアイコン。決まらない商品は出さない
+    h1_icon = icon_img(item, "cat-icon", 64)  # 一覧カードと同じアイコン。決まらない商品は「その他」
     notes_html = f"<h2>補足</h2>\n{notes}" if notes else ""
     body = f"""<nav class="crumbs"><a href="/">トップ</a> &gt; <a href="/chains/{esc(item['chain'])}/">{esc(chain_name)}</a></nav>
 <div class="detail">

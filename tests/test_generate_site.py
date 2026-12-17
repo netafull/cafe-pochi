@@ -959,9 +959,15 @@ class TestCategoryIcons(unittest.TestCase):
         self.assertEqual(g.category_icon(item(category="フード", name="アールグレイシフォンケーキ"))[0], "sweets")
         self.assertEqual(g.category_icon(item(category="フード", name="コルネッティ"))[0], "bread")
 
-    def test_unguessable_without_category_has_no_icon(self):
-        self.assertIsNone(g.category_icon(item(category=None, name="季節のおすすめ")))
-        self.assertNotIn("cat-icon", g.render_card(item(category=None, name="季節のおすすめ")))
+    def test_unguessable_without_category_gets_other_icon(self):
+        # 推定できない商品も空にせず「その他」を出す（2026-12-17 オーナー決定。新発売ポチと同じ）
+        self.assertEqual(g.category_icon(item(category=None, name="季節のおすすめ")), ("other", "その他"))
+        self.assertIn('<img class="cat-icon" src="/assets/icons/cat/other.svg"',
+                      g.render_card(item(category=None, name="季節のおすすめ")))
+
+    def test_every_product_has_icon(self):
+        for it in g.load_all_products():
+            self.assertIn('class="cat-icon"', g.render_card(it), it["name"])
 
     def test_card_has_icon_first(self):
         h = g.render_card(item())
@@ -980,11 +986,11 @@ class TestCategoryIcons(unittest.TestCase):
             self.assertEqual(m.group(2), g.category_icon(it)[1])
             self.assertIn(g.esc(it["name"]), h[m.end():h.index("</h1>")])
 
-    def test_item_page_h1_no_icon_when_unguessable(self):
+    def test_item_page_h1_other_icon_when_unguessable(self):
         h = g.render_item_page(item(category=None, name="季節のおすすめ"))
-        self.assertIn("<h1>季節のおすすめ", h)
-        self.assertNotIn('<h1 class="with-icon"', h)
+        self.assertIn('<h1 class="with-icon"><img class="cat-icon" src="/assets/icons/cat/other.svg"', h)
+        self.assertIn('<span class="h1-text">季節のおすすめ', h)
 
     def test_every_slug_used_has_file(self):
-        for slug in set(g.CATEGORY_ICONS.values()) | {g.FOOD_FALLBACK_ICON} | g.GUESS_ALLOWED:
+        for slug in set(g.CATEGORY_ICONS.values()) | {g.FOOD_FALLBACK_ICON, "other"} | g.GUESS_ALLOWED:
             self.assertTrue((g.DOCS / "assets" / "icons" / "cat" / f"{slug}.svg").is_file(), slug)
