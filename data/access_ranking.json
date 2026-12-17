@@ -1,27 +1,27 @@
 {
   "version": 1,
   "site": "cafe",
-  "generated_at": "2026-12-17T07:08:09+09:00",
+  "generated_at": "2026-12-18T07:21:37+09:00",
   "period": {
-    "start": "2026-12-10",
-    "end": "2026-12-16"
+    "start": "2026-12-11",
+    "end": "2026-12-17"
   },
   "items": [
     {
       "rank": 1,
-      "path": "/items/komeda-11840.html"
-    },
-    {
-      "rank": 2,
-      "path": "/items/komeda-11852.html"
-    },
-    {
-      "rank": 3,
       "path": "/items/komeda-10477.html"
     },
     {
+      "rank": 2,
+      "path": "/items/komeda-11840.html"
+    },
+    {
+      "rank": 3,
+      "path": "/items/komeda-11852.html"
+    },
+    {
       "rank": 4,
-      "path": "/items/komeda-11853.html"
+      "path": "/items/doutor-20261201161915.html"
     },
     {
       "rank": 5,
@@ -29,35 +29,35 @@
     },
     {
       "rank": 6,
-      "path": "/items/doutor-20261109113352.html"
+      "path": "/items/komeda-11853.html"
     },
     {
       "rank": 7,
-      "path": "/items/starbucks-4524785657380.html"
-    },
-    {
-      "rank": 8,
       "path": "/items/tullys-drink-tea-26h_cabernet_sauvignon_fruit_tea.html"
     },
     {
+      "rank": 8,
+      "path": "/items/doutor-20261109113352.html"
+    },
+    {
       "rank": 9,
-      "path": "/items/komeda-11854.html"
-    },
-    {
-      "rank": 10,
-      "path": "/items/starbucks-4524785654648.html"
-    },
-    {
-      "rank": 11,
-      "path": "/items/tullys-drink-tea-2tiramisu_royal_milk_tea.html"
-    },
-    {
-      "rank": 12,
       "path": "/items/doutor-20261109114049.html"
     },
     {
-      "rank": 13,
+      "rank": 10,
       "path": "/items/doutor-20261109114606.html"
+    },
+    {
+      "rank": 11,
+      "path": "/items/starbucks-4524785654648.html"
+    },
+    {
+      "rank": 12,
+      "path": "/items/starbucks-4524785657380.html"
+    },
+    {
+      "rank": 13,
+      "path": "/items/tullys-drink-tea-2tiramisu_royal_milk_tea.html"
     },
     {
       "rank": 14,

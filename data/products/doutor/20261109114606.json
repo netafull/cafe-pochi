@@ -52,9 +52,9 @@
  "official_url": "https://www.doutor.co.jp/dcs/menu/detail/20261109114606.html",
  "first_seen_at": "2026-11-26T08:01:01+09:00",
  "last_seen_at": "2026-12-16",
- "status": "on_sale",
- "ended_observed_at": null,
- "missed_runs": 1,
+ "status": "ended",
+ "ended_observed_at": "2026-12-18",
+ "missed_runs": 2,
  "price_history": [
   {
    "date": "2026-11-26",
@@ -70,5 +70,5 @@
  ],
  "detail_checked_at": "2026-11-26",
  "nutrition_label": null,
- "last_miss_date": "2026-12-17"
+ "last_miss_date": "2026-12-18"
 }
