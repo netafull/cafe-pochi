@@ -1,10 +1,10 @@
 {
   "version": 1,
   "site": "cafe",
-  "generated_at": "2026-12-19T07:07:35+09:00",
+  "generated_at": "2026-12-20T07:07:22+09:00",
   "period": {
-    "start": "2026-12-12",
-    "end": "2026-12-18"
+    "start": "2026-12-13",
+    "end": "2026-12-19"
   },
   "items": [
     {
@@ -17,75 +17,75 @@
     },
     {
       "rank": 3,
-      "path": "/items/komeda-11840.html"
-    },
-    {
-      "rank": 4,
-      "path": "/items/komeda-11852.html"
-    },
-    {
-      "rank": 5,
-      "path": "/items/starbucks-4524785658097.html"
-    },
-    {
-      "rank": 6,
-      "path": "/items/tullys-drink-tea-26h_cabernet_sauvignon_fruit_tea.html"
-    },
-    {
-      "rank": 7,
       "path": "/items/starbucks-4524785654648.html"
     },
     {
-      "rank": 8,
+      "rank": 4,
       "path": "/items/starbucks-4524785657380.html"
     },
     {
-      "rank": 9,
+      "rank": 5,
+      "path": "/items/komeda-11840.html"
+    },
+    {
+      "rank": 6,
       "path": "/items/tullys-drink-tea-2tiramisu_royal_milk_tea.html"
     },
     {
-      "rank": 10,
-      "path": "/items/doutor-20261109113352.html"
-    },
-    {
-      "rank": 11,
+      "rank": 7,
       "path": "/items/doutor-20261109114049.html"
     },
     {
-      "rank": 12,
-      "path": "/items/doutor-20261109114606.html"
+      "rank": 8,
+      "path": "/items/komeda-11663.html"
     },
     {
-      "rank": 13,
+      "rank": 9,
+      "path": "/items/komeda-11852.html"
+    },
+    {
+      "rank": 10,
       "path": "/items/komeda-11853.html"
     },
     {
-      "rank": 14,
+      "rank": 11,
       "path": "/items/starbucks-4524785656369.html"
     },
     {
-      "rank": 15,
-      "path": "/items/tullys-sweets-26mille_crepes_cake_strawberry.html"
+      "rank": 12,
+      "path": "/items/starbucks-4524785658097.html"
     },
     {
-      "rank": 16,
+      "rank": 13,
+      "path": "/items/tullys-drink-tea-26h_cabernet_sauvignon_fruit_tea.html"
+    },
+    {
+      "rank": 14,
       "path": "/items/doutor-20261109113720.html"
     },
     {
-      "rank": 17,
+      "rank": 15,
+      "path": "/items/doutor-20261109114606.html"
+    },
+    {
+      "rank": 16,
       "path": "/items/excelsior-20261102154113.html"
     },
     {
-      "rank": 18,
-      "path": "/items/excelsior-20261124123237.html"
+      "rank": 17,
+      "path": "/items/komeda-11854.html"
     },
     {
-      "rank": 19,
+      "rank": 18,
       "path": "/items/starbucks-4524785648777.html"
     },
     {
+      "rank": 19,
+      "path": "/items/tullys-drink-other_d-26h_melon_soda.html"
+    },
+    {
       "rank": 20,
-      "path": "/items/tullys-drink-coffee-26cinnamon_churros_soy_latte.html"
+      "path": "/items/doutor-20261109113352.html"
     }
   ]
 }
