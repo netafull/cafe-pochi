@@ -464,5 +464,11 @@
   "コーヒー豆",
   "ドリップ",
   "パック入"
- ]
+ ],
+ "record_regular": true,
+ "regular_max_new_per_run": 20,
+ "regular_switch_max_per_run": 10,
+ "regular_detail_max_per_run_by_chain": {
+  "komeda": 8
+ }
 }

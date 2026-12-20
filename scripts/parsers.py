@@ -461,6 +461,26 @@ def parse_tullys_press(html: str, year_hint: int | None = None) -> list[dict]:
 
 KOMEDA_BASE = "https://eu.komeda.co.jp"
 KOMEDA_MENU_URL_PATH = "/v1/hp/menu?brand_type=1&category=903"
+# 全メニュー(category を付けない。2026-12-20に全244品を確認)。定番の記録に使う
+KOMEDA_ALL_MENU_URL_PATH = "/v1/hp/menu?brand_type=1"
+# 定番として読まない大カテゴリ。1-5 は「おやつ｜物販」(豆・粉・ドリップ・食器・持ち帰りのパン等の物販)
+KOMEDA_REGULAR_SKIP_LARGE = ("1-5",)
+
+
+def komeda_regulars(menu: dict) -> list[dict]:
+    """parse_komeda_menu の結果(全メニュー)から定番の候補を返す(2026-12-20から)。
+    期間限定・非表示・セットメニュー(単品との組み合わせ)・物販(KOMEDA_REGULAR_SKIP_LARGE)・
+    大カテゴリの無い品・価格の無い品(0円を含む)は除く。"""
+    out = []
+    for it in menu["items"]:
+        if it["is_limited_time"] or it["is_hidden"] or it["is_setmenu"]:
+            continue
+        if not it["large_type"] or it["large_type"] in KOMEDA_REGULAR_SKIP_LARGE:
+            continue
+        if not it["price_min"]:
+            continue
+        out.append(it)
+    return out
 KOMEDA_PUBLIC_URL = "https://www.komeda.co.jp/menu/?brand=1"
 KOMEDA_NEWS_URL = "https://www.komeda.co.jp/news/"
 

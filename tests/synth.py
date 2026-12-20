@@ -143,12 +143,12 @@ def komeda_menu_json(items: list[dict], wrap: str = "dict") -> str:
     for it in items:
         m = {"id": it["id"], "name": it["name"], "large_type": it.get("large_type", "1-3"),
              "national_price_eatin": it.get("price", "530～590円"), "national_price_takeout": "",
-             "is_limited_time": it.get("limited", True), "is_recommendation": True, "is_hidden": it.get("hidden", False),
-             "is_sold_out": False, "is_setmenu": False}
+             "is_limited_time": it.get("limited", True), "is_recommendation": it.get("recommendation", True),
+             "is_hidden": it.get("hidden", False), "is_sold_out": False, "is_setmenu": it.get("setmenu", False)}
         menus.append(m)
     constant = {"fields": [{"name": "large_type", "display_name": "大カテゴリ", "values": [
         {"id": "1-2", "display_name": "ドリンク"}, {"id": "1-3", "display_name": "デザート"},
-        {"id": "1-4", "display_name": "スナック"}]}]}
+        {"id": "1-4", "display_name": "スナック"}, {"id": "1-5", "display_name": "おやつ｜物販"}]}]}
     if wrap == "list":
         return json.dumps(menus, ensure_ascii=False)
     return json.dumps({"constant": constant, "menus": menus}, ensure_ascii=False)
