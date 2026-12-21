@@ -104,13 +104,19 @@ class TestParsers(unittest.TestCase):
 
 
 class TestCrawl(unittest.TestCase):
-    def test_first_run_records_limited_only(self):
+    def test_first_run_records_limited_and_regulars_apart(self):
         with TempData():
             _, st = sm(saintmarc_site(), D1)
             self.assertTrue(st["saintmarc"]["list_ok"])
-            names = {p["name"] for p in crawl.load_chain_products("saintmarc")}
-            self.assertEqual(names, {"テストチョコクロ", "テストサンド", "テストショコラ",
-                                     "テストBOX (テスト監修チョコ)"})
+            self.assertEqual(st["saintmarc"]["new_products"], 4)  # 定番は「新規」に数えない
+            kinds = {p["name"]: (p["limited_kind"], p["category"]) for p in crawl.load_chain_products("saintmarc")}
+            # 定番(2026-12-20から)は【期間限定】の付かない品。モーニング・ランチは時間帯の限定なので記録しない
+            self.assertEqual(kinds, {
+                "テストチョコクロ": ("期間限定", "ベーカリー"), "テストサンド": ("期間限定", "ベーカリー"),
+                "テストショコラ": ("期間限定", "ドリンク"), "テストBOX (テスト監修チョコ)": ("期間限定", "ベーカリー"),
+                "定番パン": ("定番", "ベーカリー"), "定番コーヒー": ("定番", "ドリンク"), "定番プリン": ("定番", "デザート"),
+                "定番ホットサンド": ("定番", "ホットサンド"), "定番パスタ": ("定番", "パスタ")})
+            self.assertIsNone(prod("saintmarc", "7002")["launch_date"])
 
     def test_same_name_merged_with_set_price(self):
         with TempData():
@@ -146,7 +152,33 @@ class TestCrawl(unittest.TestCase):
             sm(site, D1)
             _, st = sm(site, D2)
             self.assertEqual(st["saintmarc"]["new_products"], 0)
-            self.assertEqual(len(crawl.load_chain_products("saintmarc")), 4)
+            self.assertEqual(st["saintmarc"].get("regular_created", 0), 0)
+            self.assertEqual(len(crawl.load_chain_products("saintmarc")), 9)
+
+    def test_limited_prefix_removed_switches_to_regular(self):
+        # 【期間限定】が外れて通常メニューに残った品は、画像由来のIDのまま定番に切り替わる
+        with TempData():
+            sm(saintmarc_site(), D1)
+            pages = category_pages()
+            pages["drink"] = S.saintmarc_category_html([
+                S.saintmarc_item("7004", "テストショコラ", [("S", 720), ("M", 780)], limited=False),
+                S.saintmarc_item("7005", "定番コーヒー", [("S", 350)], limited=False)])
+            pages["seasonal"] = S.saintmarc_category_html([S.saintmarc_item("7001", "テストチョコクロ", [(None, 460)])])
+            sm(saintmarc_site(pages), D2)
+            p = prod("saintmarc", "7004")
+            self.assertEqual((p["limited_kind"], p["status"], p["regular_since"]), ("定番", "on_sale", D2))
+
+    def test_regular_category_vanished_stops_end_judgement(self):
+        with TempData():
+            sm(saintmarc_site(), D1)
+            pages = category_pages()
+            # パスタのページに限定の品だけが残り、記録済みの定番が丸ごと読めなくなった
+            pages["pasta"] = S.saintmarc_category_html([S.saintmarc_item("7099", "テスト限定パスタ", [(None, 990)],
+                                                                         limited=True)])
+            for d in (D2, "2026-11-30"):
+                _, st = sm(saintmarc_site(pages), d)
+                self.assertFalse(st["saintmarc"]["list_ok"])
+            self.assertEqual(prod("saintmarc", "7008")["status"], "on_sale")
 
 
 if __name__ == "__main__":
