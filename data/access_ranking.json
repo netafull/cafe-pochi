@@ -1,10 +1,10 @@
 {
   "version": 1,
   "site": "cafe",
-  "generated_at": "2026-12-21T07:07:21+09:00",
+  "generated_at": "2026-12-22T07:07:58+09:00",
   "period": {
-    "start": "2026-12-14",
-    "end": "2026-12-20"
+    "start": "2026-12-15",
+    "end": "2026-12-21"
   },
   "items": [
     {
@@ -21,71 +21,71 @@
     },
     {
       "rank": 4,
-      "path": "/items/komeda-11853.html"
-    },
-    {
-      "rank": 5,
-      "path": "/items/doutor-20261109114606.html"
-    },
-    {
-      "rank": 6,
       "path": "/items/komeda-11663.html"
     },
     {
-      "rank": 7,
-      "path": "/items/komeda-11840.html"
-    },
-    {
-      "rank": 8,
+      "rank": 5,
       "path": "/items/starbucks-4524785654648.html"
     },
     {
-      "rank": 9,
-      "path": "/items/starbucks-4524785658097.html"
+      "rank": 6,
+      "path": "/items/tullys-drink-coffee-26cinnamon_churros_soy_latte.html"
     },
     {
-      "rank": 10,
-      "path": "/items/tullys-drink-tea-2tiramisu_royal_milk_tea.html"
-    },
-    {
-      "rank": 11,
+      "rank": 7,
       "path": "/items/excelsior-20261102154113.html"
     },
     {
-      "rank": 12,
-      "path": "/items/komeda-11852.html"
+      "rank": 8,
+      "path": "/items/komeda-11853.html"
     },
     {
-      "rank": 13,
+      "rank": 9,
       "path": "/items/starbucks-4524785648777.html"
     },
     {
-      "rank": 14,
-      "path": "/items/starbucks-4524785657380.html"
+      "rank": 10,
+      "path": "/items/starbucks-4524785658097.html"
     },
     {
-      "rank": 15,
-      "path": "/items/tullys-drink-other_d-26h_melon_soda.html"
+      "rank": 11,
+      "path": "/items/tullys-drink-tea-2tiramisu_royal_milk_tea.html"
     },
     {
-      "rank": 16,
-      "path": "/items/tullys-drink-tea-26h_cabernet_sauvignon_fruit_tea.html"
-    },
-    {
-      "rank": 17,
-      "path": "/items/tullys-drink-tea-ginger_honey_lemonade_tea.html"
-    },
-    {
-      "rank": 18,
+      "rank": 12,
       "path": "/items/doutor-20261109113720.html"
     },
     {
-      "rank": 19,
+      "rank": 13,
+      "path": "/items/doutor-20261109114606.html"
+    },
+    {
+      "rank": 14,
       "path": "/items/excelsior-20261102160408.html"
     },
     {
+      "rank": 15,
+      "path": "/items/komeda-11840.html"
+    },
+    {
+      "rank": 16,
+      "path": "/items/komeda-11852.html"
+    },
+    {
+      "rank": 17,
+      "path": "/items/komeda-11854.html"
+    },
+    {
+      "rank": 18,
+      "path": "/items/starbucks-4524785614468.html"
+    },
+    {
+      "rank": 19,
+      "path": "/items/starbucks-4524785651944.html"
+    },
+    {
       "rank": 20,
-      "path": "/items/excelsior-20261124123237.html"
+      "path": "/items/starbucks-4524785656369.html"
     }
   ]
 }
