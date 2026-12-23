@@ -1,26 +1,26 @@
 {
  "doutor": {
-  "checked_at": "2026-12-23",
-  "count": 7
+  "checked_at": "2026-12-24",
+  "count": 6
  },
  "excelsior": {
-  "checked_at": "2026-12-23",
+  "checked_at": "2026-12-24",
   "count": 6
  },
  "komeda": {
-  "checked_at": "2026-12-23",
+  "checked_at": "2026-12-24",
   "count": 19
  },
  "saintmarc": {
-  "checked_at": "2026-12-23",
+  "checked_at": "2026-12-24",
   "count": 13
  },
  "starbucks": {
-  "checked_at": "2026-12-23",
+  "checked_at": "2026-12-24",
   "count": 35
  },
  "tullys": {
-  "checked_at": "2026-12-23",
+  "checked_at": "2026-12-24",
   "count": 4
  }
 }
