@@ -1,10 +1,10 @@
 {
   "version": 1,
   "site": "cafe",
-  "generated_at": "2026-12-24T07:21:35+09:00",
+  "generated_at": "2026-12-25T07:07:44+09:00",
   "period": {
-    "start": "2026-12-17",
-    "end": "2026-12-23"
+    "start": "2026-12-18",
+    "end": "2026-12-24"
   },
   "items": [
     {
@@ -25,67 +25,67 @@
     },
     {
       "rank": 5,
-      "path": "/items/komeda-11852.html"
-    },
-    {
-      "rank": 6,
-      "path": "/items/doutor-20261109114049.html"
-    },
-    {
-      "rank": 7,
-      "path": "/items/doutor-20261109114606.html"
-    },
-    {
-      "rank": 8,
-      "path": "/items/excelsior-20261102160408.html"
-    },
-    {
-      "rank": 9,
-      "path": "/items/excelsior-20261102161015.html"
-    },
-    {
-      "rank": 10,
-      "path": "/items/komeda-11853.html"
-    },
-    {
-      "rank": 11,
-      "path": "/items/starbucks-4524785614468.html"
-    },
-    {
-      "rank": 12,
-      "path": "/items/starbucks-4524785651937.html"
-    },
-    {
-      "rank": 13,
-      "path": "/items/starbucks-4524785651944.html"
-    },
-    {
-      "rank": 14,
-      "path": "/items/starbucks-4524785654648.html"
-    },
-    {
-      "rank": 15,
-      "path": "/items/starbucks-4524785657373.html"
-    },
-    {
-      "rank": 16,
-      "path": "/items/tullys-drink-other_d-26h_melon_soda.html"
-    },
-    {
-      "rank": 17,
       "path": "/items/tullys-drink-tea-2tiramisu_royal_milk_tea.html"
     },
     {
-      "rank": 18,
+      "rank": 6,
+      "path": "/items/komeda-11852.html"
+    },
+    {
+      "rank": 7,
+      "path": "/items/starbucks-4524785654648.html"
+    },
+    {
+      "rank": 8,
       "path": "/items/tullys-drink-tea-ginger_honey_lemonade_tea.html"
     },
     {
+      "rank": 9,
+      "path": "/items/excelsior-20261102160408.html"
+    },
+    {
+      "rank": 10,
+      "path": "/items/excelsior-20261102161015.html"
+    },
+    {
+      "rank": 11,
+      "path": "/items/komeda-11853.html"
+    },
+    {
+      "rank": 12,
+      "path": "/items/starbucks-4524785614468.html"
+    },
+    {
+      "rank": 13,
+      "path": "/items/starbucks-4524785651937.html"
+    },
+    {
+      "rank": 14,
+      "path": "/items/tullys-drink-other_d-26h_melon_soda.html"
+    },
+    {
+      "rank": 15,
+      "path": "/items/doutor-20261109113352.html"
+    },
+    {
+      "rank": 16,
+      "path": "/items/doutor-20261109114049.html"
+    },
+    {
+      "rank": 17,
+      "path": "/items/doutor-20261109114606.html"
+    },
+    {
+      "rank": 18,
+      "path": "/items/excelsior-20261102155247.html"
+    },
+    {
       "rank": 19,
-      "path": "/items/tullys-sweets-26h_pistachio_cake.html"
+      "path": "/items/excelsior-20261102155442.html"
     },
     {
       "rank": 20,
-      "path": "/items/doutor-20261009160520.html"
+      "path": "/items/excelsior-20261102160110.html"
     }
   ]
 }
