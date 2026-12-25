@@ -14,24 +14,37 @@
  "news_date": null,
  "listed_at": null,
  "planned_end_text": null,
- "nutrition": null,
+ "nutrition": {
+  "kcal": 1171.0
+ },
  "nutrition_variants": null,
- "nutrition_note": null,
+ "nutrition_note": "公式サイトで公表されているのはカロリー(kcal)のみです",
  "nutrition_source": {
   "label": "コメダ珈琲店 メニュー",
   "url": "https://www.komeda.co.jp/menu/?brand=1"
  },
- "allergens": null,
+ "allergens": {
+  "contains": [
+   "卵",
+   "乳成分",
+   "小麦",
+   "豚肉",
+   "大豆",
+   "りんご",
+   "ゼラチン"
+  ],
+  "partial": []
+ },
  "allergen_source": {
   "label": "コメダ珈琲店 メニュー",
   "url": "https://www.komeda.co.jp/menu/?brand=1"
  },
- "allergen_note": null,
+ "allergen_note": "ヒレカツ1個あたり148kcal（1個あたりのソース含む）。ドレッシングのカロリー・アレルギーは含みません。「アレルギー検索はこちら」をご参照ください。※揚げ物メニューで使用する揚げ油は、すべて共通のものを使用しています。",
  "limited_kind": "定番",
  "stores_note": "店舗により取り扱いや販売時期が異なります",
  "official_url": "https://www.komeda.co.jp/menu/?brand=1",
  "first_seen_at": "2026-12-23T07:06:00+09:00",
- "last_seen_at": "2026-12-25",
+ "last_seen_at": "2026-12-26",
  "status": "on_sale",
  "ended_observed_at": null,
  "missed_runs": 0,
@@ -45,5 +58,7 @@
  "launch_search_runs": 0,
  "source_list": [
   "eu.komeda.co.jp/v1/hp/menu?brand_type=1"
- ]
+ ],
+ "detail_checked_at": "2026-12-26",
+ "nutrition_label": null
 }

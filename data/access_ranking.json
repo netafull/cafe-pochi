@@ -1,10 +1,10 @@
 {
   "version": 1,
   "site": "cafe",
-  "generated_at": "2026-12-25T07:07:44+09:00",
+  "generated_at": "2026-12-26T07:08:12+09:00",
   "period": {
-    "start": "2026-12-18",
-    "end": "2026-12-24"
+    "start": "2026-12-19",
+    "end": "2026-12-25"
   },
   "items": [
     {
@@ -33,35 +33,35 @@
     },
     {
       "rank": 7,
-      "path": "/items/starbucks-4524785654648.html"
-    },
-    {
-      "rank": 8,
-      "path": "/items/tullys-drink-tea-ginger_honey_lemonade_tea.html"
-    },
-    {
-      "rank": 9,
-      "path": "/items/excelsior-20261102160408.html"
-    },
-    {
-      "rank": 10,
-      "path": "/items/excelsior-20261102161015.html"
-    },
-    {
-      "rank": 11,
-      "path": "/items/komeda-11853.html"
-    },
-    {
-      "rank": 12,
       "path": "/items/starbucks-4524785614468.html"
     },
     {
+      "rank": 8,
+      "path": "/items/starbucks-4524785654648.html"
+    },
+    {
+      "rank": 9,
+      "path": "/items/tullys-drink-tea-ginger_honey_lemonade_tea.html"
+    },
+    {
+      "rank": 10,
+      "path": "/items/doutor-20261109114606.html"
+    },
+    {
+      "rank": 11,
+      "path": "/items/excelsior-20261102161015.html"
+    },
+    {
+      "rank": 12,
+      "path": "/items/komeda-11853.html"
+    },
+    {
       "rank": 13,
-      "path": "/items/starbucks-4524785651937.html"
+      "path": "/items/starbucks-4524785648777.html"
     },
     {
       "rank": 14,
-      "path": "/items/tullys-drink-other_d-26h_melon_soda.html"
+      "path": "/items/starbucks-4524785651937.html"
     },
     {
       "rank": 15,
@@ -73,19 +73,19 @@
     },
     {
       "rank": 17,
-      "path": "/items/doutor-20261109114606.html"
-    },
-    {
-      "rank": 18,
       "path": "/items/excelsior-20261102155247.html"
     },
     {
-      "rank": 19,
+      "rank": 18,
       "path": "/items/excelsior-20261102155442.html"
     },
     {
-      "rank": 20,
+      "rank": 19,
       "path": "/items/excelsior-20261102160110.html"
+    },
+    {
+      "rank": 20,
+      "path": "/items/excelsior-20261102160408.html"
     }
   ]
 }

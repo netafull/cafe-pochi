@@ -15,15 +15,15 @@
  "listed_at": null,
  "planned_end_text": null,
  "nutrition": {
-  "kcal": 236,
+  "kcal": 237,
   "protein_g": 5.9,
-  "fat_g": 12.4,
+  "fat_g": 12.5,
   "carbs_g": 25.2,
   "sugar_g": 24.7,
   "fiber_g": 0.5,
   "salt_g": 0.18,
   "other": {
-   "飽和脂肪酸": "7.6g",
+   "飽和脂肪酸": "7.7g",
    "トランス脂肪酸": "0.21g",
    "ナトリウム": "69mg",
    "カリウム": "390mg",
@@ -34,11 +34,11 @@
   {
    "label": "Short",
    "nutrition": {
-    "kcal": 186,
+    "kcal": 187,
     "protein_g": 5.0,
-    "fat_g": 10.2,
+    "fat_g": 10.3,
     "carbs_g": 18.6,
-    "sugar_g": 18.1,
+    "sugar_g": 18.2,
     "fiber_g": 0.5,
     "salt_g": 0.15,
     "other": {
@@ -53,15 +53,15 @@
   {
    "label": "Tall",
    "nutrition": {
-    "kcal": 236,
+    "kcal": 237,
     "protein_g": 5.9,
-    "fat_g": 12.4,
+    "fat_g": 12.5,
     "carbs_g": 25.2,
     "sugar_g": 24.7,
     "fiber_g": 0.5,
     "salt_g": 0.18,
     "other": {
-     "飽和脂肪酸": "7.6g",
+     "飽和脂肪酸": "7.7g",
      "トランス脂肪酸": "0.21g",
      "ナトリウム": "69mg",
      "カリウム": "390mg",
@@ -72,15 +72,15 @@
   {
    "label": "Grande",
    "nutrition": {
-    "kcal": 301,
+    "kcal": 302,
     "protein_g": 7.6,
-    "fat_g": 15.2,
+    "fat_g": 15.3,
     "carbs_g": 33.5,
-    "sugar_g": 32.6,
+    "sugar_g": 32.7,
     "fiber_g": 0.9,
     "salt_g": 0.22,
     "other": {
-     "飽和脂肪酸": "9.3g",
+     "飽和脂肪酸": "9.4g",
      "トランス脂肪酸": "0.25g",
      "ナトリウム": "86mg",
      "カリウム": "579mg",
@@ -91,15 +91,15 @@
   {
    "label": "Venti",
    "nutrition": {
-    "kcal": 322,
+    "kcal": 323,
     "protein_g": 7.7,
-    "fat_g": 14.9,
+    "fat_g": 15.0,
     "carbs_g": 39.4,
     "sugar_g": 38.2,
     "fiber_g": 1.2,
     "salt_g": 0.22,
     "other": {
-     "飽和脂肪酸": "9.2g",
+     "飽和脂肪酸": "9.3g",
      "トランス脂肪酸": "0.25g",
      "ナトリウム": "84mg",
      "カリウム": "691mg",
@@ -129,7 +129,7 @@
  "stores_note": "スターバックス コーヒー",
  "official_url": "https://menu.starbucks.co.jp/4524785140837",
  "first_seen_at": "2026-11-03T17:16:51+09:00",
- "last_seen_at": "2026-12-25",
+ "last_seen_at": "2026-12-26",
  "status": "on_sale",
  "ended_observed_at": null,
  "missed_runs": 0,
@@ -145,5 +145,12 @@
   "menu.starbucks.co.jp/api/v1/list?tag=new",
   "product.starbucks.co.jp/allergy/json/nutritions.json"
  ],
- "nutrition_label": "Tall"
+ "nutrition_label": "Tall",
+ "nutrition_changes": [
+  {
+   "date": "2026-12-26",
+   "from_kcal": 236,
+   "to_kcal": 237
+  }
+ ]
 }

@@ -1,0 +1,73 @@
+{
+ "chain": "starbucks",
+ "product_id": "4524785661004",
+ "name": "濃いくち 抹茶 クリーミー フラペチーノ®",
+ "category": "ビバレッジ",
+ "price": 700,
+ "price_max": null,
+ "price_note": "公式サイトの新作一覧の表示(税込)。サイズや店内飲食・持ち帰りで異なります",
+ "price_variants": null,
+ "launch_date": "2026-12-26",
+ "launch_date_source": "press_release_body",
+ "news_title": "焙煎にこだわり、引き出した香ばしさと奥深いコクのほうじ茶を楽しむ『深煎り焙煎 ほうじ茶 フラペチーノ®』『深煎り焙煎 ほうじ茶 ラテ』12月26日（土）発売",
+ "news_url": "https://stories.starbucks.co.jp/press/2026/pr-2026-1218/",
+ "news_date": "2026-12-18",
+ "listed_at": null,
+ "planned_end_text": null,
+ "nutrition": {
+  "kcal": 399,
+  "protein_g": 6.0,
+  "fat_g": 16.2,
+  "carbs_g": 57.8,
+  "sugar_g": 56.7,
+  "fiber_g": 1.0,
+  "salt_g": 0.53,
+  "other": {
+   "飽和脂肪酸": "10g",
+   "トランス脂肪酸": "0.16g",
+   "ナトリウム": "206mg",
+   "カリウム": "294mg",
+   "カフェイン": "70mg"
+  }
+ },
+ "nutrition_variants": null,
+ "nutrition_note": "ミルクは標準(ミルク変更なし。ミルクを使わない商品はそのまま)の値です。ミルクの変更やカスタマイズで変わります。詳しくは公式サイトでご確認ください",
+ "nutrition_source": {
+  "label": "スターバックス 栄養成分情報",
+  "url": "https://product.starbucks.co.jp/allergy/nutrient/"
+ },
+ "allergens": {
+  "contains": [
+   "卵",
+   "乳",
+   "大豆",
+   "ゼラチン"
+  ],
+  "partial": []
+ },
+ "allergen_source": {
+  "label": "スターバックス アレルゲン情報",
+  "url": "https://product.starbucks.co.jp/allergy/allergen/"
+ },
+ "allergen_note": "ミルクは標準(ミルク変更なし)の場合の情報です",
+ "limited_kind": "季節のおすすめ",
+ "stores_note": "スターバックス コーヒー",
+ "official_url": "https://menu.starbucks.co.jp/4524785661004",
+ "first_seen_at": "2026-12-26T07:05:13+09:00",
+ "last_seen_at": "2026-12-26",
+ "status": "on_sale",
+ "ended_observed_at": null,
+ "missed_runs": 0,
+ "price_history": [
+  {
+   "date": "2026-12-26",
+   "price": 700
+  }
+ ],
+ "launch_search_runs": 1,
+ "source_list": [
+  "menu.starbucks.co.jp/api/v1/list?tag=new",
+  "product.starbucks.co.jp/allergy/json/nutritions.json"
+ ],
+ "nutrition_label": "Tall"
+}

@@ -1,0 +1,71 @@
+{
+ "chain": "starbucks",
+ "product_id": "4524785658578",
+ "name": "北海道産あずきのあんバター ほうじ茶スコーンサンド",
+ "category": "フード",
+ "price": 390,
+ "price_max": null,
+ "price_note": "公式サイトの新作一覧の表示(税込)。サイズや店内飲食・持ち帰りで異なります",
+ "price_variants": null,
+ "launch_date": null,
+ "launch_date_source": null,
+ "news_title": null,
+ "news_url": null,
+ "news_date": null,
+ "listed_at": null,
+ "planned_end_text": null,
+ "nutrition": {
+  "kcal": 334,
+  "protein_g": 4.4,
+  "fat_g": 18.1,
+  "carbs_g": 39.3,
+  "sugar_g": 37.6,
+  "fiber_g": 1.7,
+  "salt_g": 0.5,
+  "other": {
+   "飽和脂肪酸": "9.2g",
+   "トランス脂肪酸": "0.2g",
+   "ナトリウム": "197mg",
+   "カリウム": "88mg"
+  }
+ },
+ "nutrition_variants": null,
+ "nutrition_note": null,
+ "nutrition_source": {
+  "label": "スターバックス 栄養成分情報",
+  "url": "https://product.starbucks.co.jp/allergy/nutrient/"
+ },
+ "allergens": {
+  "contains": [
+   "乳",
+   "小麦",
+   "アーモンド"
+  ],
+  "partial": []
+ },
+ "allergen_source": {
+  "label": "スターバックス アレルゲン情報",
+  "url": "https://product.starbucks.co.jp/allergy/allergen/"
+ },
+ "allergen_note": null,
+ "limited_kind": "季節のおすすめ",
+ "stores_note": "スターバックス コーヒー",
+ "official_url": "https://menu.starbucks.co.jp/4524785658578",
+ "first_seen_at": "2026-12-26T07:05:13+09:00",
+ "last_seen_at": "2026-12-26",
+ "status": "on_sale",
+ "ended_observed_at": null,
+ "missed_runs": 0,
+ "price_history": [
+  {
+   "date": "2026-12-26",
+   "price": 390
+  }
+ ],
+ "launch_search_runs": 1,
+ "source_list": [
+  "menu.starbucks.co.jp/api/v1/list?tag=new",
+  "product.starbucks.co.jp/allergy/json/nutritions.json"
+ ],
+ "nutrition_label": null
+}

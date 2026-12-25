@@ -1,0 +1,72 @@
+{
+ "chain": "starbucks",
+ "product_id": "4524785608863",
+ "name": "コルネッティ ヘーゼルナッツクリーム",
+ "category": "フード",
+ "price": 520,
+ "price_max": null,
+ "price_note": "公式サイトの新作一覧の表示(税込)。サイズや店内飲食・持ち帰りで異なります",
+ "price_variants": null,
+ "launch_date": "2026-12-26",
+ "launch_date_source": "press_release_body",
+ "news_title": "スターバックス リザーブ® カフェより『コルネッティ ティラミス ドルチェプレート』など、新メニューや新たなカスタマイズが12月26日（土）登場「冬は、少し甘やかしていい。」年末年始のカフェタイムを彩る冬のラインアップ",
+ "news_url": "https://stories.starbucks.co.jp/press/2026/pr-2026-1222/",
+ "news_date": "2026-12-22",
+ "listed_at": null,
+ "planned_end_text": null,
+ "nutrition": {
+  "kcal": 362,
+  "protein_g": 5.4,
+  "fat_g": 23.3,
+  "carbs_g": 33.5,
+  "sugar_g": 32.2,
+  "fiber_g": 1.3,
+  "salt_g": 0.75,
+  "other": {
+   "飽和脂肪酸": "12.4g",
+   "トランス脂肪酸": "0.5g",
+   "ナトリウム": "296mg",
+   "カリウム": "120mg"
+  }
+ },
+ "nutrition_variants": null,
+ "nutrition_note": null,
+ "nutrition_source": {
+  "label": "スターバックス 栄養成分情報",
+  "url": "https://product.starbucks.co.jp/allergy/nutrient/"
+ },
+ "allergens": {
+  "contains": [
+   "卵",
+   "乳",
+   "小麦",
+   "大豆"
+  ],
+  "partial": []
+ },
+ "allergen_source": {
+  "label": "スターバックス アレルゲン情報",
+  "url": "https://product.starbucks.co.jp/allergy/allergen/"
+ },
+ "allergen_note": null,
+ "limited_kind": "新作",
+ "stores_note": "リザーブ カフェ(一部店舗のみ)",
+ "official_url": "https://menu.starbucks.co.jp/4524785608863",
+ "first_seen_at": "2026-12-26T07:05:13+09:00",
+ "last_seen_at": "2026-12-26",
+ "status": "on_sale",
+ "ended_observed_at": null,
+ "missed_runs": 0,
+ "price_history": [
+  {
+   "date": "2026-12-26",
+   "price": 520
+  }
+ ],
+ "launch_search_runs": 1,
+ "source_list": [
+  "menu.starbucks.co.jp/api/v1/list?tag=new",
+  "product.starbucks.co.jp/allergy/json/nutritions.json"
+ ],
+ "nutrition_label": null
+}
