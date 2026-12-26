@@ -14,14 +14,30 @@
  "news_date": null,
  "listed_at": null,
  "planned_end_text": null,
- "nutrition": null,
+ "nutrition": {
+  "kcal": 719.0
+ },
  "nutrition_variants": null,
- "nutrition_note": null,
+ "nutrition_note": "公式サイトで公表されているのはカロリー(kcal)のみです",
  "nutrition_source": {
   "label": "コメダ珈琲店 メニュー",
   "url": "https://www.komeda.co.jp/menu/?brand=1"
  },
- "allergens": null,
+ "allergens": {
+  "contains": [
+   "卵",
+   "乳成分",
+   "小麦",
+   "牛肉",
+   "豚肉",
+   "大豆",
+   "鶏肉",
+   "りんご",
+   "ゼラチン",
+   "ごま"
+  ],
+  "partial": []
+ },
  "allergen_source": {
   "label": "コメダ珈琲店 メニュー",
   "url": "https://www.komeda.co.jp/menu/?brand=1"
@@ -31,7 +47,7 @@
  "stores_note": "店舗により取り扱いや販売時期が異なります",
  "official_url": "https://www.komeda.co.jp/menu/?brand=1",
  "first_seen_at": "2026-12-24T07:05:57+09:00",
- "last_seen_at": "2026-12-26",
+ "last_seen_at": "2026-12-27",
  "status": "on_sale",
  "ended_observed_at": null,
  "missed_runs": 0,
@@ -45,5 +61,7 @@
  "launch_search_runs": 0,
  "source_list": [
   "eu.komeda.co.jp/v1/hp/menu?brand_type=1"
- ]
+ ],
+ "detail_checked_at": "2026-12-27",
+ "nutrition_label": null
 }

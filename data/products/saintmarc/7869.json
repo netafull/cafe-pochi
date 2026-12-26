@@ -26,9 +26,9 @@
  "official_url": "https://www.saint-marc-hd.com/saintmarccafe/menu/saintmarccafe/category/bakery_okayama/",
  "first_seen_at": "2026-11-28T15:31:58+09:00",
  "last_seen_at": "2026-12-25",
- "status": "on_sale",
- "ended_observed_at": null,
- "missed_runs": 1,
+ "status": "ended",
+ "ended_observed_at": "2026-12-27",
+ "missed_runs": 2,
  "price_history": [
   {
    "date": "2026-11-28",
@@ -40,5 +40,5 @@
   "www.saint-marc-hd.com/saintmarccafe/menu/saintmarccafe/category/bakery_okayama/",
   "www.saint-marc-hd.com/saintmarccafe/menu/saintmarccafe/category/seasonal/"
  ],
- "last_miss_date": "2026-12-26"
+ "last_miss_date": "2026-12-27"
 }
