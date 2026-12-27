@@ -850,6 +850,108 @@ def sbux_stores_note(e: dict) -> str | None:
     return note
 
 
+# 定番(2026-12-27から): カテゴリ別の一覧API(category_code=beverage / food。10件ずつ、飲料約200・フード約70で約29本)を、
+# 1回の巡回で数本ずつ順番に取る(分割取得)。続きの位置と「いつ一覧で見たか」は data/starbucks_regular_list.json に持つ。
+#  ・定番として読むのは、栄養JSONの STARBUCKS 通常店舗(regular)にあって、季節のおすすめ(c01)・カスタマイズ(c09)でない品。
+#    グッズ(ポットサービス等)は栄養JSONに無いので入らない。リザーブ・ロースタリー・ティー&カフェ専用の品も入れない。
+#  ・新しい定番を作る・価格を更新するのは、その回に取ったページに載っていた品だけ(価格の記録日を実際に見た日にするため)。
+#  ・記録済みの定番が「まだ載っている」とみなすのは、栄養JSONにあって、かつ直近2回の一巡(完了したもの)の中で
+#    一覧に見えた品。ページ送りの途中で並びがずれて1回見落としても、終了にしない。
+#  ・1回に取るページ数は starbucks_regular_pages_per_run まで、かつリクエスト上限(max_requests_per_run)から
+#    使用済みとプレスリリース用の取り置き(robots・RSS・本文の上限)を引いた残りまで。既存の巡回を圧迫しない。
+SBUX_REGULAR_CATEGORIES = ("beverage", "food")
+SBUX_REGULAR_EXCLUDE_CATEGORY_IDS = {"c01", "c09"}  # 季節のおすすめ(限定側で扱う)・カスタマイズ(商品ではない)
+SBUX_REGULAR_PRICE_NOTE = "公式サイトのメニュー一覧の表示(税込)。サイズや店内飲食・持ち帰りで異なります"
+
+
+def sbux_regular_state_path() -> Path:
+    return DATA / "starbucks_regular_list.json"
+
+
+def sbux_regular_qualifies(n: dict) -> bool:
+    """栄養JSONの商品が、定番として読む範囲(STARBUCKS の通常店舗・季節のおすすめ/カスタマイズ以外)か。"""
+    return (n.get("top") == "STARBUCKS" and n.get("store") == "regular" and not n.get("seasonal")
+            and n.get("category_id") not in SBUX_REGULAR_EXCLUDE_CATEGORY_IDS)
+
+
+def sbux_regular_budget(getter, chain: str, st: dict) -> int:
+    """この回に定番の一覧を何ページ取ってよいか。"""
+    per = int(CONFIG.get("starbucks_regular_pages_per_run", 8))
+    limit = MAX_REQUESTS.get(chain)
+    if limit is None:
+        return max(0, per)
+    counts = getattr(getter, "counts", None)
+    used = counts.get(chain, 0) if isinstance(counts, dict) else st["list_requests"] + st["detail_requests"]
+    reserve = 2 + int(CONFIG.get("starbucks_article_fetch_max", 4))  # stories の robots・RSS・記事本文
+    return max(0, min(per, int(limit) - used - reserve))
+
+
+def sbux_regular_fetch(getter, chain: str, st: dict, state: dict, today: str) -> list[dict]:
+    """定番の一覧を予算の範囲で続きから取り、state を進める。取れた項目(category_code 付き)を返す。
+    ブロックは BlockedError のまま上げる。取得失敗・構造変更はその回の取得をやめる(続きの位置は進めない)。"""
+    pages = sbux_regular_budget(getter, chain, st)
+    st["regular_pages"] = 0
+    if pages <= 0:
+        st["regular_pages_skipped"] = True
+        print("[info] starbucks: リクエスト上限の残りが無いので、この回は定番の一覧を取らない", file=sys.stderr)
+        return []
+    cats = state.setdefault("categories", {})
+    cursor = state.setdefault("cursor", {"category": SBUX_REGULAR_CATEGORIES[0], "start": 0})
+    if cursor.get("category") not in SBUX_REGULAR_CATEGORIES:
+        cursor.update(category=SBUX_REGULAR_CATEGORIES[0], start=0)
+    got: list[dict] = []
+    done_this_run: set[str] = set()
+    for _ in range(pages):
+        cat_code = cursor["category"]
+        start = int(cursor.get("start") or 0)
+        if cat_code in done_this_run:
+            break  # 一覧が予算より小さいとき、同じ回に同じページを取り直さない
+        cat = cats.setdefault(cat_code, {})
+        if start == 0 or not cat.get("pass_started"):
+            cat["pass_started"] = today  # 一巡の始まり(先頭のページを取り直す日も、その日を始まりにする)
+        try:
+            page = parsers.parse_sbux_list(getter(chain, f"{SBUX_LIST_BASE}/api/v1/list?category_code={cat_code}&start={start}"))
+            st["list_requests"] += 1
+        except BlockedError:
+            raise
+        except Exception as e:  # noqa: BLE001  取得失敗・構造変更。続きは翌日
+            print(f"[warn] starbucks 定番の一覧 {cat_code} start={start}: {e}", file=sys.stderr)
+            st["regular_list_error"] = f"{cat_code} start={start}: {e}"
+            break
+        st["regular_pages"] += 1
+        cat["count"] = page["count"]
+        got.extend({**it, "category_code": cat_code} for it in page["items"])
+        start += SBUX_PAGE_SIZE
+        if not page["items"] or start >= page["count"]:
+            # 一巡が終わった。完了した一巡の開始日を直近2回分だけ残し、次のカテゴリへ
+            done = list(cat.get("completed_passes") or []) + [cat.get("pass_started") or today]
+            cat["completed_passes"] = done[-2:]
+            cat["pass_started"] = None
+            done_this_run.add(cat_code)
+            nxt = SBUX_REGULAR_CATEGORIES[(SBUX_REGULAR_CATEGORIES.index(cat_code) + 1) % len(SBUX_REGULAR_CATEGORIES)]
+            cursor.update(category=nxt, start=0)
+        else:
+            cursor["start"] = start
+    seen = state.setdefault("items", {})
+    for it in got:
+        seen[it["code"]] = {"name": it["name"], "category_code": it["category_code"], "seen_at": today}
+    # 直近2回の一巡のどちらにも見えなかった品は、もう一覧に居ない(覚えておく必要もない)
+    for code in [c for c, v in seen.items() if not sbux_regular_listed(state, c)]:
+        seen.pop(code)
+    return got
+
+
+def sbux_regular_listed(state: dict, code: str) -> bool:
+    """定番の一覧に「まだ載っている」とみなせるか。完了した一巡が2回そろうまでは、一度でも見えていれば載っている扱い。"""
+    v = (state.get("items") or {}).get(code)
+    if not v:
+        return False
+    passes = ((state.get("categories") or {}).get(v.get("category_code")) or {}).get("completed_passes") or []
+    if len(passes) < 2:
+        return True
+    return str(v.get("seen_at") or "") >= str(passes[-2])
+
+
 class PressSources:
     """発売日の照合に使う記事の一覧。必要になるまで取らない(遅延取得)。取得に失敗したら空のまま続行。"""
 
@@ -922,9 +1024,13 @@ def crawl_starbucks(getter, pending: dict, stats: dict, today: str | None = None
         except Exception as e:  # noqa: BLE001  アレルゲンだけ取れなくても記録は続ける(次回以降に埋める)
             print(f"[warn] starbucks アレルゲンJSON: {e}", file=sys.stderr)
             st["failed"] += 1
+        # 定番の一覧(分割取得)。限定の記録に要る取得が済んでから、残りの予算で取る
+        reg_state = load_json(sbux_regular_state_path(), {})
+        reg_today = sbux_regular_fetch(getter, chain, st, reg_state, today) if regular_enabled() or on_sale_regulars(chain) else []
     except BlockedError as e:
         run.block("list", e)
         return
+    save_json(sbux_regular_state_path(), reg_state, sort_keys=True)
 
     targets = sbux_build_targets(items, nut)
     # 新作一覧に載ることがある定番(日替わりの豆など)は、運営者の指定で記録しない(config の starbucks_exclude_names)
@@ -932,6 +1038,41 @@ def crawl_starbucks(getter, pending: dict, stats: dict, today: str | None = None
     targets = {code: t for code, t in targets.items() if sbux_entry(t)["name"] not in excluded}
     entries = {code: sbux_entry(t) for code, t in targets.items()}
     all_names = [e["name"] for e in entries.values()]
+
+    # 定番: その回に取ったページの品(価格つき・新規の候補)を先に、続いて記録済みでまだ載っている品(価格なし。追跡だけ)
+    regulars: list[dict] = []
+    picked: set[str] = set()
+    for it in reg_today:
+        n = nut.get(it["code"])
+        if it["code"] in picked or not n or not sbux_regular_qualifies(n) or it["name"] in excluded:
+            continue
+        picked.add(it["code"])
+        price, pmax = it["price_min"], it["price_max"]
+        if price is None:
+            price, pmax = it["price"], it["price"]
+        regulars.append({
+            "pid": it["code"], "code": it["code"], "name": it["name"], "price": price, "price_max": pmax,
+            "purchase_methods": it["purchase_methods"], "certain_stores": it["certain_stores"], "nut": n,
+            "category": n["category"], "list_category": it["category_code"],
+            "official_url": f"{SBUX_LIST_BASE}/{it['code']}", "regular": True,
+        })
+    # 販売中の限定の品で、新作一覧・季節のおすすめから外れて定番の一覧に居るもの(entries に無い)も、ここで定番として拾う
+    # (ページを取る日まで待つと、その間に「終了→再登場」になってしまうため)
+    for p in load_chain_products(chain):
+        code = p["product_id"]
+        if p.get("status") != "on_sale" or code in entries:
+            continue
+        n = nut.get(code)
+        if code in picked or not n or not sbux_regular_qualifies(n) or not sbux_regular_listed(reg_state, code):
+            continue
+        picked.add(code)
+        regulars.append({
+            "pid": code, "code": code, "name": p["name"], "price": None, "price_max": None,
+            "purchase_methods": [], "certain_stores": False, "nut": n, "category": n["category"],
+            "official_url": f"{SBUX_LIST_BASE}/{code}", "regular": True,
+        })
+    complete_reg, protect = regular_guard(chain, regulars, entries)
+    add_regulars(chain, entries, regulars, st)
 
     def feed_loader():
         feed = parsers.parse_wp_feed(getter(chain, f"{SBUX_STORIES_BASE}/press/press-releases/feed/"))
@@ -973,9 +1114,14 @@ def crawl_starbucks(getter, pending: dict, stats: dict, today: str | None = None
     def build(e):
         n = e["nut"]
         p = base_product(chain, e["pid"], e["name"], now, today)
-        p["category"] = "ビバレッジ" if n["kind"] == "beverage" else "フード"
-        p["limited_kind"] = "季節のおすすめ" if n["seasonal"] else "新作"
-        p["price_note"] = "公式サイトの新作一覧の表示(税込)。サイズや店内飲食・持ち帰りで異なります" if e["price"] is not None else None
+        if e.get("regular"):
+            p["category"] = e["category"]
+            p["limited_kind"] = REGULAR_KIND
+            p["price_note"] = SBUX_REGULAR_PRICE_NOTE if e["price"] is not None else None
+        else:
+            p["category"] = "ビバレッジ" if n["kind"] == "beverage" else "フード"
+            p["limited_kind"] = "季節のおすすめ" if n["seasonal"] else "新作"
+            p["price_note"] = "公式サイトの新作一覧の表示(税込)。サイズや店内飲食・持ち帰りで異なります" if e["price"] is not None else None
         set_initial_price(p, e["price"], e["price_max"], today)
         p["stores_note"] = sbux_stores_note(e)
         p["official_url"] = e["official_url"]
@@ -984,11 +1130,22 @@ def crawl_starbucks(getter, pending: dict, stats: dict, today: str | None = None
         if n["kind"] == "beverage":
             p["nutrition_note"] = SBUX_MILK_NOTE
             p["allergen_note"] = "ミルクは標準(ミルク変更なし)の場合の情報です"
-        p["source_list"] = ["menu.starbucks.co.jp/api/v1/list?tag=new", "product.starbucks.co.jp/allergy/json/nutritions.json"]
+        p["source_list"] = [f"menu.starbucks.co.jp/api/v1/list?category_code={e['list_category']}" if e.get("regular")
+                            else "menu.starbucks.co.jp/api/v1/list?tag=new",
+                            "product.starbucks.co.jp/allergy/json/nutritions.json"]
         return p
 
     def refresh(p, e):
         p["stores_note"] = sbux_stores_note(e) or p.get("stores_note")
+        if e.get("regular"):
+            # 定番は栄養JSONのカテゴリ(コーヒー・エスプレッソ・デザート…)で分ける。限定から切り替わった品もここで合わせる
+            if e.get("category") and p.get("category") != e["category"]:
+                p["category"] = e["category"]
+            if e.get("price") is not None and p.get("price_note") != SBUX_REGULAR_PRICE_NOTE:
+                p["price_note"] = SBUX_REGULAR_PRICE_NOTE
+            return
+        if p.get("limited_kind_before_regular") is not None:  # 定番から限定に戻った品は、限定の分け方に戻す
+            p["category"] = "ビバレッジ" if e["nut"]["kind"] == "beverage" else "フード"
         if e["nut"]["seasonal"] and p.get("limited_kind") == "新作":
             p["limited_kind"] = "季節のおすすめ"
 
@@ -999,6 +1156,8 @@ def crawl_starbucks(getter, pending: dict, stats: dict, today: str | None = None
         al = allergens.get(e["code"])
         if al is not None:
             apply_allergens(p, {"contains": al["contains"], "partial": []}, today)
+        if is_regular_record(p):
+            return  # 定番は発売日の照合をしない(栄養・アレルゲンは毎日の栄養JSONから。追加の取得は無い)
         if needs_launch(p) and (is_new or int(p.get("launch_search_runs") or 0) < LAUNCH_SEARCH_RUNS_MAX):
             ref = launch_ref(p)
             hit = find_launch(p["name"], press.get(), ref, all_names)
@@ -1008,7 +1167,7 @@ def crawl_starbucks(getter, pending: dict, stats: dict, today: str | None = None
             if hit:
                 apply_launch(p, hit, "press_release")
 
-    run.finish(entries, complete, build, refresh, enrich)
+    run.finish(entries, complete and complete_reg, build, refresh, enrich, present_extra=protect, limited_kind="新作")
 
 
 # ---------------------------------------------------------------------------
