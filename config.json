@@ -490,6 +490,22 @@
  "regular_max_new_per_run": 20,
  "regular_switch_max_per_run": 10,
  "regular_detail_max_per_run_by_chain": {
-  "komeda": 8
- }
+  "komeda": 8,
+  "doutor": 8,
+  "excelsior": 8,
+  "tullys": 8
+ },
+ "regular_max_new_per_run_by_chain": {
+  "doutor": 8,
+  "excelsior": 8,
+  "tullys": 8
+ },
+ "regular_min_listed_days": 180,
+ "regular_price_recheck_days": 14,
+ "doutor_regular_skip_categories": [
+  "morning"
+ ],
+ "excelsior_regular_skip_categories": [
+  "morning"
+ ]
 }

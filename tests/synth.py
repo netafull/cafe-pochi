@@ -356,3 +356,28 @@ def excelsior_allergy_list_html(rows: list[tuple[str, str]]) -> str:
     out = "".join(f'<li><a href="/allergy_check/excelsior_caffe/item/detail/{i}" class="cards_item">'
                   f'<p class="cards_title">{n}</p></a></li>' for i, n in rows)
     return f"<html><body><ul>{out}</ul></body></html>"
+
+
+def tullys_category_html(title: str, sections: list[tuple[str | None, list[tuple[str, str, str]]]]) -> str:
+    """カテゴリ別ページ(/menu/drink/ 等。定番用)。sections = [(h2の見出し|None, [(path, 名前, data-new)])]。
+    説明文・画像は構造だけ(alt は空)。"""
+    body = ""
+    for head, items in sections:
+        if head is not None:
+            body += f'<h2 class="common_title" id="sec">{head}</h2>'
+        lis = "".join(f'<li class="js_item_list_new" data-new="{stamp}"><a href="{path}">'
+                      f'<img src="/menu/uploads/x.jpg" alt=""><p>{name}</p></a></li>' for path, name, stamp in items)
+        body += f'<ul class="item_list list_col_4">{lis}</ul>'
+    return (f'<html><body><article id="menu"><section class="page_title"><h1>{title}</h1></section>'
+            f'<section class="box_content__default">{body}</section></article></body></html>')
+
+
+def doutor_detail_sizes_html(name: str, prices=(("S", "¥ 300"), ("M", "¥ 350"))) -> str:
+    """ドトールの詳細ページ(サイズ別の psize。定番用)。prices = [(サイズ|None, 価格文字列)]"""
+    rows = ""
+    for label, price in prices:
+        sz = f'<div class="s size_class"><span class="size_str">{label}</span></div>' if label else ""
+        rows += (f'<li class="info">{sz}<div class="pprice eatin-price">'
+                 f'<span class="rt_cf_price_eat_in">{price}</span></div></li>')
+    return (f'<html><body><h1 class="dcs-menu-detail-head"><span class="pnam-jp rt_cf_product_name">{name}</span></h1>'
+            f'<ul class="psize">{rows}</ul><p class="mt30 rt_cf_explanation">説明文ダミー</p></body></html>')
