@@ -440,6 +440,43 @@ def parse_tullys_detail(html: str) -> dict | None:
     return {"name": name, "prices": prices, "allergens": allergens, "energy": energy}
 
 
+# 定番(2026-12-27から)を読むカテゴリ別ページ。豆・グッズ(/menu/beans/ 等)は読まない
+TULLYS_CATEGORY_PATHS = ["/menu/drink/", "/menu/food/", "/menu/sweets/"]
+
+
+def parse_tullys_category(html: str) -> list[dict]:
+    """カテゴリ別ページ /menu/drink/ 等 -> [{path, name, listed_at, section}]。
+
+    `<h2 class="common_title" id="coffee">コーヒー／エスプレッソ</h2>` の後ろの
+    `<li class="js_item_list_new" data-new="2023-11-29 01:00:00"><a href="…"><img …><p>カフェラテ</p>` が1商品。
+    section は直前の h2 の見出し(h2 が無いページはページの h1。「その他」は「その他（ドリンク）」のように h1 を添える)。
+    画像・説明文は読まない。1件も読めなければ空リスト(呼び出し側が失敗扱いにする)。"""
+    h1 = re.search(r'<section class="page_title">\s*<h1>(.*?)</h1>', html, re.S)
+    page = clean_text(h1.group(1)) if h1 else ""
+    section = page or None
+    out = []
+    for m in re.finditer(r'<h2 class="common_title"[^>]*>(.*?)</h2>'
+                         r'|<li\b[^>]*\bdata-new="([^"]*)"[^>]*>(.*?)</li>', html, re.S):
+        if m.group(1) is not None:
+            section = clean_text(m.group(1))
+            if section == "その他" and page:
+                section = f"その他（{page}）"
+            continue
+        body = m.group(3)
+        href = re.search(r'<a\b[^>]*\bhref="([^"]+)"', body)
+        name = re.search(r"<p\b[^>]*>(.*?)</p>", body, re.S)
+        if not href or not name:
+            continue
+        stamp = m.group(2).strip()
+        out.append({
+            "path": html_lib.unescape(href.group(1)).split("#")[0],
+            "name": clean_text(name.group(1)),
+            "listed_at": stamp[:10] if re.match(r"\d{4}-\d{2}-\d{2}", stamp) else None,
+            "section": section,
+        })
+    return out
+
+
 def parse_tullys_press(html: str, year_hint: int | None = None) -> list[dict]:
     """プレスリリース一覧 /company/pressrelease/{年}_index.html -> [{date, title, path}]。
     日付は「26/10/08」。"""
@@ -590,6 +627,21 @@ DOUTOR_SEASON_PATH = "/dcs/menu/season.html"
 DOUTOR_CATEGORIES = ["hotdrink", "icedrink", "milano", "hotdog", "hotsandwich", "toast", "morning", "sweets"]
 DOUTOR_ALLERGY_CATEGORIES = ["2-1-", "2-2-", "2-3-"]  # ドリンク / フード / デザート
 DOUTOR_ALLERGY_LIST_PATH = "/allergy_check/doutor_coffee_shop/search/?menu_category={cat}"
+# カテゴリ一覧のタブの表示名(定番のカテゴリに使う。2026-12-27に公式のタブで確認)
+DOUTOR_CATEGORY_LABELS = {"hotdrink": "ホットドリンク", "icedrink": "アイスドリンク", "milano": "ミラノサンド",
+                          "hotdog": "ジャーマンドック", "hotsandwich": "ホットサンド", "toast": "トースト",
+                          "morning": "モーニング・セット", "sweets": "デザート"}
+
+
+def doutor_card_date(card_id: str | None) -> datetime.date | None:
+    """ドトール・エクセルシオールの商品ID(14桁)は公式の登録日時(YYYYMMDDhhmmss)の形をしている
+    (ミルクレープ 20140818181442 など)。日付として読めればその日、読めない古い形式のIDは None。"""
+    if not card_id or not re.fullmatch(r"\d{14}", card_id):
+        return None
+    try:
+        return datetime.date(int(card_id[:4]), int(card_id[4:6]), int(card_id[6:8]))
+    except ValueError:
+        return None
 
 _SUBTITLE_RE = re.compile(r"[~〜～].*?[~〜～]")
 
@@ -895,6 +947,9 @@ EXCELSIOR_CATEGORIES = ["hotdrink", "icedrink", "panini", "rice", "pasta", "soup
                         "morning", "sweets", "alcohol"]
 EXCELSIOR_ALLERGY_CATEGORIES = ["2-1-", "2-2-", "2-3-"]  # ドリンク / フード / デザート
 EXCELSIOR_ALLERGY_LIST_PATH = "/allergy_check/excelsior_caffe/search/?menu_category={cat}"
+EXCELSIOR_CATEGORY_LABELS = {"hotdrink": "ホットドリンク", "icedrink": "アイスドリンク", "panini": "パニーニ",
+                             "rice": "エクセごはん", "pasta": "パスタ", "soup": "スープ", "morning": "モーニングセット",
+                             "sweets": "ケーキ", "alcohol": "アルコール"}
 
 
 def excelsior_name_keys(name: str | None) -> set[str]:
@@ -987,6 +1042,13 @@ def parse_excelsior_detail(html: str) -> dict | None:
     return {"name": clean_text(nm.group(1)), "prices": prices,
             "price": prices[0]["price"] if prices else None,
             "is_new": "menu-detail-img-new" in h}
+
+
+def parse_doutor_detail_sizes(html: str) -> dict | None:
+    """ドトールの商品詳細 /dcs/menu/detail/{id}.html のサイズ別価格(定番用。2026-12-27から)。
+    詳細ページの並び(psize の `<li class="info">` ごとに size_str と rt_cf_price_eat_in)はエクセルシオールと同じなので、
+    同じ読み方をする(2026-12-27に公式のブレンドコーヒー S/M/L で確認)。NEW印の価格は従来の parse_doutor_detail のまま。"""
+    return parse_excelsior_detail(html)
 
 
 def parse_excelsior_allergy_list(html: str) -> list[dict]:

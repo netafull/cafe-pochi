@@ -83,7 +83,8 @@ class TestExcelsiorCrawl(unittest.TestCase):
         with TempData():
             _, st = ex(excelsior_site(), D1)
             self.assertEqual(st["excelsior"]["new_products"], 3)
-            names = {p["name"] for p in crawl.load_chain_products("excelsior")}
+            # 定番(2026-12-27から)はカテゴリ一覧の残りから別に記録されるので、限定の記録だけで比べる
+            names = {p["name"] for p in crawl.load_chain_products("excelsior") if p["limited_kind"] != "定番"}
             self.assertEqual(names, {"テストパニーニ", "テストチャイティー", "テスト新作パニーニ"})
 
     def test_card_id_and_prices(self):
@@ -128,7 +129,7 @@ class TestExcelsiorCrawl(unittest.TestCase):
             ex(site, D1)
             _, st = ex(site, D2)
             self.assertEqual(st["excelsior"]["new_products"], 0)
-            self.assertEqual(len(crawl.load_chain_products("excelsior")), 3)
+            self.assertEqual(len([p for p in crawl.load_chain_products("excelsior") if p["limited_kind"] != "定番"]), 3)
 
 
 if __name__ == "__main__":

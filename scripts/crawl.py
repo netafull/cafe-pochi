@@ -431,6 +431,113 @@ def make_limited(product: dict, kind: str) -> None:
     product.pop("regular_since", None)
 
 
+# --- 詳細ページの後追いが要るチェーン(ドトール・エクセルシオール・タリーズ。2026-12-27から) ---
+# カテゴリ一覧には限定・定番の区別が無い(季節の品も、季節のおすすめ・季節の新商品から外れたあと一覧に残る)。
+# そこで「公式の登録日・掲載日から regular_min_listed_days(180)日以上たっても載っている品」を定番とみなす。
+# 登録日はドトール・エクセルシオールが商品ID(14桁の日時)、タリーズがカテゴリページの data-new(公式の掲載日時)。
+# 日数に届かない品は記録せずに待つ(季節の品を定番として記録しないため)。限定として記録済みの品は、
+# 日数に届くまで今までどおり限定のまま扱う。価格は詳細ページにしかないので、1回に詳細を取る定番の件数は
+# regular_detail_max_per_run_by_chain までにし、リクエスト上限の残りが足りなければ翌日に回す。
+
+def regular_min_days() -> int:
+    return int(CONFIG.get("regular_min_listed_days", 180))
+
+
+def regular_old_enough(since: datetime.date | str | None, today: str, unknown: bool) -> bool:
+    """公式の登録日・掲載日から regular_min_listed_days 日以上たったか。日付が分からなければ unknown を返す。"""
+    if since is None:
+        return unknown
+    try:
+        d = since if isinstance(since, datetime.date) else datetime.date.fromisoformat(str(since)[:10])
+        return (datetime.date.fromisoformat(today) - d).days >= regular_min_days()
+    except ValueError:
+        return unknown
+
+
+def regular_price_due(product: dict, today: str) -> bool:
+    """定番の価格を詳細ページで取り直す時期か(まだ無い・regular_price_recheck_days 日以上たった)。"""
+    last = product.get("price_checked_at")
+    if product.get("price") is None or not last:
+        return True
+    try:
+        days = (datetime.date.fromisoformat(today) - datetime.date.fromisoformat(last)).days
+    except ValueError:
+        return True
+    return days >= int(CONFIG.get("regular_price_recheck_days", 14))
+
+
+def regular_order(chain: str, regulars: list[dict]) -> list[dict]:
+    """詳細の後追いの順番: 記録の無い品(新規)→記録済みで価格の確認が古い品。並べ替えは安定(同じ条件なら一覧の順)。"""
+    def key(e):
+        p = load_product(chain, e["pid"])
+        if p is None:
+            return (0, "")
+        return (1, str(p.get("price_checked_at") or ""))
+    return sorted(regulars, key=key)
+
+
+def requests_left(getter, chain: str) -> int | None:
+    """この回のリクエスト上限の残り。上限・取得数が分からない取得器(テストの偽物)は None(制限なし)。"""
+    limit = MAX_REQUESTS.get(chain)
+    counts = getattr(getter, "counts", None)
+    if limit is None or not isinstance(counts, dict):
+        return None
+    return int(limit) - counts.get(chain, 0)
+
+
+class RegularDetailBudget:
+    """1回の巡回で詳細ページを取る定番の件数(regular_detail_max_per_run_by_chain)と、リクエスト上限の残りの見張り。"""
+
+    def __init__(self, getter, chain: str, st: dict):
+        self.getter, self.chain, self.st = getter, chain, st
+        self.left = int((CONFIG.get("regular_detail_max_per_run_by_chain") or {}).get(chain, 0))
+
+    def take(self, need_requests: int) -> bool:
+        rest = requests_left(self.getter, self.chain)
+        if self.left <= 0 or (rest is not None and rest < need_requests):
+            self.st["regular_detail_deferred"] = self.st.get("regular_detail_deferred", 0) + 1
+            return False
+        self.left -= 1
+        return True
+
+
+def dfam_card_old(card_id: str | None, today: str) -> bool:
+    """ドトール・エクセルシオールのカードが、公式の登録(商品IDの日時)から定番とみなす日数を過ぎているか。
+    日時の形でない古い形式のID(4〜8桁。ココア・ロイヤルミルクティー等の昔からの品)は過ぎている扱い。"""
+    if not card_id:
+        return False
+    return regular_old_enough(parsers.doutor_card_date(card_id), today, unknown=True)
+
+
+def dfam_card_regulars(chain: str, cards: dict[str, dict], taken: set[str], labels: dict[str, str],
+                       skip_cats: set[str], official_url, today: str, st: dict) -> list[dict]:
+    """カテゴリ一覧のカードのうち、定番として読む品(季節のおすすめ・NEW印に無い、登録から日数を過ぎた品)。
+    限定として記録済みの品は、日数を過ぎるまで今までどおり限定(終了判定は present_extra で守られる)。
+    モーニング等(skip_cats)だけに載る品は、時間帯の限定のセットなので定番として読まない(サンマルクカフェと同じ)。"""
+    out = []
+    waiting = 0
+    for cid, c in cards.items():
+        if cid in taken or c.get("is_new"):
+            continue
+        cats = [x for x in c["cats"] if x not in skip_cats]
+        if not cats:
+            continue
+        rec = load_product(chain, cid)
+        old = dfam_card_old(cid, today)
+        if rec is not None and not is_regular_record(rec):
+            if not old:
+                continue
+        elif rec is None and not old:
+            waiting += 1
+            continue
+        out.append({"pid": cid, "name": c["name"], "price": None, "price_max": None, "from": False, "prices": [],
+                    "reservation": None, "card_id": cid, "kind": REGULAR_KIND, "official_url": official_url(cid),
+                    "category": labels.get(cats[0]), "cats": cats, "regular": True})
+    if waiting:
+        st["regular_waiting"] = st.get("regular_waiting", 0) + waiting
+    return out
+
+
 # ---------------------------------------------------------------------------
 # robots.txt
 # ---------------------------------------------------------------------------
@@ -1230,6 +1337,42 @@ def crawl_tullys(getter, pending: dict, stats: dict, today: str | None = None) -
                         "official_url": TULLYS_BASE + it["path"], "price": None, "price_max": None}
     st["skipped_non_food"] = skipped
 
+    # 定番(2026-12-27から): カテゴリ別ページ(ドリンク・フード・スイーツの3本)。1本でも読めない回は定番を読まない
+    # (記録済みの定番は終了判定から外す。限定の記録・終了判定は今までどおり続ける)
+    regulars: list[dict] = []
+    if regular_enabled() or on_sale_regulars(chain):
+        cat_items: list[dict] = []
+        cat_ok = True
+        try:
+            for path in CONFIG.get("tullys_category_paths") or parsers.TULLYS_CATEGORY_PATHS:
+                if not robots.allowed(TULLYS_BASE, path):
+                    cat_ok = False
+                    continue
+                try:
+                    got = parsers.parse_tullys_category(getter(chain, TULLYS_BASE + path))
+                    st["list_requests"] += 1
+                except BlockedError:
+                    raise
+                except Exception as e:  # noqa: BLE001
+                    print(f"[warn] tullys 定番のカテゴリ {path} 取得失敗(この回は定番を読まない): {e}", file=sys.stderr)
+                    cat_ok = False
+                    continue
+                if not got:
+                    print(f"[warn] tullys 定番のカテゴリ {path}: 商品が0件(構造変更の疑い。この回は定番を読まない)", file=sys.stderr)
+                    cat_ok = False
+                    continue
+                cat_items.extend(got)
+        except BlockedError as e:
+            run.block("list(category)", e)
+            return
+        if cat_ok:
+            regulars = tullys_regulars(chain, cat_items, entries, prefixes, today, st)
+        else:
+            st["regular_list_error"] = True
+    complete_reg, protect = regular_guard(chain, regulars, entries)
+    add_regulars(chain, entries, regular_order(chain, regulars), st)
+    reg_budget = RegularDetailBudget(getter, chain, st)
+
     def press_loader():
         out = []
         years = {today[:4]}
@@ -1259,13 +1402,40 @@ def crawl_tullys(getter, pending: dict, stats: dict, today: str | None = None) -
         p["nutrition_source"] = {"label": "タリーズコーヒー 商品情報", "url": e["official_url"]}
         p["allergen_source"] = {"label": "タリーズコーヒー 商品情報", "url": e["official_url"]}
         p["source_list"] = ["www.tullys.co.jp/menu/seasonal_lineup/"]
+        if e.get("regular"):
+            # 定番はカテゴリページの見出し(コーヒー／エスプレッソ・サンドイッチ…)で分ける。
+            # 公式の掲載日(data-new)は定番かどうかの判定にだけ使い、記録しない(表示は記録開始日)
+            p["category"] = e.get("category") or p["category"]
+            p["listed_at"] = None
+            p["limited_kind"] = REGULAR_KIND
+            p["tullys_path"] = e["path"]
+            p["source_list"] = ["www.tullys.co.jp" + e["page"]]
         return p
 
     def refresh(p, e):
+        if e.get("regular"):
+            if e.get("category") and p.get("category") != e["category"]:
+                p["category"] = e["category"]
+            if p.get("tullys_path") != e["path"]:
+                # 年の接頭辞の付け替えなどで公式のURLが変わった定番(名前で同じ記録に引き継いだ)
+                if p.get("tullys_path") or e.get("carried"):
+                    p.setdefault("path_changes", []).append({"date": today, "from": p.get("tullys_path") or "", "to": e["path"]})
+                p["tullys_path"] = e["path"]
+                p["official_url"] = e["official_url"]
+                p["nutrition_source"] = {"label": "タリーズコーヒー 商品情報", "url": e["official_url"]}
+                p["allergen_source"] = {"label": "タリーズコーヒー 商品情報", "url": e["official_url"]}
+            return
         if e.get("listed_at") and not p.get("listed_at"):
             p["listed_at"] = e["listed_at"]
 
     def enrich(p, e, is_new):
+        if is_regular_record(p):
+            # 定番: 詳細ページ(価格・kcal・アレルゲン)は新規と regular_price_recheck_days ごと。別枠の上限まで。発売日は探さない
+            if not regular_price_due(p, today) or not reg_budget.take(1):
+                return
+            tullys_detail(p, e, p.get("price") is None and not p.get("price_history"))
+            p["price_checked_at"] = today
+            return
         if needs_launch(p) and (is_new or int(p.get("launch_search_runs") or 0) < LAUNCH_SEARCH_RUNS_MAX):
             hit = find_launch(p["name"], press.get(), launch_ref(p), all_names)
             if hit:
@@ -1276,6 +1446,9 @@ def crawl_tullys(getter, pending: dict, stats: dict, today: str | None = None) -
             if not due_for_recheck(p, today) or recheck_left["n"] <= 0:
                 return
             recheck_left["n"] -= 1
+        tullys_detail(p, e, is_new)
+
+    def tullys_detail(p, e, is_new):
         if not robots.allowed(TULLYS_BASE, e["path"]):
             return
         html = getter(chain, TULLYS_BASE + e["path"])
@@ -1306,7 +1479,56 @@ def crawl_tullys(getter, pending: dict, stats: dict, today: str | None = None) -
                                 "none_listed": d["allergens"]["none_listed"]}, today)
             p["allergen_note"] = TULLYS_ALLERGEN_NOTE
 
-    run.finish(entries, True, build, refresh, enrich)
+    run.finish(entries, complete_reg, build, refresh, enrich, present_extra=protect, limited_kind="季節の新商品")
+
+
+def tullys_regulars(chain: str, cat_items: list[dict], entries: dict[str, dict], prefixes: tuple, today: str,
+                    st: dict) -> list[dict]:
+    """カテゴリ別ページの品のうち、定番として読むもの。
+    ・季節の新商品(entries)にある品は限定を優先する。豆・グッズ(prefixes の外)は読まない
+    ・公式の掲載日(data-new)から日数を過ぎた品が定番。過ぎていない品は記録せずに待つ。
+      限定として記録済みの品は、日数を過ぎるまで今までどおり(季節の新商品から外れたら終了)
+    ・公式のURL(年の接頭辞つきのslug)が変わった定番は、同じ大分類(drink/food/sweets)・同じ名前で、元のURLが
+      今日のページに無い記録済みの定番が1件だけあれば、その記録に引き継ぐ(日数を待たない)"""
+    paths_today = {it["path"] for it in cat_items}
+    orphans: dict[tuple[str, str], list[str]] = {}
+    for p in load_chain_products(chain):
+        if is_regular_record(p) and p.get("tullys_path") and p["tullys_path"] not in paths_today:
+            key = (p["product_id"].split("-", 1)[0], parsers.normalize_name(p["name"]))
+            orphans.setdefault(key, []).append(p["product_id"])
+    out: list[dict] = []
+    seen: set[str] = set()
+    waiting = 0
+    for it in cat_items:
+        if not it["path"].startswith(prefixes):
+            continue
+        pid = tullys_pid(it["path"])
+        if pid in entries or pid in seen:
+            continue
+        seen.add(pid)
+        rec = load_product(chain, pid)
+        old = regular_old_enough(it.get("listed_at"), today, unknown=False)
+        carried = None
+        if rec is None:
+            cands = orphans.get((pid.split("-", 1)[0], parsers.normalize_name(it["name"]))) or []
+            if len(cands) == 1 and cands[0] not in entries and cands[0] not in seen:
+                carried = cands[0]
+        if carried:
+            seen.add(carried)
+            pid = carried
+        elif rec is not None and not is_regular_record(rec):
+            if not old:
+                continue
+        elif rec is None and not old:
+            waiting += 1
+            continue
+        page = "/" + "/".join(it["path"].strip("/").split("/")[:2]) + "/"
+        out.append({"pid": pid, "path": it["path"], "name": it["name"], "listed_at": it.get("listed_at"),
+                    "official_url": TULLYS_BASE + it["path"], "price": None, "price_max": None,
+                    "category": it.get("section"), "page": page, "carried": bool(carried), "regular": True})
+    if waiting:
+        st["regular_waiting"] = st.get("regular_waiting", 0) + waiting
+    return out
 
 
 # ---------------------------------------------------------------------------
@@ -1539,8 +1761,11 @@ def crawl_doutor(getter, pending: dict, stats: dict, today: str | None = None) -
     name_ids = {parsers.normalize_name(p["name"]): p["product_id"] for p in existing_all
                 if p["product_id"].startswith("sx-")}
     entries: dict[str, dict] = {}
+    season_regulars: list[dict] = []
     matched_cards: set[str] = set()
     skipped_goods = list((season or {}).get("skipped") or [])
+    labels = parsers.DOUTOR_CATEGORY_LABELS
+    reg_active = regular_enabled() or bool(on_sale_regulars(chain))
     for it in (season or {}).get("items", []):
         keys = parsers.doutor_name_keys(it["name"])
         card_id = next((cid for cid, ks in card_keys.items() if ks & keys and cid not in matched_cards), None)
@@ -1551,19 +1776,38 @@ def crawl_doutor(getter, pending: dict, stats: dict, today: str | None = None) -
         else:
             pid = name_ids.get(norm) or parsers.stable_id("sx", it["name"])
         price, pmax, from_flag = doutor_price_pair(it["prices"])
-        entries[pid] = {
+        e = {
             "pid": pid, "name": it["name"], "price": price, "price_max": pmax, "from": from_flag,
             "prices": it["prices"], "reservation": it.get("reservation"), "card_id": card_id,
             "kind": "季節のおすすめ", "official_url": doutor_official_url(card_id),
         }
+        # 定番(2026-12-27から): 季節のおすすめのページには定番(ミルクレープ等)も並ぶ。公式の登録から日数を過ぎた品は
+        # 季節のおすすめに載っていても定番として扱う(価格はこのページの表示を使う)
+        if reg_active and card_id and not e.get("reservation") and dfam_card_old(card_id, today):
+            cats = list(cards[card_id]["cats"])
+            season_regulars.append({**e, "kind": REGULAR_KIND, "regular": True, "cats": cats,
+                                    "category": labels.get(cats[0]) if cats else None})
+            continue
+        entries[pid] = e
     # カテゴリ一覧でNEW印の付いた商品のうち、季節のおすすめに載っていないもの
     for cid, c in cards.items():
         if c["is_new"] and cid not in matched_cards and cid not in entries:
             entries[cid] = {"pid": cid, "name": c["name"], "price": None, "price_max": None, "from": False,
                             "prices": [], "reservation": None, "card_id": cid, "kind": "新商品（NEW）",
                             "official_url": doutor_official_url(cid), "need_price": True}
-    present_extra = set(cards) | {pid for pid, e in entries.items()}
+    present_extra = set(cards) | {pid for pid, e in entries.items()} | {e["pid"] for e in season_regulars}
     st["skipped_goods"] = skipped_goods
+
+    # 定番(2026-12-27から): 季節のおすすめの定番と、カテゴリ一覧のカード(登録から日数を過ぎた品)
+    regulars: list[dict] = []
+    if reg_active:
+        skip = set(CONFIG.get("doutor_regular_skip_categories") or ["morning"])
+        regulars = season_regulars + dfam_card_regulars(
+            chain, cards, matched_cards | set(entries) | {e["pid"] for e in season_regulars}, labels, skip,
+            doutor_official_url, today, st)
+    complete_reg, protect = regular_guard(chain, regulars, entries)
+    add_regulars(chain, entries, regular_order(chain, regulars), st)
+    reg_budget = RegularDetailBudget(getter, chain, st)
 
     allergy_lists: dict[str, list[dict]] = {}
     recheck_left = {"n": RECHECK_MAX}
@@ -1605,6 +1849,12 @@ def crawl_doutor(getter, pending: dict, stats: dict, today: str | None = None) -
         p["nutrition_source"] = {"label": "ドトール アレルギー・栄養成分情報", "url": DOUTOR_ALLERGY_TOP}
         p["allergen_source"] = {"label": "ドトール アレルギー・栄養成分情報", "url": DOUTOR_ALLERGY_TOP}
         p["source_list"] = ["www.doutor.co.jp/dcs/menu/season.html"] + ([f"www.doutor.co.jp/dcs/menu/list/{c}.html" for c in (cards.get(e["card_id"]) or {}).get("cats", [])] if e.get("card_id") else [])
+        if e.get("regular"):
+            p["category"] = e.get("category")
+            if e.get("card_id") and e["pid"] == e["card_id"]:
+                p["id_kind"] = "detail"  # 古い形式の短いIDもカードの詳細URLのID
+            if e.get("price") is None:  # カードだけの定番は季節のおすすめのページを出典にしない
+                p["source_list"] = [f"www.doutor.co.jp/dcs/menu/list/{c}.html" for c in e.get("cats") or []]
         return p
 
     def apply_doutor_prices(p, e, initial: bool) -> None:
@@ -1629,8 +1879,43 @@ def crawl_doutor(getter, pending: dict, stats: dict, today: str | None = None) -
             p["official_url"] = e["official_url"]
         if e["price"] is not None:
             apply_doutor_prices(p, e, False)
+        if e.get("regular"):
+            if e.get("category") and p.get("category") != e["category"]:
+                p["category"] = e["category"]
+        elif (p.get("limited_kind_before_regular") is not None and not is_regular_record(p)
+              and p.get("limited_kind") != e["kind"]):
+            p["limited_kind"] = e["kind"]  # 定番から限定に戻った品は、その回の限定の種別に合わせる
+
+    def regular_enrich(p, e, is_new):
+        """定番: 価格は詳細ページ(サイズ別。新規・regular_price_recheck_days ごと)、栄養・アレルゲンは限定と同じ
+        アレルギーサイトの名前照合(まだ空の品だけ、7日ごと)。1回の件数は別枠の上限まで。発売日は探さない。"""
+        if e.get("price") is not None:
+            p["price_checked_at"] = today  # 季節のおすすめのページの価格を見た
+        need_price = e.get("price") is None and bool(e.get("card_id")) and regular_price_due(p, today)
+        need_nut = (p.get("nutrition") is None or p.get("allergens") is None) and (is_new or due_for_recheck(p, today))
+        if not (need_price or need_nut):
+            return
+        if not reg_budget.take((1 if need_price else 0) + ((0 if allergy_lists else 4) + 2 if need_nut else 0)):
+            return
+        if need_price:
+            d = parsers.parse_doutor_detail_sizes(getter(chain, DOUTOR_BASE + f"/dcs/menu/detail/{e['card_id']}.html"))
+            st["detail_requests"] += 1
+            if d is None:
+                raise ValueError("詳細ページの構造が想定と違う")
+            p["price_checked_at"] = today
+            if d["prices"]:
+                pe = {**e, "price": d["prices"][0]["price"], "price_max": None, "prices": d["prices"], "from": False}
+                had = bool(p.get("price_history"))
+                apply_doutor_prices(p, pe, not had)
+                if had:
+                    record_price(p, pe["price"], None, today)
+        if need_nut:
+            fill_nutrition(p)
 
     def enrich(p, e, is_new):
+        if is_regular_record(p):
+            regular_enrich(p, e, is_new)
+            return
         if e.get("need_price") and e["price"] is None and p.get("price") is None and (is_new or recheck_left["n"] > 0):
             d = parsers.parse_doutor_detail(getter(chain, DOUTOR_BASE + f"/dcs/menu/detail/{e['card_id']}.html"))
             st["detail_requests"] += 1
@@ -1646,6 +1931,9 @@ def crawl_doutor(getter, pending: dict, stats: dict, today: str | None = None) -
             return
         if not is_new:
             recheck_left["n"] -= 1
+        fill_nutrition(p)
+
+    def fill_nutrition(p):
         p["detail_checked_at"] = today
         if not load_allergy_lists():
             return
@@ -1676,7 +1964,8 @@ def crawl_doutor(getter, pending: dict, stats: dict, today: str | None = None) -
             apply_allergens(p, allerg, today)
             p["allergen_note"] = "「●」は含む、「△」はのり・しらす・二枚貝の漁法に由来する条件つきの表示(公式の凡例)。工場製造時や店舗調理時に混入する可能性があります"
 
-    run.finish(entries, all_ok and bool(entries), build, refresh, enrich, present_extra=present_extra)
+    run.finish(entries, all_ok and bool(entries) and complete_reg, build, refresh, enrich,
+               present_extra=present_extra | protect, limited_kind="季節のおすすめ")
 
 
 
@@ -2034,8 +2323,11 @@ def crawl_excelsior(getter, pending: dict, stats: dict, today: str | None = None
     name_ids = {parsers.normalize_name(p["name"]): p["product_id"] for p in existing_all
                 if p["product_id"].startswith("ex-")}
     entries: dict[str, dict] = {}
+    season_regulars: list[dict] = []
     matched_cards: set[str] = set()
     skipped_goods = list((season or {}).get("skipped") or [])
+    labels = parsers.EXCELSIOR_CATEGORY_LABELS
+    reg_active = regular_enabled() or bool(on_sale_regulars(chain))
     for it in (season or {}).get("items", []):
         keys = parsers.excelsior_name_keys(it["name"])
         card_id = next((cid for cid, ks in card_keys.items() if ks & keys and cid not in matched_cards), None)
@@ -2046,18 +2338,35 @@ def crawl_excelsior(getter, pending: dict, stats: dict, today: str | None = None
         else:
             pid = name_ids.get(norm) or parsers.stable_id("ex", it["name"])
         price, pmax, from_flag = doutor_price_pair(it["prices"])
-        entries[pid] = {
+        e = {
             "pid": pid, "name": it["name"], "price": price, "price_max": pmax, "from": from_flag,
             "prices": it["prices"], "card_id": card_id,
             "kind": "季節のおすすめ", "official_url": excelsior_official_url(card_id),
         }
+        # 定番(2026-12-27から): 公式の登録から日数を過ぎた品は、季節のおすすめに載っていても定番(ドトールと同じ)
+        if reg_active and card_id and dfam_card_old(card_id, today):
+            cats = list(cards[card_id]["cats"])
+            season_regulars.append({**e, "kind": REGULAR_KIND, "regular": True, "cats": cats,
+                                    "category": labels.get(cats[0]) if cats else None})
+            continue
+        entries[pid] = e
     for cid, c in cards.items():
         if c["is_new"] and cid not in matched_cards and cid not in entries:
             entries[cid] = {"pid": cid, "name": c["name"], "price": None, "price_max": None, "from": False,
                             "prices": [], "card_id": cid, "kind": "新商品（NEW）",
                             "official_url": excelsior_official_url(cid), "need_price": True}
-    present_extra = set(cards) | {pid for pid, e in entries.items()}
+    present_extra = set(cards) | {pid for pid, e in entries.items()} | {e["pid"] for e in season_regulars}
     st["skipped_goods"] = skipped_goods
+
+    regulars: list[dict] = []
+    if reg_active:
+        skip = set(CONFIG.get("excelsior_regular_skip_categories") or ["morning"])
+        regulars = season_regulars + dfam_card_regulars(
+            chain, cards, matched_cards | set(entries) | {e["pid"] for e in season_regulars}, labels, skip,
+            excelsior_official_url, today, st)
+    complete_reg, protect = regular_guard(chain, regulars, entries)
+    add_regulars(chain, entries, regular_order(chain, regulars), st)
+    reg_budget = RegularDetailBudget(getter, chain, st)
 
     allergy_lists: dict[str, list[dict]] = {}
     recheck_left = {"n": RECHECK_MAX}
@@ -2098,6 +2407,12 @@ def crawl_excelsior(getter, pending: dict, stats: dict, today: str | None = None
         p["nutrition_source"] = {"label": "エクセルシオール カフェ アレルギー・栄養成分情報", "url": EXCELSIOR_ALLERGY_TOP}
         p["allergen_source"] = {"label": "エクセルシオール カフェ アレルギー・栄養成分情報", "url": EXCELSIOR_ALLERGY_TOP}
         p["source_list"] = ["www.doutor.co.jp/exc/menu/recommend.html"] + ([f"www.doutor.co.jp/exc/menu/list/{c}.html" for c in (cards.get(e["card_id"]) or {}).get("cats", [])] if e.get("card_id") else [])
+        if e.get("regular"):
+            p["category"] = e.get("category")
+            if e.get("card_id") and e["pid"] == e["card_id"]:
+                p["id_kind"] = "detail"
+            if e.get("price") is None:
+                p["source_list"] = [f"www.doutor.co.jp/exc/menu/list/{c}.html" for c in e.get("cats") or []]
         return p
 
     def apply_excelsior_prices(p, e, initial: bool) -> None:
@@ -2117,8 +2432,42 @@ def crawl_excelsior(getter, pending: dict, stats: dict, today: str | None = None
             p["official_url"] = e["official_url"]
         if e["price"] is not None:
             apply_excelsior_prices(p, e, False)
+        if e.get("regular"):
+            if e.get("category") and p.get("category") != e["category"]:
+                p["category"] = e["category"]
+        elif (p.get("limited_kind_before_regular") is not None and not is_regular_record(p)
+              and p.get("limited_kind") != e["kind"]):
+            p["limited_kind"] = e["kind"]
+
+    def regular_enrich(p, e, is_new):
+        """定番: ドトールと同じ(価格は詳細ページ、栄養・アレルゲンはアレルギーサイト。別枠の上限まで)。"""
+        if e.get("price") is not None:
+            p["price_checked_at"] = today
+        need_price = e.get("price") is None and bool(e.get("card_id")) and regular_price_due(p, today)
+        need_nut = (p.get("nutrition") is None or p.get("allergens") is None) and (is_new or due_for_recheck(p, today))
+        if not (need_price or need_nut):
+            return
+        if not reg_budget.take((1 if need_price else 0) + ((0 if allergy_lists else 4) + 2 if need_nut else 0)):
+            return
+        if need_price:
+            d = parsers.parse_excelsior_detail(getter(chain, EXCELSIOR_BASE + f"/exc/menu/detail/{e['card_id']}.html"))
+            st["detail_requests"] += 1
+            if d is None:
+                raise ValueError("詳細ページの構造が想定と違う")
+            p["price_checked_at"] = today
+            if d["prices"]:
+                pe = {**e, "price": d["prices"][0]["price"], "price_max": None, "prices": d["prices"], "from": False}
+                had = bool(p.get("price_history"))
+                apply_excelsior_prices(p, pe, not had)
+                if had:
+                    record_price(p, pe["price"], None, today)
+        if need_nut:
+            fill_nutrition(p)
 
     def enrich(p, e, is_new):
+        if is_regular_record(p):
+            regular_enrich(p, e, is_new)
+            return
         if e.get("need_price") and e["price"] is None and p.get("price") is None and (is_new or recheck_left["n"] > 0):
             d = parsers.parse_excelsior_detail(getter(chain, EXCELSIOR_BASE + f"/exc/menu/detail/{e['card_id']}.html"))
             st["detail_requests"] += 1
@@ -2133,6 +2482,9 @@ def crawl_excelsior(getter, pending: dict, stats: dict, today: str | None = None
             return
         if not is_new:
             recheck_left["n"] -= 1
+        fill_nutrition(p)
+
+    def fill_nutrition(p):
         p["detail_checked_at"] = today
         if not load_allergy_lists():
             return
@@ -2163,7 +2515,8 @@ def crawl_excelsior(getter, pending: dict, stats: dict, today: str | None = None
             apply_allergens(p, allerg, today)
             p["allergen_note"] = "「●」は含む、「△」はのり・しらす・二枚貝の漁法に由来する条件つきの表示(公式の凡例)。工場製造時や店舗調理時に混入する可能性があります"
 
-    run.finish(entries, all_ok and bool(entries), build, refresh, enrich, present_extra=present_extra)
+    run.finish(entries, all_ok and bool(entries) and complete_reg, build, refresh, enrich,
+               present_extra=present_extra | protect, limited_kind="季節のおすすめ")
 
 
 CRAWLERS = {"starbucks": crawl_starbucks, "tullys": crawl_tullys, "komeda": crawl_komeda, "doutor": crawl_doutor, "saintmarc": crawl_saintmarc, "excelsior": crawl_excelsior}

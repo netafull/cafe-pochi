@@ -69,8 +69,10 @@ class TestDoutorFirstRun(unittest.TestCase):
     def test_records_season_items_and_excludes_non_products(self):
         with TempData():
             _, st = dt(doutor_site(), D1)
-            names = {p["name"] for p in crawl.load_chain_products("doutor")}
-            self.assertEqual(names, {"テストクレープ", "定番ミルクレープ", "テストオレ ～安納芋使用～", "テストクリスマスケーキ（5号）"})
+            # 定番(2026-12-27から): 登録の古いカード(定番ミルクレープ 2014年)は季節のおすすめに載っていても定番
+            names = {p["name"] for p in crawl.load_chain_products("doutor") if p["limited_kind"] != "定番"}
+            self.assertEqual(names, {"テストクレープ", "テストオレ ～安納芋使用～", "テストクリスマスケーキ（5号）"})
+            self.assertEqual(prod("doutor", CARD_REG)["limited_kind"], "定番")
             self.assertEqual(st["doutor"]["skipped_goods"], ["テスト豆ブレンド"])  # 豆・ドリップ等は記録しない
             self.assertTrue(st["doutor"]["list_ok"])
 
@@ -148,8 +150,9 @@ class TestDoutorTracking(unittest.TestCase):
                 dt(gone_season, d)
             self.assertEqual(prod("doutor", CARD_REG)["status"], "on_sale")
             # カテゴリ一覧からも消えた -> 2日続けて(別の日)で終了
+            # (デザートに別の定番を残す。定番のカテゴリが丸ごと消えた回は終了判定をしない安全装置があるため)
             gone_both = doutor_site(season=season_html(drop=("定番ミルクレープ",)),
-                                    cards={"sweets": [(CARD_CREPE, "テストクレープ", True)],
+                                    cards={"sweets": [(CARD_CREPE, "テストクレープ", True), ("20150101000000", "定番ケーキ", False)],
                                            "icedrink": [(CARD_DRINK, "テストオレ～安納芋使用～", False)]})
             dt(gone_both, D3)
             self.assertEqual(prod("doutor", CARD_REG)["status"], "on_sale")
