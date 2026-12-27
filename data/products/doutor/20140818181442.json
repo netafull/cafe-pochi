@@ -2,7 +2,7 @@
  "chain": "doutor",
  "product_id": "20140818181442",
  "name": "ミルクレープ",
- "category": null,
+ "category": "デザート",
  "price": 440,
  "price_max": null,
  "price_note": null,
@@ -44,11 +44,11 @@
   "url": "https://allergy.doutor.co.jp/allergy_check/doutor_coffee_shop/"
  },
  "allergen_note": "「●」は含む、「△」はのり・しらす・二枚貝の漁法に由来する条件つきの表示(公式の凡例)。工場製造時や店舗調理時に混入する可能性があります",
- "limited_kind": "季節のおすすめ",
+ "limited_kind": "定番",
  "stores_note": "店舗により取り扱いや価格が異なる場合があります",
  "official_url": "https://www.doutor.co.jp/dcs/menu/detail/20140818181442.html",
  "first_seen_at": "2026-11-03T17:18:29+09:00",
- "last_seen_at": "2026-11-25",
+ "last_seen_at": "2026-12-28",
  "status": "on_sale",
  "ended_observed_at": null,
  "missed_runs": 0,
@@ -66,5 +66,7 @@
   "www.doutor.co.jp/dcs/menu/list/sweets.html"
  ],
  "detail_checked_at": "2026-11-03",
- "nutrition_label": null
+ "nutrition_label": null,
+ "regular_since": "2026-12-28",
+ "limited_kind_before_regular": "季節のおすすめ"
 }

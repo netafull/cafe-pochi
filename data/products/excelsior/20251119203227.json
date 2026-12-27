@@ -1,0 +1,103 @@
+{
+ "chain": "excelsior",
+ "product_id": "20251119203227",
+ "name": "マサラチャイティー",
+ "category": "ホットドリンク",
+ "price": 600,
+ "price_max": null,
+ "price_note": null,
+ "price_variants": [
+  {
+   "label": "R",
+   "price": 600
+  },
+  {
+   "label": "L",
+   "price": 660
+  }
+ ],
+ "launch_date": null,
+ "launch_date_source": null,
+ "news_title": null,
+ "news_url": null,
+ "news_date": null,
+ "listed_at": null,
+ "planned_end_text": null,
+ "nutrition": {
+  "kcal": 102.0,
+  "protein_g": 3.4,
+  "fat_g": 3.9,
+  "carbs_g": 13.1,
+  "salt_g": 0.09,
+  "other": {
+   "カフェイン": "44mg"
+  }
+ },
+ "nutrition_variants": [
+  {
+   "label": "Rサイズ",
+   "nutrition": {
+    "kcal": 102.0,
+    "protein_g": 3.4,
+    "fat_g": 3.9,
+    "carbs_g": 13.1,
+    "salt_g": 0.09,
+    "other": {
+     "カフェイン": "44mg"
+    }
+   }
+  },
+  {
+   "label": "Lサイズ",
+   "nutrition": {
+    "kcal": 137.0,
+    "protein_g": 4.6,
+    "fat_g": 5.3,
+    "carbs_g": 17.7,
+    "salt_g": 0.12,
+    "other": {
+     "カフェイン": "59mg"
+    }
+   }
+  }
+ ],
+ "nutrition_note": "1食当たりの値(公式の表記)。商品や店舗ごとで異なる場合があります",
+ "nutrition_source": {
+  "label": "エクセルシオール カフェ アレルギー・栄養成分情報",
+  "url": "https://allergy.doutor.co.jp/allergy_check/excelsior_caffe/"
+ },
+ "allergens": {
+  "contains": [
+   "乳"
+  ],
+  "partial": []
+ },
+ "allergen_source": {
+  "label": "エクセルシオール カフェ アレルギー・栄養成分情報",
+  "url": "https://allergy.doutor.co.jp/allergy_check/excelsior_caffe/"
+ },
+ "allergen_note": "「●」は含む、「△」はのり・しらす・二枚貝の漁法に由来する条件つきの表示(公式の凡例)。工場製造時や店舗調理時に混入する可能性があります",
+ "limited_kind": "定番",
+ "stores_note": "店舗により取り扱いや価格が異なる場合があります",
+ "official_url": "https://www.doutor.co.jp/exc/menu/detail/20251119203227.html",
+ "first_seen_at": "2026-12-28T07:08:17+09:00",
+ "last_seen_at": "2026-12-28",
+ "status": "on_sale",
+ "ended_observed_at": null,
+ "missed_runs": 0,
+ "price_history": [
+  {
+   "date": "2026-12-28",
+   "price": 600
+  }
+ ],
+ "launch_search_runs": 0,
+ "id_kind": "detail",
+ "source_list": [
+  "www.doutor.co.jp/exc/menu/list/hotdrink.html"
+ ],
+ "price_checked_at": "2026-12-28",
+ "price_from": false,
+ "detail_checked_at": "2026-12-28",
+ "nutrition_label": "Rサイズ"
+}

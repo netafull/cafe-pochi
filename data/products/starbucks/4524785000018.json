@@ -1,0 +1,146 @@
+{
+ "chain": "starbucks",
+ "product_id": "4524785000018",
+ "name": "ブリュード コーヒー",
+ "category": "コーヒー",
+ "price": 415,
+ "price_max": 565,
+ "price_note": "公式サイトのメニュー一覧の表示(税込)。サイズや店内飲食・持ち帰りで異なります",
+ "price_variants": null,
+ "launch_date": null,
+ "launch_date_source": null,
+ "news_title": null,
+ "news_url": null,
+ "news_date": null,
+ "listed_at": null,
+ "planned_end_text": null,
+ "nutrition": {
+  "kcal": 18,
+  "protein_g": 1.1,
+  "fat_g": 0.0,
+  "carbs_g": 3.3,
+  "sugar_g": 2.6,
+  "fiber_g": 0.7,
+  "salt_g": 0.01,
+  "other": {
+   "飽和脂肪酸": "0g",
+   "トランス脂肪酸": "0g",
+   "ナトリウム": "6mg",
+   "カリウム": "404mg",
+   "カフェイン": "276mg"
+  }
+ },
+ "nutrition_variants": [
+  {
+   "label": "Short",
+   "nutrition": {
+    "kcal": 13,
+    "protein_g": 0.8,
+    "fat_g": 0.0,
+    "carbs_g": 2.3,
+    "sugar_g": 1.8,
+    "fiber_g": 0.5,
+    "salt_g": 0.01,
+    "other": {
+     "飽和脂肪酸": "0g",
+     "トランス脂肪酸": "0g",
+     "ナトリウム": "4mg",
+     "カリウム": "277mg",
+     "カフェイン": "189mg"
+    }
+   }
+  },
+  {
+   "label": "Tall",
+   "nutrition": {
+    "kcal": 18,
+    "protein_g": 1.1,
+    "fat_g": 0.0,
+    "carbs_g": 3.3,
+    "sugar_g": 2.6,
+    "fiber_g": 0.7,
+    "salt_g": 0.01,
+    "other": {
+     "飽和脂肪酸": "0g",
+     "トランス脂肪酸": "0g",
+     "ナトリウム": "6mg",
+     "カリウム": "404mg",
+     "カフェイン": "276mg"
+    }
+   }
+  },
+  {
+   "label": "Grande",
+   "nutrition": {
+    "kcal": 24,
+    "protein_g": 1.4,
+    "fat_g": 0.0,
+    "carbs_g": 4.3,
+    "sugar_g": 3.4,
+    "fiber_g": 1.0,
+    "salt_g": 0.02,
+    "other": {
+     "飽和脂肪酸": "0g",
+     "トランス脂肪酸": "0g",
+     "ナトリウム": "7mg",
+     "カリウム": "531mg",
+     "カフェイン": "362mg"
+    }
+   }
+  },
+  {
+   "label": "Venti",
+   "nutrition": {
+    "kcal": 31,
+    "protein_g": 1.9,
+    "fat_g": 0.0,
+    "carbs_g": 5.6,
+    "sugar_g": 4.3,
+    "fiber_g": 1.2,
+    "salt_g": 0.02,
+    "other": {
+     "飽和脂肪酸": "0g",
+     "トランス脂肪酸": "0g",
+     "ナトリウム": "9mg",
+     "カリウム": "681mg",
+     "カフェイン": "464mg"
+    }
+   }
+  }
+ ],
+ "nutrition_note": "ミルクは標準(ミルク変更なし。ミルクを使わない商品はそのまま)の値です。ミルクの変更やカスタマイズで変わります。詳しくは公式サイトでご確認ください",
+ "nutrition_source": {
+  "label": "スターバックス 栄養成分情報",
+  "url": "https://product.starbucks.co.jp/allergy/nutrient/"
+ },
+ "allergens": {
+  "contains": [],
+  "partial": []
+ },
+ "allergen_source": {
+  "label": "スターバックス アレルゲン情報",
+  "url": "https://product.starbucks.co.jp/allergy/allergen/"
+ },
+ "allergen_note": "ミルクは標準(ミルク変更なし)の場合の情報です",
+ "limited_kind": "定番",
+ "stores_note": "スターバックス コーヒー",
+ "official_url": "https://menu.starbucks.co.jp/4524785000018",
+ "first_seen_at": "2026-12-28T07:05:12+09:00",
+ "last_seen_at": "2026-12-28",
+ "status": "on_sale",
+ "ended_observed_at": null,
+ "missed_runs": 0,
+ "price_history": [
+  {
+   "date": "2026-12-28",
+   "price": 415,
+   "price_max": 565
+  }
+ ],
+ "launch_search_runs": 0,
+ "source_list": [
+  "menu.starbucks.co.jp/api/v1/list?category_code=beverage",
+  "product.starbucks.co.jp/allergy/json/nutritions.json"
+ ],
+ "nutrition_label": "Tall"
+}

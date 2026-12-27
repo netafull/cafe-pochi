@@ -54,7 +54,7 @@
  "stores_note": "スターバックス コーヒー",
  "official_url": "https://menu.starbucks.co.jp/4524785658585",
  "first_seen_at": "2026-12-26T07:05:13+09:00",
- "last_seen_at": "2026-12-27",
+ "last_seen_at": "2026-12-28",
  "status": "on_sale",
  "ended_observed_at": null,
  "missed_runs": 0,
@@ -64,7 +64,7 @@
    "price": 660
   }
  ],
- "launch_search_runs": 2,
+ "launch_search_runs": 3,
  "source_list": [
   "menu.starbucks.co.jp/api/v1/list?tag=new",
   "product.starbucks.co.jp/allergy/json/nutritions.json"

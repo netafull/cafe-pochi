@@ -1,0 +1,148 @@
+{
+ "chain": "starbucks",
+ "product_id": "4524785344143",
+ "name": "エスプレッソ  アフォガート フラペチーノ®",
+ "category": "フラペチーノ®",
+ "price": 610,
+ "price_max": 760,
+ "price_note": "公式サイトのメニュー一覧の表示(税込)。サイズや店内飲食・持ち帰りで異なります",
+ "price_variants": null,
+ "launch_date": null,
+ "launch_date_source": null,
+ "news_title": null,
+ "news_url": null,
+ "news_date": null,
+ "listed_at": null,
+ "planned_end_text": null,
+ "nutrition": {
+  "kcal": 440,
+  "protein_g": 4.2,
+  "fat_g": 28.4,
+  "carbs_g": 42.2,
+  "sugar_g": 41.5,
+  "fiber_g": 0.7,
+  "salt_g": 0.52,
+  "other": {
+   "飽和脂肪酸": "18.2g",
+   "トランス脂肪酸": "0.44g",
+   "ナトリウム": "192mg",
+   "カリウム": "431mg",
+   "カフェイン": "160mg"
+  }
+ },
+ "nutrition_variants": [
+  {
+   "label": "Short",
+   "nutrition": {
+    "kcal": 386,
+    "protein_g": 3.3,
+    "fat_g": 23.6,
+    "carbs_g": 40.3,
+    "sugar_g": 39.9,
+    "fiber_g": 0.4,
+    "salt_g": 0.5,
+    "other": {
+     "飽和脂肪酸": "15.2g",
+     "トランス脂肪酸": "0.37g",
+     "ナトリウム": "186mg",
+     "カリウム": "284mg",
+     "カフェイン": "80mg"
+    }
+   }
+  },
+  {
+   "label": "Tall",
+   "nutrition": {
+    "kcal": 440,
+    "protein_g": 4.2,
+    "fat_g": 28.4,
+    "carbs_g": 42.2,
+    "sugar_g": 41.5,
+    "fiber_g": 0.7,
+    "salt_g": 0.52,
+    "other": {
+     "飽和脂肪酸": "18.2g",
+     "トランス脂肪酸": "0.44g",
+     "ナトリウム": "192mg",
+     "カリウム": "431mg",
+     "カフェイン": "160mg"
+    }
+   }
+  },
+  {
+   "label": "Grande",
+   "nutrition": {
+    "kcal": 646,
+    "protein_g": 5.8,
+    "fat_g": 38.5,
+    "carbs_g": 69.3,
+    "sugar_g": 68.6,
+    "fiber_g": 0.8,
+    "salt_g": 0.8,
+    "other": {
+     "飽和脂肪酸": "24.9g",
+     "トランス脂肪酸": "0.59g",
+     "ナトリウム": "300mg",
+     "カリウム": "519mg",
+     "カフェイン": "160mg"
+    }
+   }
+  },
+  {
+   "label": "Venti",
+   "nutrition": {
+    "kcal": 768,
+    "protein_g": 6.9,
+    "fat_g": 46.1,
+    "carbs_g": 81.6,
+    "sugar_g": 80.5,
+    "fiber_g": 1.1,
+    "salt_g": 0.99,
+    "other": {
+     "飽和脂肪酸": "29.7g",
+     "トランス脂肪酸": "0.72g",
+     "ナトリウム": "371mg",
+     "カリウム": "686mg",
+     "カフェイン": "239mg"
+    }
+   }
+  }
+ ],
+ "nutrition_note": "ミルクは標準(ミルク変更なし。ミルクを使わない商品はそのまま)の値です。ミルクの変更やカスタマイズで変わります。詳しくは公式サイトでご確認ください",
+ "nutrition_source": {
+  "label": "スターバックス 栄養成分情報",
+  "url": "https://product.starbucks.co.jp/allergy/nutrient/"
+ },
+ "allergens": {
+  "contains": [
+   "乳"
+  ],
+  "partial": []
+ },
+ "allergen_source": {
+  "label": "スターバックス アレルゲン情報",
+  "url": "https://product.starbucks.co.jp/allergy/allergen/"
+ },
+ "allergen_note": "ミルクは標準(ミルク変更なし)の場合の情報です",
+ "limited_kind": "定番",
+ "stores_note": "スターバックス コーヒー",
+ "official_url": "https://menu.starbucks.co.jp/4524785344143",
+ "first_seen_at": "2026-12-28T07:05:12+09:00",
+ "last_seen_at": "2026-12-28",
+ "status": "on_sale",
+ "ended_observed_at": null,
+ "missed_runs": 0,
+ "price_history": [
+  {
+   "date": "2026-12-28",
+   "price": 610,
+   "price_max": 760
+  }
+ ],
+ "launch_search_runs": 0,
+ "source_list": [
+  "menu.starbucks.co.jp/api/v1/list?category_code=beverage",
+  "product.starbucks.co.jp/allergy/json/nutritions.json"
+ ],
+ "nutrition_label": "Tall"
+}
