@@ -114,6 +114,7 @@
   "excelsior": 5
  },
  "starbucks_article_fetch_max": 10,
+ "starbucks_regular_pages_per_run": 8,
  "starbucks_exclude_names": [
   "トゥデイズ コーヒー"
  ],

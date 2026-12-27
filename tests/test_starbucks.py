@@ -125,7 +125,7 @@ class TestStarbucksFirstRun(unittest.TestCase):
         with TempData():
             sb(site, D1)
         self.assertLessEqual(len(site.calls), crawl.MAX_REQUESTS["starbucks"])
-        self.assertEqual(site.count("api/v1/list"), 1)  # 4件なので1ページ
+        self.assertEqual(site.count("api/v1/list?tag="), 1)  # 4件なので1ページ(定番のカテゴリ別一覧は別に数える)
 
 
 class TestStarbucksTracking(unittest.TestCase):
@@ -162,7 +162,7 @@ class TestStarbucksTracking(unittest.TestCase):
         site = make_site(list_items=items, c01_bev=nut, c01_food=[], other_bev=[])
         with TempData():
             _, st = sb(site, D1)
-            self.assertEqual(site.count("api/v1/list"), 3)
+            self.assertEqual(site.count("api/v1/list?tag="), 3)
             self.assertEqual(st["starbucks"]["new_products"], 23)
 
     def test_nutrition_json_failure_records_nothing(self):
