@@ -342,6 +342,8 @@ def burst_filter(chain: str, items: dict, baseline: set[str] | None, pending: di
 #    その回は切り替えない(販売中の扱いは続ける)。逆に定番が限定として載ったら限定に戻す。
 #  ・定番が1件も読めなかった回は、記録済みの定番を終了判定から外して守る。記録済み・販売中の定番がある
 #    カテゴリが丸ごと読めなかった回は、構造変更の疑いとして終了判定をしない(ファミレスポチの 2026-12-06 の対応と同じ)。
+#    2026-12-28から、消えたカテゴリは regular_gone_confirm_days 日で受け入れて終了判定を進める(詳細は regular_guard)。
+#    どちらも通知に出す(collect_problems の regular_failed / regular_gone)。
 #  ・config の record_regular を false にすると、新しい定番の記録は止まる(記録済みの定番の追跡は続く)。
 REGULAR_KIND = "定番"
 
@@ -388,24 +390,79 @@ def add_regulars(chain: str, entries: dict[str, dict], regulars: list[dict], st:
               file=sys.stderr)
 
 
-def regular_guard(chain: str, regulars: list[dict], entries: dict[str, dict]) -> tuple[bool, set[str]]:
+REGULAR_GONE_KEY = "_regular_gone"
+
+
+def regular_gone_confirm_days() -> int:
+    return int(CONFIG.get("regular_gone_confirm_days", 3))
+
+
+def regular_gone_max_ratio() -> float:
+    return float(CONFIG.get("regular_gone_max_ratio", 0.3))
+
+
+def regular_guard(chain: str, regulars: list[dict], entries: dict[str, dict],
+                  run: "Run | None" = None) -> tuple[bool, set[str]]:
     """定番の読み取りの見張り。(終了判定をしてよいか, 終了判定で「まだ載っている」とみなすID) を返す。
-    ・定番が1件も読めなかった: 記録済みの定番を守る(限定の終了判定は続ける)
-    ・記録済み・販売中の定番があるカテゴリが丸ごと読めず、その品が他のカテゴリ・限定にも無い: 終了判定をしない"""
+    ・定番が1件も読めなかった: 記録済みの定番を守る(限定の終了判定は続ける)。通知用に st["regular_unread"]
+    ・記録済み・販売中の定番があるカテゴリが丸ごと読めず、その品が他のカテゴリ・限定にも無い(カテゴリの消失):
+      はじめの regular_gone_confirm_days 日(別の日で数える)は、構造変更の疑いとしてチェーンの終了判定をしない。
+      日数を過ぎても他のカテゴリの定番は読めている(=取得は正常)なら、公式がカテゴリを本当に無くしたとみなし、
+      そのカテゴリの定番も通常の終了判定(MISSES_TO_END 回)に進める(2026-12-28。以前は消えたカテゴリがある限り
+      終了判定が永遠に止まっていた)。ただし消えた定番が記録済み・販売中の定番の regular_gone_max_ratio を超えるときは
+      読み取りの崩れを疑い、日数を過ぎても消えた品は守ったまま(限定の終了判定だけ再開し、要判断として通知する)。
+      日数は run.pending[chain][REGULAR_GONE_KEY] に持つ(run が無い呼び出しは従来どおり毎回止める)。"""
+    st = run.st if run is not None else {}
+    chain_pending = run.pending.setdefault(chain, {}) if run is not None else {}
     recorded = on_sale_regulars(chain)
     if not recorded:
+        chain_pending.pop(REGULAR_GONE_KEY, None)
         return True, set()
     if not regulars:
+        # 取得の予算が無くて取らなかった回(スターバックス)は失敗ではない
+        if not st.get("regular_pages_skipped"):
+            st["regular_unread"] = True
         print(f"[warn] {chain}: 定番が1件も読めない(この回は定番の終了判定をしない)", file=sys.stderr)
         return True, {p["product_id"] for p in recorded}
     read_cats = {e.get("category") or "" for e in regulars}
     read_pids = {e["pid"] for e in regulars} | set(entries)
-    gone = sorted({p.get("category") or "" for p in recorded
-                   if (p.get("category") or "") not in read_cats and p["product_id"] not in read_pids})
-    if gone:
+    missing = [p for p in recorded
+               if (p.get("category") or "") not in read_cats and p["product_id"] not in read_pids]
+    gone = sorted({p.get("category") or "" for p in missing})
+    if not gone:
+        chain_pending.pop(REGULAR_GONE_KEY, None)
+        return True, set()
+    if run is None:
         print(f"[warn] {chain}: 記録済みの定番があるカテゴリが読めない({'・'.join(gone)})(構造変更の疑い。"
               "この回は終了判定をしない)", file=sys.stderr)
         return False, set()
+    today = run.today
+    prev = chain_pending.get(REGULAR_GONE_KEY) or {}
+    cats: dict[str, dict] = {}
+    for c in gone:  # 読めるようになったカテゴリは数え直し(記録から落とす)
+        v = dict((prev.get("categories") or {}).get(c) or {})
+        if v.get("last_date") != today:
+            v = {"first_date": v.get("first_date") or today, "last_date": today, "days": int(v.get("days") or 0) + 1}
+        cats[c] = v
+    days = min(v["days"] for v in cats.values())
+    gone_pids = {p["product_id"] for p in missing}
+    too_many = len(gone_pids) > len(recorded) * regular_gone_max_ratio()
+    confirmed = days >= regular_gone_confirm_days()
+    chain_pending[REGULAR_GONE_KEY] = {"categories": cats, "count": len(gone_pids), "recorded": len(recorded)}
+    st["regular_gone"] = {"categories": gone, "count": len(gone_pids), "recorded": len(recorded),
+                          "days": days, "confirmed": confirmed, "too_many": too_many}
+    label = "・".join(gone)
+    if not confirmed:
+        print(f"[warn] {chain}: 記録済みの定番があるカテゴリが読めない({label})(構造変更の疑い。"
+              f"{days}日目なので、この回は終了判定をしない)", file=sys.stderr)
+        return False, set()
+    if too_many:
+        print(f"[WARNING] {chain}: 定番のカテゴリが読めない({label})が{days}日続いている。消えた定番が"
+              f"{len(gone_pids)}件(記録済み{len(recorded)}件)と多く、読み取りの崩れの疑いがあるので、その品は守ったまま"
+              "限定の終了判定だけ続ける[運営者の判断が必要]", file=sys.stderr)
+        return True, gone_pids
+    print(f"[info] {chain}: 定番のカテゴリが読めない({label})が{days}日続き、他のカテゴリは読めているので、"
+          "公式がカテゴリを無くしたとみなして終了判定を進める", file=sys.stderr)
     return True, set()
 
 
@@ -1178,7 +1235,7 @@ def crawl_starbucks(getter, pending: dict, stats: dict, today: str | None = None
             "purchase_methods": [], "certain_stores": False, "nut": n, "category": n["category"],
             "official_url": f"{SBUX_LIST_BASE}/{code}", "regular": True,
         })
-    complete_reg, protect = regular_guard(chain, regulars, entries)
+    complete_reg, protect = regular_guard(chain, regulars, entries, run)
     add_regulars(chain, entries, regulars, st)
 
     def feed_loader():
@@ -1369,7 +1426,7 @@ def crawl_tullys(getter, pending: dict, stats: dict, today: str | None = None) -
             regulars = tullys_regulars(chain, cat_items, entries, prefixes, today, st)
         else:
             st["regular_list_error"] = True
-    complete_reg, protect = regular_guard(chain, regulars, entries)
+    complete_reg, protect = regular_guard(chain, regulars, entries, run)
     add_regulars(chain, entries, regular_order(chain, regulars), st)
     reg_budget = RegularDetailBudget(getter, chain, st)
 
@@ -1593,9 +1650,13 @@ def crawl_komeda(getter, pending: dict, stats: dict, today: str | None = None) -
         return
     except (ValueError, json.JSONDecodeError) as e:
         print(f"[warn] komeda 全メニューの構造が想定と違う(構造変更の疑い。定番は読まない): {e}", file=sys.stderr)
+        st["regular_list_error"] = f"構造変更の疑い: {e}"
+        regulars = []
     except Exception as e:  # noqa: BLE001
         print(f"[warn] komeda 全メニューの取得失敗(定番は読まない): {e}", file=sys.stderr)
-    complete, protect = regular_guard(chain, regulars, entries)
+        st["regular_list_error"] = f"取得失敗: {e}"
+        regulars = []
+    complete, protect = regular_guard(chain, regulars, entries, run)
     add_regulars(chain, entries, regulars, st)
 
     def notice_loader():
@@ -1805,7 +1866,7 @@ def crawl_doutor(getter, pending: dict, stats: dict, today: str | None = None) -
         regulars = season_regulars + dfam_card_regulars(
             chain, cards, matched_cards | set(entries) | {e["pid"] for e in season_regulars}, labels, skip,
             doutor_official_url, today, st)
-    complete_reg, protect = regular_guard(chain, regulars, entries)
+    complete_reg, protect = regular_guard(chain, regulars, entries, run)
     add_regulars(chain, entries, regular_order(chain, regulars), st)
     reg_budget = RegularDetailBudget(getter, chain, st)
 
@@ -2076,7 +2137,7 @@ def crawl_saintmarc(getter, pending: dict, stats: dict, today: str | None = None
     # 定番(2026-12-20から): 【期間限定】の付かない品。限定と同じ名前の品は限定を優先する
     regulars = [{**to_entry(it), "regular": True} for key, it in merge_by_name(found_reg).items()
                 if key not in by_name]
-    complete, protect = regular_guard(chain, regulars, entries)
+    complete, protect = regular_guard(chain, regulars, entries, run)
     add_regulars(chain, entries, regulars, st)
 
     def news_loader():
@@ -2190,6 +2251,14 @@ def collect_problems(stats: dict[str, dict]) -> dict[str, list[str]]:
                         if not s.get("list_ok") and not s.get("blocked") and not s.get("error")
                         and not s.get("suspected_restructure")],
         "errors": [c for c, s in stats.items() if s.get("error")],
+        # 定番(2026-12-28から): 定番の一覧が取れなかった・1件も読めなかった回。限定の記録・終了判定は続くので
+        # list_ok は落ちず、以前は通知に出なかった(記録済みの定番は終了判定から外して守られる)
+        "regular_failed": [c for c, s in stats.items()
+                           if (s.get("regular_list_error") or s.get("regular_unread"))
+                           and not s.get("blocked") and not s.get("error")],
+        # 記録済みの定番があるカテゴリが丸ごと読めない(公式がカテゴリを無くしたか、読み取りの崩れ)
+        "regular_gone": [c for c, s in stats.items()
+                         if s.get("regular_gone") and not s.get("blocked") and not s.get("error")],
     }
 
 
@@ -2226,7 +2295,8 @@ def save_run_summary(stats: dict[str, dict], streaks: dict[str, int] | None = No
 
     形式: {"new": {...}, "ended": {...}, "suspected": {...},
            "blocked": [チェーン], "list_failed": [チェーン], "errors": [チェーン],
-           "streaks": {チェーン: 連続日数}, "detail_failed": {チェーン: 詳細取得失敗件数}}
+           "streaks": {チェーン: 連続日数}, "detail_failed": {チェーン: 詳細取得失敗件数},
+           "regular_failed": [チェーン], "regular_gone": [チェーン], "regular_gone_detail": {チェーン: {...}}}
     """
     out = {
         "new": {chain: s.get("new_products", 0) for chain, s in stats.items()},
@@ -2239,6 +2309,8 @@ def save_run_summary(stats: dict[str, dict], streaks: dict[str, int] | None = No
     out["streaks"] = streaks or {}
     listed = set(problems["list_failed"]) | set(problems["blocked"]) | set(problems["errors"])
     out["detail_failed"] = {c: s["failed"] for c, s in stats.items() if s.get("failed") and c not in listed}
+    # 定番のカテゴリが読めないチェーンの詳細(notify.py が「要判断」の警告に使う)
+    out["regular_gone_detail"] = {c: s["regular_gone"] for c, s in stats.items() if s.get("regular_gone")}
     write_text_atomic(RUN_SUMMARY, json.dumps(out, ensure_ascii=False))
 
 
@@ -2364,7 +2436,7 @@ def crawl_excelsior(getter, pending: dict, stats: dict, today: str | None = None
         regulars = season_regulars + dfam_card_regulars(
             chain, cards, matched_cards | set(entries) | {e["pid"] for e in season_regulars}, labels, skip,
             excelsior_official_url, today, st)
-    complete_reg, protect = regular_guard(chain, regulars, entries)
+    complete_reg, protect = regular_guard(chain, regulars, entries, run)
     add_regulars(chain, entries, regular_order(chain, regulars), st)
     reg_budget = RegularDetailBudget(getter, chain, st)
 

@@ -502,6 +502,8 @@
  },
  "regular_min_listed_days": 180,
  "regular_price_recheck_days": 14,
+ "regular_gone_confirm_days": 3,
+ "regular_gone_max_ratio": 0.3,
  "doutor_regular_skip_categories": [
   "morning"
  ],

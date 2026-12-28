@@ -63,12 +63,15 @@ def read_run_summary(path: Path | None = None) -> dict[str, dict]:
     """直前の crawl.py 実行の {"new": {chain: n}, "ended": {chain: n}, "suspected": {chain: {...}}} を返す。
     suspected は「新規候補が極端に多く、公式の構造変更の疑いで記録を保留した」チェーン。
     blocked / list_failed / errors は、その実行で取れていなかったチェーンのリスト、streaks は
-    その連続日数、detail_failed は詳細ページ単発の失敗件数(通知対象ではない)。古い形式(これらが
+    その連続日数、detail_failed は詳細ページ単発の失敗件数(通知対象ではない)。regular_failed は定番の一覧が
+    取れなかった・1件も読めなかったチェーン、regular_gone は記録済みの定番があるカテゴリが丸ごと読めなかった
+    チェーン(regular_gone_detail にカテゴリ・日数など)。古い形式(これらが
     無い run_summary.json)でも読める。"""
     try:
         data = json.loads((path or RUN_SUMMARY).read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError):
         return {"new": {}, "ended": {}, "suspected": {}, "blocked": [], "list_failed": [], "errors": [],
+                "regular_failed": [], "regular_gone": [], "regular_gone_detail": {},
                 "streaks": {}, "detail_failed": {}}
     if not isinstance(data, dict):
         data = {}
@@ -76,6 +79,10 @@ def read_run_summary(path: Path | None = None) -> dict[str, dict]:
         "blocked": list(data.get("blocked") or []),
         "list_failed": list(data.get("list_failed") or []),
         "errors": list(data.get("errors") or []),
+        "regular_failed": list(data.get("regular_failed") or []),
+        "regular_gone": list(data.get("regular_gone") or []),
+        "regular_gone_detail": {k: dict(v) for k, v in (data.get("regular_gone_detail") or {}).items()
+                                if isinstance(v, dict)},
         "streaks": {k: int(v) for k, v in (data.get("streaks") or {}).items()},
         "detail_failed": {k: int(v) for k, v in (data.get("detail_failed") or {}).items()},
         "new": {k: int(v) for k, v in (data.get("new") or {}).items()},
@@ -101,11 +108,22 @@ def build_warnings(summary: dict) -> list[tuple[str, str]]:
             title = f"{SITE_NAME}: 【要判断】{name}の保留が{days}日連続"
             body += f" {days}日連続で保留しています。自動では再開しないので、運営者の判断が必要です。"
         out.append((title, body))
+    # 定番のカテゴリが日数を過ぎても読めず、消えた品が多い(読み取りの崩れの疑い)。自動では終了扱いにしない
+    for chain, info in (summary.get("regular_gone_detail") or {}).items():
+        if not (info.get("confirmed") and info.get("too_many")):
+            continue
+        name = CHAIN_LABEL.get(chain, chain)
+        cats = "・".join(info.get("categories") or []) or "?"
+        out.append((f"{SITE_NAME}: 【要判断】{name}の定番のカテゴリが{info.get('days', '?')}日読めない",
+                    f"{name}で定番のカテゴリ({cats})が丸ごと読めない状態が続いています。消えた定番が"
+                    f"{info.get('count', '?')}件(記録済み{info.get('recorded', '?')}件)と多く、読み取りの崩れの疑いがあるため、"
+                    "その品は販売中のまま守っています(限定の終了判定は続けています)。運営者の判断が必要です。"))
     return out
 
 
 PROBLEM_LABELS = (("blocked", "ブロックされた"), ("list_failed", "一覧の取得に失敗"),
-                  ("errors", "例外で停止"))
+                  ("errors", "例外で停止"), ("regular_failed", "定番の一覧の取得に失敗"),
+                  ("regular_gone", "定番のカテゴリが丸ごと読めない"))
 
 
 def problem_lines(summary: dict) -> tuple[list[str], list[str]]:
