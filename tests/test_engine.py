@@ -176,13 +176,15 @@ class TestRunSummary(unittest.TestCase):
         def down(chain, url):
             raise OSError("down")
         _, stats = run_chain(crawl.crawl_komeda, down, "2026-11-03")
-        self.assertEqual(crawl.collect_problems(stats), {"blocked": [], "list_failed": ["komeda"], "errors": []})
+        self.assertEqual(crawl.collect_problems(stats), {"blocked": [], "list_failed": ["komeda"], "errors": [],
+                                                             "regular_failed": [], "regular_gone": []})
 
     def test_blocked_is_not_list_failed(self):
         def blocked(chain, url):
             raise BlockedError("HTTP 403")
         _, stats = run_chain(crawl.crawl_komeda, blocked, "2026-11-03")
-        self.assertEqual(crawl.collect_problems(stats), {"blocked": ["komeda"], "list_failed": [], "errors": []})
+        self.assertEqual(crawl.collect_problems(stats), {"blocked": ["komeda"], "list_failed": [], "errors": [],
+                                                             "regular_failed": [], "regular_gone": []})
 
     def test_suspected_restructure_is_not_list_failed(self):
         stats = {"starbucks": {"list_ok": False, "suspected_restructure": {"count": 40}}}
@@ -190,7 +192,8 @@ class TestRunSummary(unittest.TestCase):
 
     def test_healthy_chain_has_no_problem_and_detail_failure_is_only_counted(self):
         stats = {"tullys": {"list_ok": True, "failed": 3}}
-        self.assertEqual(crawl.collect_problems(stats), {"blocked": [], "list_failed": [], "errors": []})
+        self.assertEqual(crawl.collect_problems(stats), {"blocked": [], "list_failed": [], "errors": [],
+                                                             "regular_failed": [], "regular_gone": []})
         with TempData() as base:
             crawl.save_run_summary(stats)
             data = json.loads((base / "run_summary.json").read_text())
