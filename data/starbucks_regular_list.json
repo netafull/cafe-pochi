@@ -7,7 +7,7 @@
  },
  "cursor": {
   "category": "beverage",
-  "start": 80
+  "start": 160
  },
  "items": {
   "4524785000018": {
@@ -45,6 +45,26 @@
    "name": "エスプレッソ",
    "seen_at": "2026-12-28"
   },
+  "4524785000674": {
+   "category_code": "beverage",
+   "name": "ココア",
+   "seen_at": "2026-12-29"
+  },
+  "4524785000735": {
+   "category_code": "beverage",
+   "name": "ミルク",
+   "seen_at": "2026-12-29"
+  },
+  "4524785000858": {
+   "category_code": "beverage",
+   "name": "キッズ ココア",
+   "seen_at": "2026-12-29"
+  },
+  "4524785000865": {
+   "category_code": "beverage",
+   "name": "キッズ ミルク",
+   "seen_at": "2026-12-29"
+  },
   "4524785019232": {
    "category_code": "beverage",
    "name": "キャラメル マキアート",
@@ -69,6 +89,11 @@
    "category_code": "beverage",
    "name": "ホワイト モカ",
    "seen_at": "2026-12-28"
+  },
+  "4524785034938": {
+   "category_code": "beverage",
+   "name": "ホワイト チョコレート ミルク",
+   "seen_at": "2026-12-29"
   },
   "4524785046856": {
    "category_code": "beverage",
@@ -120,6 +145,16 @@
    "name": "ダーク モカ チップ フラペチーノ®",
    "seen_at": "2026-12-28"
   },
+  "4524785216334": {
+   "category_code": "beverage",
+   "name": "be juicy ! kids （オレンジミックス）",
+   "seen_at": "2026-12-29"
+  },
+  "4524785216341": {
+   "category_code": "beverage",
+   "name": "be juicy ! kids （アップルミックス）",
+   "seen_at": "2026-12-29"
+  },
   "4524785304970": {
    "category_code": "beverage",
    "name": "イングリッシュ ブレックファスト ティー ラテ",
@@ -155,6 +190,21 @@
    "name": "コールドブリュー コーヒー",
    "seen_at": "2026-12-28"
   },
+  "4524785333079": {
+   "category_code": "beverage",
+   "name": "スターバックス リザーブ® クローバー",
+   "seen_at": "2026-12-29"
+  },
+  "4524785333109": {
+   "category_code": "beverage",
+   "name": "シーズナル コーヒー",
+   "seen_at": "2026-12-29"
+  },
+  "4524785333253": {
+   "category_code": "beverage",
+   "name": "スターバックス リザーブ® コーヒープレス",
+   "seen_at": "2026-12-29"
+  },
   "4524785343993": {
    "category_code": "beverage",
    "name": "ジョイフルメドレー ティー ラテ",
@@ -175,6 +225,111 @@
    "name": "アイスティー(パッション)",
    "seen_at": "2026-12-28"
   },
+  "4524785352636": {
+   "category_code": "beverage",
+   "name": "ナイトロ コールドブリューフロート",
+   "seen_at": "2026-12-29"
+  },
+  "4524785353435": {
+   "category_code": "beverage",
+   "name": "コールドブリューフロート",
+   "seen_at": "2026-12-29"
+  },
+  "4524785354555": {
+   "category_code": "beverage",
+   "name": "スターバックス リザーブ® ナイトロ コールドブリュー コーヒー",
+   "seen_at": "2026-12-29"
+  },
+  "4524785357174": {
+   "category_code": "beverage",
+   "name": "コールドブリュー コーヒー",
+   "seen_at": "2026-12-29"
+  },
+  "4524785368668": {
+   "category_code": "beverage",
+   "name": "バレルエイジド コールド ブリュー",
+   "seen_at": "2026-12-29"
+  },
+  "4524785368828": {
+   "category_code": "beverage",
+   "name": "コールド ブリュー",
+   "seen_at": "2026-12-29"
+  },
+  "4524785368873": {
+   "category_code": "beverage",
+   "name": "ナイトロ コールド ブリュー",
+   "seen_at": "2026-12-29"
+  },
+  "4524785368941": {
+   "category_code": "beverage",
+   "name": "カフェ アメリカーノ",
+   "seen_at": "2026-12-29"
+  },
+  "4524785368965": {
+   "category_code": "beverage",
+   "name": "カプチーノ",
+   "seen_at": "2026-12-29"
+  },
+  "4524785368972": {
+   "category_code": "beverage",
+   "name": "カフェ ラテ",
+   "seen_at": "2026-12-29"
+  },
+  "4524785369054": {
+   "category_code": "beverage",
+   "name": "コールドブリューフロート",
+   "seen_at": "2026-12-29"
+  },
+  "4524785369108": {
+   "category_code": "beverage",
+   "name": "ナイトロ コールドブリューフロート",
+   "seen_at": "2026-12-29"
+  },
+  "4524785369160": {
+   "category_code": "beverage",
+   "name": "クローバー",
+   "seen_at": "2026-12-29"
+  },
+  "4524785369238": {
+   "category_code": "beverage",
+   "name": "モッドバー プアオーバー",
+   "seen_at": "2026-12-29"
+  },
+  "4524785369276": {
+   "category_code": "beverage",
+   "name": "コーヒー プレス",
+   "seen_at": "2026-12-29"
+  },
+  "4524785369290": {
+   "category_code": "beverage",
+   "name": "サイフォン",
+   "seen_at": "2026-12-29"
+  },
+  "4524785369320": {
+   "category_code": "beverage",
+   "name": "ロースタリー フライト",
+   "seen_at": "2026-12-29"
+  },
+  "4524785377066": {
+   "category_code": "beverage",
+   "name": "ケメックス",
+   "seen_at": "2026-12-29"
+  },
+  "4524785391864": {
+   "category_code": "beverage",
+   "name": "シェケラート フレッド",
+   "seen_at": "2026-12-29"
+  },
+  "4524785395732": {
+   "category_code": "beverage",
+   "name": "シェケラート",
+   "seen_at": "2026-12-29"
+  },
+  "4524785395756": {
+   "category_code": "beverage",
+   "name": "ムース フォーム マキアート",
+   "seen_at": "2026-12-29"
+  },
   "4524785410183": {
    "category_code": "beverage",
    "name": "スターバックス® コーヒートラベラー",
@@ -189,6 +344,11 @@
    "category_code": "beverage",
    "name": "アーモンドミルク ラテ",
    "seen_at": "2026-12-28"
+  },
+  "4524785443655": {
+   "category_code": "beverage",
+   "name": "クレーム ブリュレ ラテ",
+   "seen_at": "2026-12-29"
   },
   "4524785445499": {
    "category_code": "beverage",
@@ -230,6 +390,11 @@
    "name": "和三蜜 抹茶 ティー ラテ",
    "seen_at": "2026-12-28"
   },
+  "4524785448629": {
+   "category_code": "beverage",
+   "name": "クラフトキャラメル ラテ",
+   "seen_at": "2026-12-29"
+  },
   "4524785457690": {
    "category_code": "beverage",
    "name": "トリプルエスプレッソ ラテ",
@@ -244,6 +409,16 @@
    "category_code": "beverage",
    "name": "My フルーツ³ フラペチーノ® ストロベリー",
    "seen_at": "2026-12-28"
+  },
+  "4524785482876": {
+   "category_code": "beverage",
+   "name": "クラフトキャラメル ラテ",
+   "seen_at": "2026-12-29"
+  },
+  "4524785485464": {
+   "category_code": "beverage",
+   "name": "ウィンター シナモン ラテ",
+   "seen_at": "2026-12-29"
   },
   "4524785487345": {
    "category_code": "beverage",
@@ -265,30 +440,125 @@
    "name": "ジャパニーズ チャイ ティー ラテ",
    "seen_at": "2026-12-28"
   },
+  "4524785514447": {
+   "category_code": "beverage",
+   "name": "アイスピスタチオフォーム モカマキアート",
+   "seen_at": "2026-12-29"
+  },
+  "4524785519169": {
+   "category_code": "beverage",
+   "name": "ロースタリー シナモン ラテ",
+   "seen_at": "2026-12-29"
+  },
+  "4524785519381": {
+   "category_code": "beverage",
+   "name": "アイスティー(シトラス ラベンダー セージ)",
+   "seen_at": "2026-12-29"
+  },
+  "4524785533394": {
+   "category_code": "beverage",
+   "name": "シトラス ラベンダー セージ",
+   "seen_at": "2026-12-29"
+  },
+  "4524785540491": {
+   "category_code": "beverage",
+   "name": "ホワイト ソイ ラテ",
+   "seen_at": "2026-12-29"
+  },
+  "4524785540798": {
+   "category_code": "beverage",
+   "name": "アーモンドミルク ラテ",
+   "seen_at": "2026-12-29"
+  },
+  "4524785540811": {
+   "category_code": "beverage",
+   "name": "オーツミルク ラテ",
+   "seen_at": "2026-12-29"
+  },
+  "4524785543232": {
+   "category_code": "beverage",
+   "name": "アイス ティー(ピーチ トランクイリティ)",
+   "seen_at": "2026-12-29"
+  },
   "4524785550827": {
    "category_code": "beverage",
    "name": "ルイボス ティー ラテ",
    "seen_at": "2026-12-28"
+  },
+  "4524785550834": {
+   "category_code": "beverage",
+   "name": "ルワンダ ブラック ティー",
+   "seen_at": "2026-12-29"
   },
   "4524785557185": {
    "category_code": "beverage",
    "name": "ほうじ茶 & クラシックティー ラテ",
    "seen_at": "2026-12-28"
   },
+  "4524785557222": {
+   "category_code": "beverage",
+   "name": "ジョイフルメドレー フルリーフ",
+   "seen_at": "2026-12-29"
+  },
+  "4524785558472": {
+   "category_code": "beverage",
+   "name": "ピーチ トランクイリティ",
+   "seen_at": "2026-12-29"
+  },
+  "4524785560185": {
+   "category_code": "beverage",
+   "name": "ロング ブラック",
+   "seen_at": "2026-12-29"
+  },
+  "4524785561939": {
+   "category_code": "beverage",
+   "name": "ソイ ラテ",
+   "seen_at": "2026-12-29"
+  },
+  "4524785562141": {
+   "category_code": "beverage",
+   "name": "スターバックス リザーブ® オペラ フラペチーノ​®",
+   "seen_at": "2026-12-29"
+  },
   "4524785562165": {
    "category_code": "beverage",
    "name": "青森 やだらめぇりんご アーモンドミルク フラペチーノ®",
    "seen_at": "2026-12-28"
+  },
+  "4524785578371": {
+   "category_code": "beverage",
+   "name": "シトラス ラベンダー セージ",
+   "seen_at": "2026-12-29"
   },
   "4524785579200": {
    "category_code": "beverage",
    "name": "キッズ チョコレート フラペチーノ®",
    "seen_at": "2026-12-28"
   },
+  "4524785580541": {
+   "category_code": "beverage",
+   "name": "クラシック チョコレート ラテ",
+   "seen_at": "2026-12-29"
+  },
+  "4524785581685": {
+   "category_code": "beverage",
+   "name": "クラシック チョコレート ラテ",
+   "seen_at": "2026-12-29"
+  },
+  "4524785581722": {
+   "category_code": "beverage",
+   "name": "スターバックス リザーブ® 黒糖 ラテ",
+   "seen_at": "2026-12-29"
+  },
   "4524785585836": {
    "category_code": "beverage",
    "name": "My フルーツ³ フラペチーノ® バナナマンゴー&アサイーベリー",
    "seen_at": "2026-12-28"
+  },
+  "4524785589575": {
+   "category_code": "beverage",
+   "name": "ピーチ トランクイリティ",
+   "seen_at": "2026-12-29"
   },
   "4524785591776": {
    "category_code": "beverage",
@@ -300,15 +570,35 @@
    "name": "GINZA 石臼抹茶 ティーラテ",
    "seen_at": "2026-12-28"
   },
+  "4524785591806": {
+   "category_code": "beverage",
+   "name": "GINZA 石臼抹茶 ムース ティー & ストロベリー",
+   "seen_at": "2026-12-29"
+  },
+  "4524785593626": {
+   "category_code": "beverage",
+   "name": "GINZA ダブル トール キャラメル マキアート",
+   "seen_at": "2026-12-29"
+  },
   "4524785594845": {
    "category_code": "beverage",
    "name": "アールグレイ ブーケ ディライト ティー ラテ",
    "seen_at": "2026-12-28"
   },
+  "4524785594869": {
+   "category_code": "beverage",
+   "name": "アールグレイ ブーケ ディライト",
+   "seen_at": "2026-12-29"
+  },
   "4524785594876": {
    "category_code": "beverage",
    "name": "アイスティー(アールグレイ ブーケ ディライト)",
    "seen_at": "2026-12-28"
+  },
+  "4524785594883": {
+   "category_code": "beverage",
+   "name": "アールグレイ ブーケ ディライト",
+   "seen_at": "2026-12-29"
   },
   "4524785599772": {
    "category_code": "beverage",
@@ -319,6 +609,86 @@
    "category_code": "beverage",
    "name": "アールグレイ ブーケ & ティー ラテ",
    "seen_at": "2026-12-28"
+  },
+  "4524785608382": {
+   "category_code": "beverage",
+   "name": "スターバックス リザーブ® エスプレッソ アフォガート フラペチーノ®",
+   "seen_at": "2026-12-29"
+  },
+  "4524785608405": {
+   "category_code": "beverage",
+   "name": "クラシック ダブル トール ラテ",
+   "seen_at": "2026-12-29"
+  },
+  "4524785608429": {
+   "category_code": "beverage",
+   "name": "ストロベリー ラベンダー ラテ",
+   "seen_at": "2026-12-29"
+  },
+  "4524785608443": {
+   "category_code": "beverage",
+   "name": "ショートブレッド ラテ",
+   "seen_at": "2026-12-29"
+  },
+  "4524785608467": {
+   "category_code": "beverage",
+   "name": "シナモン ムース フォーム ハニー ラテ",
+   "seen_at": "2026-12-29"
+  },
+  "4524785608504": {
+   "category_code": "beverage",
+   "name": "スターバックス リザーブ® スイート ミルクコーヒー",
+   "seen_at": "2026-12-29"
+  },
+  "4524785608559": {
+   "category_code": "beverage",
+   "name": "トゥデイズ コーヒー",
+   "seen_at": "2026-12-29"
+  },
+  "4524785608597": {
+   "category_code": "beverage",
+   "name": "カフェ ラテ",
+   "seen_at": "2026-12-29"
+  },
+  "4524785608610": {
+   "category_code": "beverage",
+   "name": "キャラメル マキアート",
+   "seen_at": "2026-12-29"
+  },
+  "4524785608634": {
+   "category_code": "beverage",
+   "name": "ホワイト モカ",
+   "seen_at": "2026-12-29"
+  },
+  "4524785608658": {
+   "category_code": "beverage",
+   "name": "カプチーノ",
+   "seen_at": "2026-12-29"
+  },
+  "4524785608672": {
+   "category_code": "beverage",
+   "name": "カフェ モカ",
+   "seen_at": "2026-12-29"
+  },
+  "4524785608696": {
+   "category_code": "beverage",
+   "name": "エスプレッソ",
+   "seen_at": "2026-12-29"
+  },
+  "4524785611191": {
+   "category_code": "beverage",
+   "name": "カフェ アメリカーノ",
+   "seen_at": "2026-12-29"
+  },
+  "4524785611986": {
+   "category_code": "beverage",
+   "name": "BBTEA by FRAGMENT",
+   "seen_at": "2026-12-29"
+  },
+  "4524785612846": {
+   "category_code": "beverage",
+   "name": "リザーブコーヒープレス",
+   "seen_at": "2026-12-29"
   },
   "4524785632219": {
    "category_code": "beverage",
@@ -365,6 +735,11 @@
    "name": "沖縄 まーさん黒糖 アイスミルクティー",
    "seen_at": "2026-12-28"
   },
+  "4524785651241": {
+   "category_code": "beverage",
+   "name": "アッサム クラシック",
+   "seen_at": "2026-12-29"
+  },
   "4524785651258": {
    "category_code": "beverage",
    "name": "アイスティー(アッサム クラシック)",
@@ -374,6 +749,16 @@
    "category_code": "beverage",
    "name": "アッサム クラシック ティーラテ",
    "seen_at": "2026-12-28"
+  },
+  "4524785652910": {
+   "category_code": "beverage",
+   "name": "スターバックス リザーブ® コーヒー & エスプレッソクリーム フラペチーノ®",
+   "seen_at": "2026-12-29"
+  },
+  "4524785655560": {
+   "category_code": "beverage",
+   "name": "ホット アップル サイダー with ウイスキー バレルエイジド コーヒー",
+   "seen_at": "2026-12-29"
   },
   "4524785657298": {
    "category_code": "beverage",
@@ -389,6 +774,16 @@
    "category_code": "beverage",
    "name": "ジョイフルメドレー ティージェリー フラペチーノ®",
    "seen_at": "2026-12-28"
+  },
+  "4524785657328": {
+   "category_code": "beverage",
+   "name": "ポテト スープチーノ®",
+   "seen_at": "2026-12-29"
+  },
+  "4524785658097": {
+   "category_code": "beverage",
+   "name": "ピスタチオ ストロベリー ジュエル ラテ",
+   "seen_at": "2026-12-29"
   },
   "4524785660991": {
    "category_code": "beverage",
@@ -409,6 +804,11 @@
    "category_code": "beverage",
    "name": "濃いくち 抹茶 クリーミー ラテ",
    "seen_at": "2026-12-28"
+  },
+  "4524785661356": {
+   "category_code": "beverage",
+   "name": "ラ クレーム ショコラ",
+   "seen_at": "2026-12-29"
   }
  }
 }

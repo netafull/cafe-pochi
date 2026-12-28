@@ -1,0 +1,111 @@
+{
+ "chain": "tullys",
+ "product_id": "drink-coffee-25cafe_mocha",
+ "name": "カフェモカ",
+ "category": "コーヒー／エスプレッソ",
+ "price": 600,
+ "price_max": 720,
+ "price_note": "税込。店内飲食・テイクアウトは同一価格(公式の表記)。店舗により異なる場合があります",
+ "price_variants": [
+  {
+   "label": "Short",
+   "price": 600
+  },
+  {
+   "label": "Tall",
+   "price": 660
+  },
+  {
+   "label": "Grande",
+   "price": 720
+  }
+ ],
+ "launch_date": null,
+ "launch_date_source": null,
+ "news_title": null,
+ "news_url": null,
+ "news_date": null,
+ "listed_at": null,
+ "planned_end_text": null,
+ "nutrition": {
+  "kcal": 304.0
+ },
+ "nutrition_variants": [
+  {
+   "label": "HOT Short",
+   "nutrition": {
+    "kcal": 232.0
+   }
+  },
+  {
+   "label": "HOT Tall",
+   "nutrition": {
+    "kcal": 304.0
+   }
+  },
+  {
+   "label": "HOT Grande",
+   "nutrition": {
+    "kcal": 371.0
+   }
+  },
+  {
+   "label": "COLD Short",
+   "nutrition": {
+    "kcal": 200.0
+   }
+  },
+  {
+   "label": "COLD Tall",
+   "nutrition": {
+    "kcal": 235.0
+   }
+  },
+  {
+   "label": "COLD Grande",
+   "nutrition": {
+    "kcal": 293.0
+   }
+  }
+ ],
+ "nutrition_note": "公式サイトの表示。HOT/COLD・サイズごとのエネルギー(kcal)のみ公表されています",
+ "nutrition_source": {
+  "label": "タリーズコーヒー 商品情報",
+  "url": "https://www.tullys.co.jp/menu/drink/coffee/25cafe_mocha.html"
+ },
+ "allergens": {
+  "contains": [
+   "乳"
+  ],
+  "partial": [],
+  "none_listed": false
+ },
+ "allergen_source": {
+  "label": "タリーズコーヒー 商品情報",
+  "url": "https://www.tullys.co.jp/menu/drink/coffee/25cafe_mocha.html"
+ },
+ "allergen_note": "公式ページの「特定原材料 8品目」の表示です。「特定原材料に準ずるもの20品目」は公式サイトでご確認ください",
+ "limited_kind": "定番",
+ "stores_note": "店舗により取り扱いや価格が異なる場合があります",
+ "official_url": "https://www.tullys.co.jp/menu/drink/coffee/25cafe_mocha.html",
+ "first_seen_at": "2026-12-29T07:05:50+09:00",
+ "last_seen_at": "2026-12-29",
+ "status": "on_sale",
+ "ended_observed_at": null,
+ "missed_runs": 0,
+ "price_history": [
+  {
+   "date": "2026-12-29",
+   "price": 600,
+   "price_max": 720
+  }
+ ],
+ "launch_search_runs": 0,
+ "source_list": [
+  "www.tullys.co.jp/menu/drink/"
+ ],
+ "tullys_path": "/menu/drink/coffee/25cafe_mocha.html",
+ "detail_checked_at": "2026-12-29",
+ "nutrition_label": "HOT Tall",
+ "price_checked_at": "2026-12-29"
+}

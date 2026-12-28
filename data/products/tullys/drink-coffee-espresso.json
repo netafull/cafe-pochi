@@ -1,0 +1,61 @@
+{
+ "chain": "tullys",
+ "product_id": "drink-coffee-espresso",
+ "name": "エスプレッソ",
+ "category": "コーヒー／エスプレッソ",
+ "price": 430,
+ "price_max": 465,
+ "price_note": "税込。店内飲食・テイクアウトは同一価格(公式の表記)。店舗により異なる場合があります",
+ "price_variants": [
+  {
+   "label": "Single",
+   "price": 430
+  },
+  {
+   "label": "Double",
+   "price": 465
+  }
+ ],
+ "launch_date": null,
+ "launch_date_source": null,
+ "news_title": null,
+ "news_url": null,
+ "news_date": null,
+ "listed_at": null,
+ "planned_end_text": null,
+ "nutrition": null,
+ "nutrition_variants": null,
+ "nutrition_note": null,
+ "nutrition_source": {
+  "label": "タリーズコーヒー 商品情報",
+  "url": "https://www.tullys.co.jp/menu/drink/coffee/espresso.html"
+ },
+ "allergens": null,
+ "allergen_source": {
+  "label": "タリーズコーヒー 商品情報",
+  "url": "https://www.tullys.co.jp/menu/drink/coffee/espresso.html"
+ },
+ "allergen_note": null,
+ "limited_kind": "定番",
+ "stores_note": "店舗により取り扱いや価格が異なる場合があります",
+ "official_url": "https://www.tullys.co.jp/menu/drink/coffee/espresso.html",
+ "first_seen_at": "2026-12-29T07:05:50+09:00",
+ "last_seen_at": "2026-12-29",
+ "status": "on_sale",
+ "ended_observed_at": null,
+ "missed_runs": 0,
+ "price_history": [
+  {
+   "date": "2026-12-29",
+   "price": 430,
+   "price_max": 465
+  }
+ ],
+ "launch_search_runs": 0,
+ "source_list": [
+  "www.tullys.co.jp/menu/drink/"
+ ],
+ "tullys_path": "/menu/drink/coffee/espresso.html",
+ "detail_checked_at": "2026-12-29",
+ "price_checked_at": "2026-12-29"
+}

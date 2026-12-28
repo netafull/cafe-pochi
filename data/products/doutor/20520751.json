@@ -1,0 +1,103 @@
+{
+ "chain": "doutor",
+ "product_id": "20520751",
+ "name": "ハニーカフェ・オレ",
+ "category": "ホットドリンク",
+ "price": 480,
+ "price_max": null,
+ "price_note": null,
+ "price_variants": [
+  {
+   "label": "M",
+   "price": 480
+  },
+  {
+   "label": "L",
+   "price": 530
+  }
+ ],
+ "launch_date": null,
+ "launch_date_source": null,
+ "news_title": null,
+ "news_url": null,
+ "news_date": null,
+ "listed_at": null,
+ "planned_end_text": null,
+ "nutrition": {
+  "kcal": 198.0,
+  "protein_g": 4.8,
+  "fat_g": 9.5,
+  "carbs_g": 23.6,
+  "salt_g": 0.36,
+  "other": {
+   "カフェイン": "42mg"
+  }
+ },
+ "nutrition_variants": [
+  {
+   "label": "M（R）サイズ",
+   "nutrition": {
+    "kcal": 198.0,
+    "protein_g": 4.8,
+    "fat_g": 9.5,
+    "carbs_g": 23.6,
+    "salt_g": 0.36,
+    "other": {
+     "カフェイン": "42mg"
+    }
+   }
+  },
+  {
+   "label": "Lサイズ",
+   "nutrition": {
+    "kcal": 242.0,
+    "protein_g": 5.9,
+    "fat_g": 11.6,
+    "carbs_g": 28.7,
+    "salt_g": 0.44,
+    "other": {
+     "カフェイン": "42mg"
+    }
+   }
+  }
+ ],
+ "nutrition_note": "1食当たりの値(公式の表記)。商品や店舗ごとで異なる場合があります",
+ "nutrition_source": {
+  "label": "ドトール アレルギー・栄養成分情報",
+  "url": "https://allergy.doutor.co.jp/allergy_check/doutor_coffee_shop/"
+ },
+ "allergens": {
+  "contains": [
+   "乳"
+  ],
+  "partial": []
+ },
+ "allergen_source": {
+  "label": "ドトール アレルギー・栄養成分情報",
+  "url": "https://allergy.doutor.co.jp/allergy_check/doutor_coffee_shop/"
+ },
+ "allergen_note": "「●」は含む、「△」はのり・しらす・二枚貝の漁法に由来する条件つきの表示(公式の凡例)。工場製造時や店舗調理時に混入する可能性があります",
+ "limited_kind": "定番",
+ "stores_note": "店舗により取り扱いや価格が異なる場合があります",
+ "official_url": "https://www.doutor.co.jp/dcs/menu/detail/20520751.html",
+ "first_seen_at": "2026-12-29T07:06:45+09:00",
+ "last_seen_at": "2026-12-29",
+ "status": "on_sale",
+ "ended_observed_at": null,
+ "missed_runs": 0,
+ "price_history": [
+  {
+   "date": "2026-12-29",
+   "price": 480
+  }
+ ],
+ "launch_search_runs": 0,
+ "id_kind": "detail",
+ "source_list": [
+  "www.doutor.co.jp/dcs/menu/list/hotdrink.html"
+ ],
+ "price_checked_at": "2026-12-29",
+ "price_from": false,
+ "detail_checked_at": "2026-12-29",
+ "nutrition_label": "M（R）サイズ"
+}
