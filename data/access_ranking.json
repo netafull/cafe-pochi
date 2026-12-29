@@ -1,10 +1,10 @@
 {
   "version": 1,
   "site": "cafe",
-  "generated_at": "2026-12-29T07:09:32+09:00",
+  "generated_at": "2026-12-30T07:23:26+09:00",
   "period": {
-    "start": "2026-12-22",
-    "end": "2026-12-28"
+    "start": "2026-12-23",
+    "end": "2026-12-29"
   },
   "items": [
     {
@@ -25,67 +25,67 @@
     },
     {
       "rank": 5,
-      "path": "/items/starbucks-4524785658585.html"
-    },
-    {
-      "rank": 6,
       "path": "/items/starbucks-4524785660991.html"
     },
     {
-      "rank": 7,
-      "path": "/items/doutor-20261201161915.html"
+      "rank": 6,
+      "path": "/items/starbucks-4524785658585.html"
     },
     {
-      "rank": 8,
+      "rank": 7,
       "path": "/items/starbucks-4524785657939.html"
     },
     {
+      "rank": 8,
+      "path": "/items/tullys-drink-other_d-27aged_uji_matcha_latte.html"
+    },
+    {
       "rank": 9,
-      "path": "/items/starbucks-4524785641877.html"
-    },
-    {
-      "rank": 10,
-      "path": "/items/starbucks-4524785658608.html"
-    },
-    {
-      "rank": 11,
-      "path": "/items/tullys-drink-tea-2tiramisu_royal_milk_tea.html"
-    },
-    {
-      "rank": 12,
-      "path": "/items/komeda-10140.html"
-    },
-    {
-      "rank": 13,
-      "path": "/items/komeda-10477.html"
-    },
-    {
-      "rank": 14,
-      "path": "/items/starbucks-4524785654648.html"
-    },
-    {
-      "rank": 15,
-      "path": "/items/starbucks-4524785657922.html"
-    },
-    {
-      "rank": 16,
-      "path": "/items/tullys-drink-tea-26h_cabernet_sauvignon_fruit_tea.html"
-    },
-    {
-      "rank": 17,
       "path": "/items/tullys-drink-tea-ginger_honey_lemonade_tea.html"
     },
     {
+      "rank": 10,
+      "path": "/items/starbucks-4524785641877.html"
+    },
+    {
+      "rank": 11,
+      "path": "/items/starbucks-4524785658608.html"
+    },
+    {
+      "rank": 12,
+      "path": "/items/tullys-drink-tea-2tiramisu_royal_milk_tea.html"
+    },
+    {
+      "rank": 13,
+      "path": "/items/doutor-20261201161915.html"
+    },
+    {
+      "rank": 14,
+      "path": "/items/komeda-10140.html"
+    },
+    {
+      "rank": 15,
+      "path": "/items/komeda-10477.html"
+    },
+    {
+      "rank": 16,
+      "path": "/items/starbucks-4524785654648.html"
+    },
+    {
+      "rank": 17,
+      "path": "/items/starbucks-4524785657922.html"
+    },
+    {
       "rank": 18,
-      "path": "/items/excelsior-20261102161015.html"
+      "path": "/items/tullys-drink-tea-26h_cabernet_sauvignon_fruit_tea.html"
     },
     {
       "rank": 19,
-      "path": "/items/komeda-10014.html"
+      "path": "/items/excelsior-20241125152451.html"
     },
     {
       "rank": 20,
-      "path": "/items/komeda-10017.html"
+      "path": "/items/komeda-10014.html"
     }
   ]
 }
