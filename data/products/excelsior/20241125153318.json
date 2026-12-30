@@ -1,0 +1,120 @@
+{
+ "chain": "excelsior",
+ "product_id": "20241125153318",
+ "name": "アイス キャラメルラテ",
+ "category": "アイスドリンク",
+ "price": 600,
+ "price_max": null,
+ "price_note": null,
+ "price_variants": [
+  {
+   "label": "R",
+   "price": 600
+  },
+  {
+   "label": "L",
+   "price": 660
+  }
+ ],
+ "launch_date": null,
+ "launch_date_source": null,
+ "news_title": null,
+ "news_url": null,
+ "news_date": null,
+ "listed_at": null,
+ "planned_end_text": null,
+ "nutrition": {
+  "kcal": 140.0,
+  "protein_g": 5.2,
+  "fat_g": 5.7,
+  "carbs_g": 19.6,
+  "salt_g": 0.22,
+  "other": {
+   "カフェイン": "76mg",
+   "アルコール": "0.1"
+  }
+ },
+ "nutrition_variants": [
+  {
+   "label": "Rサイズ",
+   "nutrition": {
+    "kcal": 140.0,
+    "protein_g": 5.2,
+    "fat_g": 5.7,
+    "carbs_g": 19.6,
+    "salt_g": 0.22,
+    "other": {
+     "カフェイン": "76mg",
+     "アルコール": "0.1"
+    }
+   }
+  },
+  {
+   "label": "Lサイズ",
+   "nutrition": {
+    "kcal": 185.0,
+    "protein_g": 6.3,
+    "fat_g": 6.6,
+    "carbs_g": 28.1,
+    "salt_g": 0.28,
+    "other": {
+     "カフェイン": "152mg",
+     "アルコール": "0.1"
+    }
+   }
+  },
+  {
+   "label": "XLサイズ",
+   "nutrition": {
+    "kcal": 215.0,
+    "protein_g": 7.9,
+    "fat_g": 8.5,
+    "carbs_g": 30.5,
+    "salt_g": 0.33,
+    "other": {
+     "カフェイン": "152mg",
+     "アルコール": "0.1"
+    }
+   }
+  }
+ ],
+ "nutrition_note": "1食当たりの値(公式の表記)。商品や店舗ごとで異なる場合があります",
+ "nutrition_source": {
+  "label": "エクセルシオール カフェ アレルギー・栄養成分情報",
+  "url": "https://allergy.doutor.co.jp/allergy_check/excelsior_caffe/"
+ },
+ "allergens": {
+  "contains": [
+   "乳"
+  ],
+  "partial": []
+ },
+ "allergen_source": {
+  "label": "エクセルシオール カフェ アレルギー・栄養成分情報",
+  "url": "https://allergy.doutor.co.jp/allergy_check/excelsior_caffe/"
+ },
+ "allergen_note": "「●」は含む、「△」はのり・しらす・二枚貝の漁法に由来する条件つきの表示(公式の凡例)。工場製造時や店舗調理時に混入する可能性があります",
+ "limited_kind": "定番",
+ "stores_note": "店舗により取り扱いや価格が異なる場合があります",
+ "official_url": "https://www.doutor.co.jp/exc/menu/detail/20241125153318.html",
+ "first_seen_at": "2026-12-31T07:08:07+09:00",
+ "last_seen_at": "2026-12-31",
+ "status": "on_sale",
+ "ended_observed_at": null,
+ "missed_runs": 0,
+ "price_history": [
+  {
+   "date": "2026-12-31",
+   "price": 600
+  }
+ ],
+ "launch_search_runs": 0,
+ "id_kind": "detail",
+ "source_list": [
+  "www.doutor.co.jp/exc/menu/list/icedrink.html"
+ ],
+ "price_checked_at": "2026-12-31",
+ "price_from": false,
+ "detail_checked_at": "2026-12-31",
+ "nutrition_label": "Rサイズ"
+}

@@ -5,15 +5,18 @@
     "2026-12-28"
    ],
    "count": 201,
-   "pass_started": null
+   "pass_started": "2026-12-31"
   },
   "food": {
+   "completed_passes": [
+    "2026-12-30"
+   ],
    "count": 71,
-   "pass_started": "2026-12-30"
+   "pass_started": null
   }
  },
  "cursor": {
-  "category": "food",
+  "category": "beverage",
   "start": 30
  },
  "items": {
@@ -25,37 +28,37 @@
   "4524785000018": {
    "category_code": "beverage",
    "name": "ブリュード コーヒー",
-   "seen_at": "2026-12-28"
+   "seen_at": "2026-12-31"
   },
   "4524785000179": {
    "category_code": "beverage",
    "name": "ポットサービス",
-   "seen_at": "2026-12-28"
+   "seen_at": "2026-12-31"
   },
   "4524785000223": {
    "category_code": "beverage",
    "name": "スターバックス ラテ",
-   "seen_at": "2026-12-28"
+   "seen_at": "2026-12-31"
   },
   "4524785000254": {
    "category_code": "beverage",
    "name": "カフェ モカ",
-   "seen_at": "2026-12-28"
+   "seen_at": "2026-12-31"
   },
   "4524785000285": {
    "category_code": "beverage",
    "name": "カプチーノ",
-   "seen_at": "2026-12-28"
+   "seen_at": "2026-12-31"
   },
   "4524785000315": {
    "category_code": "beverage",
    "name": "カフェ アメリカーノ",
-   "seen_at": "2026-12-28"
+   "seen_at": "2026-12-31"
   },
   "4524785000346": {
    "category_code": "beverage",
    "name": "エスプレッソ",
-   "seen_at": "2026-12-28"
+   "seen_at": "2026-12-31"
   },
   "4524785000674": {
    "category_code": "beverage",
@@ -80,7 +83,7 @@
   "4524785019232": {
    "category_code": "beverage",
    "name": "キャラメル マキアート",
-   "seen_at": "2026-12-28"
+   "seen_at": "2026-12-31"
   },
   "4524785024748": {
    "category_code": "beverage",
@@ -90,7 +93,7 @@
   "4524785033153": {
    "category_code": "beverage",
    "name": "ジンジャーブレッド ラテ",
-   "seen_at": "2026-12-28"
+   "seen_at": "2026-12-31"
   },
   "4524785034204": {
    "category_code": "beverage",
@@ -100,7 +103,7 @@
   "4524785034532": {
    "category_code": "beverage",
    "name": "ホワイト モカ",
-   "seen_at": "2026-12-28"
+   "seen_at": "2026-12-31"
   },
   "4524785034938": {
    "category_code": "beverage",
@@ -110,17 +113,17 @@
   "4524785046856": {
    "category_code": "beverage",
    "name": "コーヒー プレス",
-   "seen_at": "2026-12-28"
+   "seen_at": "2026-12-31"
   },
   "4524785047396": {
    "category_code": "beverage",
    "name": "ソイ ラテ",
-   "seen_at": "2026-12-28"
+   "seen_at": "2026-12-31"
   },
   "4524785062870": {
    "category_code": "beverage",
    "name": "カフェ ミスト",
-   "seen_at": "2026-12-28"
+   "seen_at": "2026-12-31"
   },
   "4524785106499": {
    "category_code": "beverage",
@@ -130,32 +133,32 @@
   "4524785118751": {
    "category_code": "beverage",
    "name": "マンゴー パッション ティー フラペチーノ®",
-   "seen_at": "2026-12-28"
+   "seen_at": "2026-12-31"
   },
   "4524785165731": {
    "category_code": "beverage",
    "name": "コーヒー フラペチーノ®",
-   "seen_at": "2026-12-28"
+   "seen_at": "2026-12-31"
   },
   "4524785165816": {
    "category_code": "beverage",
    "name": "キャラメル フラペチーノ®",
-   "seen_at": "2026-12-28"
+   "seen_at": "2026-12-31"
   },
   "4524785165892": {
    "category_code": "beverage",
    "name": "抹茶 クリーム フラペチーノ®",
-   "seen_at": "2026-12-28"
+   "seen_at": "2026-12-31"
   },
   "4524785165939": {
    "category_code": "beverage",
    "name": "バニラ クリーム フラペチーノ®",
-   "seen_at": "2026-12-28"
+   "seen_at": "2026-12-31"
   },
   "4524785166059": {
    "category_code": "beverage",
    "name": "ダーク モカ チップ フラペチーノ®",
-   "seen_at": "2026-12-28"
+   "seen_at": "2026-12-31"
   },
   "4524785216334": {
    "category_code": "beverage",
@@ -200,7 +203,7 @@
   "4524785324732": {
    "category_code": "beverage",
    "name": "コールドブリュー コーヒー",
-   "seen_at": "2026-12-28"
+   "seen_at": "2026-12-31"
   },
   "4524785333079": {
    "category_code": "beverage",
@@ -225,7 +228,7 @@
   "4524785344143": {
    "category_code": "beverage",
    "name": "エスプレッソ  アフォガート フラペチーノ®",
-   "seen_at": "2026-12-28"
+   "seen_at": "2026-12-31"
   },
   "4524785348035": {
    "category_code": "beverage",
@@ -390,7 +393,7 @@
   "4524785410183": {
    "category_code": "beverage",
    "name": "スターバックス® コーヒートラベラー",
-   "seen_at": "2026-12-28"
+   "seen_at": "2026-12-31"
   },
   "4524785412798": {
    "category_code": "beverage",
@@ -410,12 +413,12 @@
   "4524785433021": {
    "category_code": "beverage",
    "name": "オーツミルク ラテ",
-   "seen_at": "2026-12-28"
+   "seen_at": "2026-12-31"
   },
   "4524785433106": {
    "category_code": "beverage",
    "name": "アーモンドミルク ラテ",
-   "seen_at": "2026-12-28"
+   "seen_at": "2026-12-31"
   },
   "4524785443655": {
    "category_code": "beverage",
@@ -475,12 +478,27 @@
   "4524785457690": {
    "category_code": "beverage",
    "name": "トリプルエスプレッソ ラテ",
-   "seen_at": "2026-12-28"
+   "seen_at": "2026-12-31"
+  },
+  "4524785460829": {
+   "category_code": "food",
+   "name": "スターバックス リザーブ® ロースタリー green bean to bar CHOCOLATE マダガスカル70%",
+   "seen_at": "2026-12-31"
+  },
+  "4524785460836": {
+   "category_code": "food",
+   "name": "スターバックス リザーブ® ロースタリー green bean to bar CHOCOLATE パロブランコペルー50% ミルク",
+   "seen_at": "2026-12-31"
   },
   "4524785461154": {
    "category_code": "beverage",
    "name": "ゆず シトラス & ティー",
    "seen_at": "2026-12-28"
+  },
+  "4524785462946": {
+   "category_code": "food",
+   "name": "スターバックス リザーブ® ロースタリー 福砂屋キューブ中目黒",
+   "seen_at": "2026-12-31"
   },
   "4524785479791": {
    "category_code": "beverage",
@@ -552,6 +570,16 @@
    "name": "ジャパニーズ チャイ ティー ラテ",
    "seen_at": "2026-12-28"
   },
+  "4524785500983": {
+   "category_code": "food",
+   "name": "スターバックス リザーブ® ロースタリー green bean to bar CHOCOLATE ボンボンショコラ4pcs",
+   "seen_at": "2026-12-31"
+  },
+  "4524785500990": {
+   "category_code": "food",
+   "name": "スターバックス リザーブ® ロースタリー green bean to bar CHOCOLATE ボンボンショコラ8pcs",
+   "seen_at": "2026-12-31"
+  },
   "4524785514447": {
    "category_code": "beverage",
    "name": "アイスピスタチオフォーム モカマキアート",
@@ -566,6 +594,11 @@
    "category_code": "beverage",
    "name": "シトラス コーヒーモーニ",
    "seen_at": "2026-12-30"
+  },
+  "4524785518872": {
+   "category_code": "food",
+   "name": "スターバックス リザーブ® ロースタリー 福砂屋ラスク中目黒",
+   "seen_at": "2026-12-31"
   },
   "4524785519169": {
    "category_code": "beverage",
@@ -597,6 +630,11 @@
    "name": "オーツミルク ラテ",
    "seen_at": "2026-12-29"
   },
+  "4524785542655": {
+   "category_code": "food",
+   "name": "キャラメルポップコーン&プレッツェル",
+   "seen_at": "2026-12-31"
+  },
   "4524785543232": {
    "category_code": "beverage",
    "name": "アイス ティー(ピーチ トランクイリティ)",
@@ -622,6 +660,16 @@
    "name": "ナッツ&キャラメルチーズケーキ",
    "seen_at": "2026-12-30"
   },
+  "4524785554245": {
+   "category_code": "food",
+   "name": "スターバックス リザーブ® ロースタリー 福砂屋カステラ中目黒",
+   "seen_at": "2026-12-31"
+  },
+  "4524785556294": {
+   "category_code": "food",
+   "name": "スターバックス リザーブ クルミッ子",
+   "seen_at": "2026-12-31"
+  },
   "4524785557185": {
    "category_code": "beverage",
    "name": "ほうじ茶 & クラシックティー ラテ",
@@ -631,6 +679,16 @@
    "category_code": "beverage",
    "name": "ジョイフルメドレー フルリーフ",
    "seen_at": "2026-12-29"
+  },
+  "4524785557628": {
+   "category_code": "food",
+   "name": "アフターコーヒーキャンディー ハッカあまおう",
+   "seen_at": "2026-12-31"
+  },
+  "4524785557765": {
+   "category_code": "food",
+   "name": "アフターコーヒーキャンディー ハッカ王林",
+   "seen_at": "2026-12-31"
   },
   "4524785558472": {
    "category_code": "beverage",
@@ -660,7 +718,7 @@
   "4524785562165": {
    "category_code": "beverage",
    "name": "青森 やだらめぇりんご アーモンドミルク フラペチーノ®",
-   "seen_at": "2026-12-28"
+   "seen_at": "2026-12-31"
   },
   "4524785564350": {
    "category_code": "beverage",
@@ -765,7 +823,7 @@
   "4524785599772": {
    "category_code": "beverage",
    "name": "スイート ミルクコーヒー",
-   "seen_at": "2026-12-28"
+   "seen_at": "2026-12-31"
   },
   "4524785600546": {
    "category_code": "beverage",
@@ -777,6 +835,16 @@
    "name": "青森県産2種のりんご カスタードアップルパイ",
    "seen_at": "2026-12-30"
   },
+  "4524785603974": {
+   "category_code": "food",
+   "name": "TEAVANA™ キャンディー ピーチ トランクイリティ",
+   "seen_at": "2026-12-31"
+  },
+  "4524785603981": {
+   "category_code": "food",
+   "name": "TEAVANA™ キャンディー 石臼抹茶 ティー ラテ",
+   "seen_at": "2026-12-31"
+  },
   "4524785607828": {
    "category_code": "beverage",
    "name": "バレルエイジド マティーニ（スピリットフリー）",
@@ -786,6 +854,11 @@
    "category_code": "beverage",
    "name": "バレルエイジド アイリッシュ コーヒー（スピリットフリー）",
    "seen_at": "2026-12-30"
+  },
+  "4524785608313": {
+   "category_code": "food",
+   "name": "コルネッティ ハムチーズ",
+   "seen_at": "2026-12-31"
   },
   "4524785608382": {
    "category_code": "beverage",
@@ -852,10 +925,55 @@
    "name": "エスプレッソ",
    "seen_at": "2026-12-29"
   },
+  "4524785608849": {
+   "category_code": "food",
+   "name": "コルネッティ",
+   "seen_at": "2026-12-31"
+  },
+  "4524785608856": {
+   "category_code": "food",
+   "name": "コルネッティ クレマ",
+   "seen_at": "2026-12-31"
+  },
+  "4524785608863": {
+   "category_code": "food",
+   "name": "コルネッティ ヘーゼルナッツクリーム",
+   "seen_at": "2026-12-31"
+  },
+  "4524785608894": {
+   "category_code": "food",
+   "name": "コルネッティ ティラミス",
+   "seen_at": "2026-12-31"
+  },
   "4524785611191": {
    "category_code": "beverage",
    "name": "カフェ アメリカーノ",
    "seen_at": "2026-12-29"
+  },
+  "4524785611450": {
+   "category_code": "food",
+   "name": "ポテトチップス シーソルト",
+   "seen_at": "2026-12-31"
+  },
+  "4524785611474": {
+   "category_code": "food",
+   "name": "チョコレートチャンククッキー",
+   "seen_at": "2026-12-31"
+  },
+  "4524785611481": {
+   "category_code": "food",
+   "name": "ホワイトチョコレートチャンク&マカダミアクッキー",
+   "seen_at": "2026-12-31"
+  },
+  "4524785611498": {
+   "category_code": "food",
+   "name": "チョコレートマカロン",
+   "seen_at": "2026-12-31"
+  },
+  "4524785611504": {
+   "category_code": "food",
+   "name": "バウムクーヘン",
+   "seen_at": "2026-12-31"
   },
   "4524785611986": {
    "category_code": "beverage",
@@ -867,6 +985,11 @@
    "name": "リザーブコーヒープレス",
    "seen_at": "2026-12-29"
   },
+  "4524785613782": {
+   "category_code": "food",
+   "name": "トルタ トローネ ミエーレ",
+   "seen_at": "2026-12-31"
+  },
   "4524785614017": {
    "category_code": "beverage",
    "name": "ティバーナ™ 石臼抹茶 マティーニ（スピリットフリー）",
@@ -876,6 +999,26 @@
    "category_code": "beverage",
    "name": "ティバーナ™ 石臼抹茶 マティーニ",
    "seen_at": "2026-12-30"
+  },
+  "4524785614468": {
+   "category_code": "food",
+   "name": "生ハム&モッツァレラチーズ サラダラップ",
+   "seen_at": "2026-12-31"
+  },
+  "4524785614475": {
+   "category_code": "food",
+   "name": "アーモンドフロランタン",
+   "seen_at": "2026-12-31"
+  },
+  "4524785625891": {
+   "category_code": "food",
+   "name": "ヨーグルト&バナナグラノーラ",
+   "seen_at": "2026-12-31"
+  },
+  "4524785625907": {
+   "category_code": "food",
+   "name": "アサイーベリー ヨーグルト&グラノーラ",
+   "seen_at": "2026-12-31"
   },
   "4524785632219": {
    "category_code": "beverage",
@@ -892,6 +1035,21 @@
    "name": "ロゼ ド ヨイチ キュベ ガストロノミック シンフォニー ライムエード",
    "seen_at": "2026-12-30"
   },
+  "4524785633247": {
+   "category_code": "food",
+   "name": "2種のクッキー アソートセット",
+   "seen_at": "2026-12-31"
+  },
+  "4524785633254": {
+   "category_code": "food",
+   "name": "クッキー&バウムクーヘン アソートセット",
+   "seen_at": "2026-12-31"
+  },
+  "4524785633261": {
+   "category_code": "food",
+   "name": "クッキー&フロランタン アソートセット",
+   "seen_at": "2026-12-31"
+  },
   "4524785633544": {
    "category_code": "beverage",
    "name": "キッズ ミルク クリーム フラペチーノ®",
@@ -905,7 +1063,7 @@
   "4524785633568": {
    "category_code": "beverage",
    "name": "ディカフェ バニラ ラテ",
-   "seen_at": "2026-12-28"
+   "seen_at": "2026-12-31"
   },
   "4524785637641": {
    "category_code": "food",
@@ -922,6 +1080,11 @@
    "name": "シュガードーナツ",
    "seen_at": "2026-12-30"
   },
+  "4524785637740": {
+   "category_code": "food",
+   "name": "トルタ ディ バナナ",
+   "seen_at": "2026-12-31"
+  },
   "4524785639355": {
    "category_code": "food",
    "name": "キャラメル オールドファッションドーナツ",
@@ -937,6 +1100,11 @@
    "name": "ベーコンとほうれん草のキッシュ",
    "seen_at": "2026-12-30"
   },
+  "4524785643000": {
+   "category_code": "food",
+   "name": "キャラメルワッフル",
+   "seen_at": "2026-12-31"
+  },
   "4524785644793": {
    "category_code": "food",
    "name": "チョコレートチャンクスコーン",
@@ -946,6 +1114,11 @@
    "category_code": "food",
    "name": "アールグレイストロベリーシフォンケーキ",
    "seen_at": "2026-12-30"
+  },
+  "4524785648470": {
+   "category_code": "food",
+   "name": "トルタ アールグレイ",
+   "seen_at": "2026-12-31"
   },
   "4524785648555": {
    "category_code": "food",
@@ -1037,6 +1210,11 @@
    "name": "アールグレイストロベリースコーン",
    "seen_at": "2026-12-30"
   },
+  "4524785652897": {
+   "category_code": "food",
+   "name": "コルネッティ ストロベリー&ラズベリー",
+   "seen_at": "2026-12-31"
+  },
   "4524785652910": {
    "category_code": "beverage",
    "name": "スターバックス リザーブ® コーヒー & エスプレッソクリーム フラペチーノ®",
@@ -1112,6 +1290,11 @@
    "name": "ピスタチオ ストロベリー ジュエル ラテ",
    "seen_at": "2026-12-29"
   },
+  "4524785658349": {
+   "category_code": "food",
+   "name": "沖縄 かめーかめーラップサンド ジャークチキン",
+   "seen_at": "2026-12-31"
+  },
   "4524785658578": {
    "category_code": "food",
    "name": "北海道産あずきのあんバター ほうじ茶スコーンサンド",
@@ -1132,20 +1315,35 @@
    "name": "抹茶ホワイトチョコレートパウンドケーキ",
    "seen_at": "2026-12-30"
   },
+  "4524785658622": {
+   "category_code": "food",
+   "name": "沖縄 かめーかめーサンド BBQチキン",
+   "seen_at": "2026-12-31"
+  },
+  "4524785658639": {
+   "category_code": "food",
+   "name": "沖縄 かめーかめーサンド BLT",
+   "seen_at": "2026-12-31"
+  },
   "4524785658646": {
    "category_code": "food",
    "name": "ハーブソーセージ スターバックス バゲットサンド",
    "seen_at": "2026-12-30"
   },
+  "4524785658660": {
+   "category_code": "food",
+   "name": "コーヒーの米粉カステラ",
+   "seen_at": "2026-12-31"
+  },
   "4524785660991": {
    "category_code": "beverage",
    "name": "深煎り焙煎 ほうじ茶 フラペチーノ®",
-   "seen_at": "2026-12-28"
+   "seen_at": "2026-12-31"
   },
   "4524785661004": {
    "category_code": "beverage",
    "name": "濃いくち 抹茶 クリーミー フラペチーノ®",
-   "seen_at": "2026-12-28"
+   "seen_at": "2026-12-31"
   },
   "4524785661011": {
    "category_code": "beverage",
@@ -1161,6 +1359,16 @@
    "category_code": "beverage",
    "name": "ラ クレーム ショコラ",
    "seen_at": "2026-12-29"
+  },
+  "4524785661837": {
+   "category_code": "food",
+   "name": "根菜チキン サラダラップ",
+   "seen_at": "2026-12-31"
+  },
+  "4524785661844": {
+   "category_code": "food",
+   "name": "ハム&チーズ 石窯カンパーニュサンド",
+   "seen_at": "2026-12-31"
   },
   "4524785661851": {
    "category_code": "food",

@@ -1,0 +1,73 @@
+{
+ "chain": "starbucks",
+ "product_id": "4524785611504",
+ "name": "バウムクーヘン",
+ "category": "パッケージフード",
+ "price": 235,
+ "price_max": null,
+ "price_note": "公式サイトのメニュー一覧の表示(税込)。サイズや店内飲食・持ち帰りで異なります",
+ "price_variants": null,
+ "launch_date": null,
+ "launch_date_source": null,
+ "news_title": null,
+ "news_url": null,
+ "news_date": null,
+ "listed_at": null,
+ "planned_end_text": null,
+ "nutrition": {
+  "kcal": 207,
+  "protein_g": 3.2,
+  "fat_g": 13.1,
+  "carbs_g": 19.1,
+  "sugar_g": 18.8,
+  "fiber_g": 0.3,
+  "salt_g": 0.2,
+  "other": {
+   "飽和脂肪酸": "4.7g",
+   "トランス脂肪酸": "0.1g",
+   "ナトリウム": "70mg",
+   "カリウム": "38mg"
+  }
+ },
+ "nutrition_variants": null,
+ "nutrition_note": null,
+ "nutrition_source": {
+  "label": "スターバックス 栄養成分情報",
+  "url": "https://product.starbucks.co.jp/allergy/nutrient/"
+ },
+ "allergens": {
+  "contains": [
+   "卵",
+   "乳",
+   "小麦",
+   "大豆",
+   "りんご"
+  ],
+  "partial": []
+ },
+ "allergen_source": {
+  "label": "スターバックス アレルゲン情報",
+  "url": "https://product.starbucks.co.jp/allergy/allergen/"
+ },
+ "allergen_note": null,
+ "limited_kind": "定番",
+ "stores_note": "スターバックス コーヒー",
+ "official_url": "https://menu.starbucks.co.jp/4524785611504",
+ "first_seen_at": "2026-12-31T07:05:14+09:00",
+ "last_seen_at": "2026-12-31",
+ "status": "on_sale",
+ "ended_observed_at": null,
+ "missed_runs": 0,
+ "price_history": [
+  {
+   "date": "2026-12-31",
+   "price": 235
+  }
+ ],
+ "launch_search_runs": 0,
+ "source_list": [
+  "menu.starbucks.co.jp/api/v1/list?category_code=food",
+  "product.starbucks.co.jp/allergy/json/nutritions.json"
+ ],
+ "nutrition_label": null
+}
