@@ -17,7 +17,7 @@
  },
  "cursor": {
   "category": "beverage",
-  "start": 30
+  "start": 110
  },
  "items": {
   "3333333333003": {
@@ -63,22 +63,22 @@
   "4524785000674": {
    "category_code": "beverage",
    "name": "ココア",
-   "seen_at": "2026-12-29"
+   "seen_at": "2027-01-01"
   },
   "4524785000735": {
    "category_code": "beverage",
    "name": "ミルク",
-   "seen_at": "2026-12-29"
+   "seen_at": "2027-01-01"
   },
   "4524785000858": {
    "category_code": "beverage",
    "name": "キッズ ココア",
-   "seen_at": "2026-12-29"
+   "seen_at": "2027-01-01"
   },
   "4524785000865": {
    "category_code": "beverage",
    "name": "キッズ ミルク",
-   "seen_at": "2026-12-29"
+   "seen_at": "2027-01-01"
   },
   "4524785019232": {
    "category_code": "beverage",
@@ -88,7 +88,7 @@
   "4524785024748": {
    "category_code": "beverage",
    "name": "アイスティー(ブラック)",
-   "seen_at": "2026-12-28"
+   "seen_at": "2027-01-01"
   },
   "4524785033153": {
    "category_code": "beverage",
@@ -98,7 +98,7 @@
   "4524785034204": {
    "category_code": "beverage",
    "name": "チャイ ティー ラテ",
-   "seen_at": "2026-12-28"
+   "seen_at": "2027-01-01"
   },
   "4524785034532": {
    "category_code": "beverage",
@@ -108,7 +108,7 @@
   "4524785034938": {
    "category_code": "beverage",
    "name": "ホワイト チョコレート ミルク",
-   "seen_at": "2026-12-29"
+   "seen_at": "2027-01-01"
   },
   "4524785046856": {
    "category_code": "beverage",
@@ -128,7 +128,7 @@
   "4524785106499": {
    "category_code": "beverage",
    "name": "抹茶 ティー ラテ",
-   "seen_at": "2026-12-28"
+   "seen_at": "2027-01-01"
   },
   "4524785118751": {
    "category_code": "beverage",
@@ -163,42 +163,42 @@
   "4524785216334": {
    "category_code": "beverage",
    "name": "be juicy ! kids （オレンジミックス）",
-   "seen_at": "2026-12-29"
+   "seen_at": "2027-01-01"
   },
   "4524785216341": {
    "category_code": "beverage",
    "name": "be juicy ! kids （アップルミックス）",
-   "seen_at": "2026-12-29"
+   "seen_at": "2027-01-01"
   },
   "4524785304970": {
    "category_code": "beverage",
    "name": "イングリッシュ ブレックファスト ティー ラテ",
-   "seen_at": "2026-12-28"
+   "seen_at": "2027-01-01"
   },
   "4524785305328": {
    "category_code": "beverage",
    "name": "イングリッシュ ブレックファスト",
-   "seen_at": "2026-12-28"
+   "seen_at": "2027-01-01"
   },
   "4524785305465": {
    "category_code": "beverage",
    "name": "カモミール ティー ラテ",
-   "seen_at": "2026-12-28"
+   "seen_at": "2027-01-01"
   },
   "4524785305571": {
    "category_code": "beverage",
    "name": "カモミール",
-   "seen_at": "2026-12-28"
+   "seen_at": "2027-01-01"
   },
   "4524785309104": {
    "category_code": "beverage",
    "name": "ユースベリー®",
-   "seen_at": "2026-12-28"
+   "seen_at": "2027-01-01"
   },
   "4524785324671": {
    "category_code": "beverage",
    "name": "クランチー アーモンド チョコレート フラペチーノ®",
-   "seen_at": "2026-12-28"
+   "seen_at": "2027-01-01"
   },
   "4524785324732": {
    "category_code": "beverage",
@@ -213,7 +213,7 @@
   "4524785333109": {
    "category_code": "beverage",
    "name": "シーズナル コーヒー",
-   "seen_at": "2026-12-29"
+   "seen_at": "2027-01-01"
   },
   "4524785333253": {
    "category_code": "beverage",
@@ -223,7 +223,7 @@
   "4524785343993": {
    "category_code": "beverage",
    "name": "ジョイフルメドレー ティー ラテ",
-   "seen_at": "2026-12-28"
+   "seen_at": "2027-01-01"
   },
   "4524785344143": {
    "category_code": "beverage",
@@ -233,12 +233,12 @@
   "4524785348035": {
    "category_code": "beverage",
    "name": "ジョイフルメドレー ティー",
-   "seen_at": "2026-12-28"
+   "seen_at": "2027-01-01"
   },
   "4524785349193": {
    "category_code": "beverage",
    "name": "アイスティー(パッション)",
-   "seen_at": "2026-12-28"
+   "seen_at": "2027-01-01"
   },
   "4524785352636": {
    "category_code": "beverage",
@@ -258,7 +258,7 @@
   "4524785357174": {
    "category_code": "beverage",
    "name": "コールドブリュー コーヒー",
-   "seen_at": "2026-12-29"
+   "seen_at": "2027-01-01"
   },
   "4524785368668": {
    "category_code": "beverage",
@@ -428,42 +428,42 @@
   "4524785445499": {
    "category_code": "beverage",
    "name": "ゆず & シトラス ラベンダー セージ ティー",
-   "seen_at": "2026-12-28"
+   "seen_at": "2027-01-01"
   },
   "4524785445529": {
    "category_code": "beverage",
    "name": "ストロベリー & パッション ティー",
-   "seen_at": "2026-12-28"
+   "seen_at": "2027-01-01"
   },
   "4524785445543": {
    "category_code": "beverage",
    "name": "ゆず & シトラス ラベンダー セージ ティー フラペチーノ®",
-   "seen_at": "2026-12-28"
+   "seen_at": "2027-01-01"
   },
   "4524785445550": {
    "category_code": "beverage",
    "name": "ストロベリー & パッション ティー フラペチーノ®",
-   "seen_at": "2026-12-28"
+   "seen_at": "2027-01-01"
   },
   "4524785445581": {
    "category_code": "beverage",
    "name": "和三蜜 抹茶 フラペチーノ®",
-   "seen_at": "2026-12-28"
+   "seen_at": "2027-01-01"
   },
   "4524785445598": {
    "category_code": "beverage",
    "name": "和三蜜 ほうじ茶 フラペチーノ®",
-   "seen_at": "2026-12-28"
+   "seen_at": "2027-01-01"
   },
   "4524785445611": {
    "category_code": "beverage",
    "name": "和三蜜 ほうじ茶 ティー ラテ",
-   "seen_at": "2026-12-28"
+   "seen_at": "2027-01-01"
   },
   "4524785445628": {
    "category_code": "beverage",
    "name": "和三蜜 抹茶 ティー ラテ",
-   "seen_at": "2026-12-28"
+   "seen_at": "2027-01-01"
   },
   "4524785448629": {
    "category_code": "beverage",
@@ -493,7 +493,7 @@
   "4524785461154": {
    "category_code": "beverage",
    "name": "ゆず シトラス & ティー",
-   "seen_at": "2026-12-28"
+   "seen_at": "2027-01-01"
   },
   "4524785462946": {
    "category_code": "food",
@@ -503,7 +503,7 @@
   "4524785479791": {
    "category_code": "beverage",
    "name": "My フルーツ³ フラペチーノ® ストロベリー",
-   "seen_at": "2026-12-28"
+   "seen_at": "2027-01-01"
   },
   "4524785480452": {
    "category_code": "beverage",
@@ -528,7 +528,7 @@
   "4524785487345": {
    "category_code": "beverage",
    "name": "和三蜜 アーモンドミルク フラペチーノ®",
-   "seen_at": "2026-12-28"
+   "seen_at": "2027-01-01"
   },
   "4524785489431": {
    "category_code": "beverage",
@@ -553,12 +553,12 @@
   "4524785492820": {
    "category_code": "beverage",
    "name": "ゼンクラウド ウーロン ティー ラテ",
-   "seen_at": "2026-12-28"
+   "seen_at": "2027-01-01"
   },
   "4524785492868": {
    "category_code": "beverage",
    "name": "ゼンクラウド ウーロン",
-   "seen_at": "2026-12-28"
+   "seen_at": "2027-01-01"
   },
   "4524785497283": {
    "category_code": "beverage",
@@ -568,7 +568,7 @@
   "4524785498372": {
    "category_code": "beverage",
    "name": "ジャパニーズ チャイ ティー ラテ",
-   "seen_at": "2026-12-28"
+   "seen_at": "2027-01-01"
   },
   "4524785500983": {
    "category_code": "food",
@@ -583,7 +583,7 @@
   "4524785514447": {
    "category_code": "beverage",
    "name": "アイスピスタチオフォーム モカマキアート",
-   "seen_at": "2026-12-29"
+   "seen_at": "2027-01-01"
   },
   "4524785516540": {
    "category_code": "beverage",
@@ -608,12 +608,12 @@
   "4524785519381": {
    "category_code": "beverage",
    "name": "アイスティー(シトラス ラベンダー セージ)",
-   "seen_at": "2026-12-29"
+   "seen_at": "2027-01-01"
   },
   "4524785533394": {
    "category_code": "beverage",
    "name": "シトラス ラベンダー セージ",
-   "seen_at": "2026-12-29"
+   "seen_at": "2027-01-01"
   },
   "4524785540491": {
    "category_code": "beverage",
@@ -638,7 +638,7 @@
   "4524785543232": {
    "category_code": "beverage",
    "name": "アイス ティー(ピーチ トランクイリティ)",
-   "seen_at": "2026-12-29"
+   "seen_at": "2027-01-01"
   },
   "4524785548541": {
    "category_code": "beverage",
@@ -648,12 +648,12 @@
   "4524785550827": {
    "category_code": "beverage",
    "name": "ルイボス ティー ラテ",
-   "seen_at": "2026-12-28"
+   "seen_at": "2027-01-01"
   },
   "4524785550834": {
    "category_code": "beverage",
    "name": "ルワンダ ブラック ティー",
-   "seen_at": "2026-12-29"
+   "seen_at": "2027-01-01"
   },
   "4524785553415": {
    "category_code": "food",
@@ -673,12 +673,12 @@
   "4524785557185": {
    "category_code": "beverage",
    "name": "ほうじ茶 & クラシックティー ラテ",
-   "seen_at": "2026-12-28"
+   "seen_at": "2027-01-01"
   },
   "4524785557222": {
    "category_code": "beverage",
    "name": "ジョイフルメドレー フルリーフ",
-   "seen_at": "2026-12-29"
+   "seen_at": "2027-01-01"
   },
   "4524785557628": {
    "category_code": "food",
@@ -693,7 +693,7 @@
   "4524785558472": {
    "category_code": "beverage",
    "name": "ピーチ トランクイリティ",
-   "seen_at": "2026-12-29"
+   "seen_at": "2027-01-01"
   },
   "4524785560185": {
    "category_code": "beverage",
@@ -728,12 +728,12 @@
   "4524785578371": {
    "category_code": "beverage",
    "name": "シトラス ラベンダー セージ",
-   "seen_at": "2026-12-29"
+   "seen_at": "2027-01-01"
   },
   "4524785579200": {
    "category_code": "beverage",
    "name": "キッズ チョコレート フラペチーノ®",
-   "seen_at": "2026-12-28"
+   "seen_at": "2027-01-01"
   },
   "4524785580541": {
    "category_code": "beverage",
@@ -768,27 +768,27 @@
   "4524785585836": {
    "category_code": "beverage",
    "name": "My フルーツ³ フラペチーノ® バナナマンゴー&アサイーベリー",
-   "seen_at": "2026-12-28"
+   "seen_at": "2027-01-01"
   },
   "4524785589575": {
    "category_code": "beverage",
    "name": "ピーチ トランクイリティ",
-   "seen_at": "2026-12-29"
+   "seen_at": "2027-01-01"
   },
   "4524785591776": {
    "category_code": "beverage",
    "name": "GINZA 石臼抹茶 フラペチーノ®",
-   "seen_at": "2026-12-28"
+   "seen_at": "2027-01-01"
   },
   "4524785591783": {
    "category_code": "beverage",
    "name": "GINZA 石臼抹茶 ティーラテ",
-   "seen_at": "2026-12-28"
+   "seen_at": "2027-01-01"
   },
   "4524785591806": {
    "category_code": "beverage",
    "name": "GINZA 石臼抹茶 ムース ティー & ストロベリー",
-   "seen_at": "2026-12-29"
+   "seen_at": "2027-01-01"
   },
   "4524785593626": {
    "category_code": "beverage",
@@ -798,22 +798,22 @@
   "4524785594845": {
    "category_code": "beverage",
    "name": "アールグレイ ブーケ ディライト ティー ラテ",
-   "seen_at": "2026-12-28"
+   "seen_at": "2027-01-01"
   },
   "4524785594869": {
    "category_code": "beverage",
    "name": "アールグレイ ブーケ ディライト",
-   "seen_at": "2026-12-29"
+   "seen_at": "2027-01-01"
   },
   "4524785594876": {
    "category_code": "beverage",
    "name": "アイスティー(アールグレイ ブーケ ディライト)",
-   "seen_at": "2026-12-28"
+   "seen_at": "2027-01-01"
   },
   "4524785594883": {
    "category_code": "beverage",
    "name": "アールグレイ ブーケ ディライト",
-   "seen_at": "2026-12-29"
+   "seen_at": "2027-01-01"
   },
   "4524785597891": {
    "category_code": "beverage",
@@ -828,7 +828,7 @@
   "4524785600546": {
    "category_code": "beverage",
    "name": "アールグレイ ブーケ & ティー ラテ",
-   "seen_at": "2026-12-28"
+   "seen_at": "2027-01-01"
   },
   "4524785603288": {
    "category_code": "food",
@@ -868,17 +868,17 @@
   "4524785608405": {
    "category_code": "beverage",
    "name": "クラシック ダブル トール ラテ",
-   "seen_at": "2026-12-29"
+   "seen_at": "2027-01-01"
   },
   "4524785608429": {
    "category_code": "beverage",
    "name": "ストロベリー ラベンダー ラテ",
-   "seen_at": "2026-12-29"
+   "seen_at": "2027-01-01"
   },
   "4524785608443": {
    "category_code": "beverage",
    "name": "ショートブレッド ラテ",
-   "seen_at": "2026-12-29"
+   "seen_at": "2027-01-01"
   },
   "4524785608467": {
    "category_code": "beverage",
@@ -888,12 +888,12 @@
   "4524785608504": {
    "category_code": "beverage",
    "name": "スターバックス リザーブ® スイート ミルクコーヒー",
-   "seen_at": "2026-12-29"
+   "seen_at": "2027-01-01"
   },
   "4524785608559": {
    "category_code": "beverage",
    "name": "トゥデイズ コーヒー",
-   "seen_at": "2026-12-29"
+   "seen_at": "2027-01-01"
   },
   "4524785608597": {
    "category_code": "beverage",
@@ -978,12 +978,12 @@
   "4524785611986": {
    "category_code": "beverage",
    "name": "BBTEA by FRAGMENT",
-   "seen_at": "2026-12-29"
+   "seen_at": "2027-01-01"
   },
   "4524785612846": {
    "category_code": "beverage",
    "name": "リザーブコーヒープレス",
-   "seen_at": "2026-12-29"
+   "seen_at": "2027-01-01"
   },
   "4524785613782": {
    "category_code": "food",
@@ -1023,7 +1023,7 @@
   "4524785632219": {
    "category_code": "beverage",
    "name": "My フルーツ³ フラペチーノ® 完熟白桃",
-   "seen_at": "2026-12-28"
+   "seen_at": "2027-01-01"
   },
   "4524785632592": {
    "category_code": "beverage",
@@ -1053,12 +1053,12 @@
   "4524785633544": {
    "category_code": "beverage",
    "name": "キッズ ミルク クリーム フラペチーノ®",
-   "seen_at": "2026-12-28"
+   "seen_at": "2027-01-01"
   },
   "4524785633551": {
    "category_code": "beverage",
    "name": "キッズ ストロベリー フラペチーノ®",
-   "seen_at": "2026-12-28"
+   "seen_at": "2027-01-01"
   },
   "4524785633568": {
    "category_code": "beverage",
@@ -1158,27 +1158,27 @@
   "4524785648838": {
    "category_code": "beverage",
    "name": "群馬 やっぱし赤城山なんさ ストロベリー ヨーグルト フラペチーノ®",
-   "seen_at": "2026-12-28"
+   "seen_at": "2027-01-01"
   },
   "4524785648845": {
    "category_code": "beverage",
    "name": "群馬 やっぱし榛名山なんさ キウイ ヨーグルト フラペチーノ®",
-   "seen_at": "2026-12-28"
+   "seen_at": "2027-01-01"
   },
   "4524785648852": {
    "category_code": "beverage",
    "name": "群馬 やっぱし妙義山なんさ パイン ヨーグルト フラペチーノ®",
-   "seen_at": "2026-12-28"
+   "seen_at": "2027-01-01"
   },
   "4524785648869": {
    "category_code": "beverage",
    "name": "沖縄 まーさん黒糖 フローズン ミルクコーヒー",
-   "seen_at": "2026-12-28"
+   "seen_at": "2027-01-01"
   },
   "4524785648890": {
    "category_code": "beverage",
    "name": "沖縄 まーさん黒糖 アイスミルクティー",
-   "seen_at": "2026-12-28"
+   "seen_at": "2027-01-01"
   },
   "4524785649538": {
    "category_code": "food",
@@ -1188,17 +1188,17 @@
   "4524785651241": {
    "category_code": "beverage",
    "name": "アッサム クラシック",
-   "seen_at": "2026-12-29"
+   "seen_at": "2027-01-01"
   },
   "4524785651258": {
    "category_code": "beverage",
    "name": "アイスティー(アッサム クラシック)",
-   "seen_at": "2026-12-28"
+   "seen_at": "2027-01-01"
   },
   "4524785651265": {
    "category_code": "beverage",
    "name": "アッサム クラシック ティーラテ",
-   "seen_at": "2026-12-28"
+   "seen_at": "2027-01-01"
   },
   "4524785651937": {
    "category_code": "food",
@@ -1258,22 +1258,22 @@
   "4524785657298": {
    "category_code": "beverage",
    "name": "ジョイフルメドレー フルーツ シェイクン ティー",
-   "seen_at": "2026-12-28"
+   "seen_at": "2027-01-01"
   },
   "4524785657304": {
    "category_code": "beverage",
    "name": "ジョイフルメドレー アプリコット ムース ティー ラテ",
-   "seen_at": "2026-12-28"
+   "seen_at": "2027-01-01"
   },
   "4524785657311": {
    "category_code": "beverage",
    "name": "ジョイフルメドレー ティージェリー フラペチーノ®",
-   "seen_at": "2026-12-28"
+   "seen_at": "2027-01-01"
   },
   "4524785657328": {
    "category_code": "beverage",
    "name": "ポテト スープチーノ®",
-   "seen_at": "2026-12-29"
+   "seen_at": "2027-01-01"
   },
   "4524785657922": {
    "category_code": "food",
@@ -1348,12 +1348,12 @@
   "4524785661011": {
    "category_code": "beverage",
    "name": "深煎り焙煎 ほうじ茶 ラテ",
-   "seen_at": "2026-12-28"
+   "seen_at": "2027-01-01"
   },
   "4524785661028": {
    "category_code": "beverage",
    "name": "濃いくち 抹茶 クリーミー ラテ",
-   "seen_at": "2026-12-28"
+   "seen_at": "2027-01-01"
   },
   "4524785661356": {
    "category_code": "beverage",

@@ -1,0 +1,71 @@
+{
+ "chain": "starbucks",
+ "product_id": "4524785633544",
+ "name": "キッズ ミルク クリーム フラペチーノ®",
+ "category": "キッズ ビバレッジ",
+ "price": 460,
+ "price_max": null,
+ "price_note": "公式サイトのメニュー一覧の表示(税込)。サイズや店内飲食・持ち帰りで異なります",
+ "price_variants": null,
+ "launch_date": null,
+ "launch_date_source": null,
+ "news_title": null,
+ "news_url": null,
+ "news_date": null,
+ "listed_at": null,
+ "planned_end_text": null,
+ "nutrition": {
+  "kcal": 211,
+  "protein_g": 3.4,
+  "fat_g": 10.7,
+  "carbs_g": 25.3,
+  "sugar_g": 25.2,
+  "fiber_g": 0.1,
+  "salt_g": 0.44,
+  "other": {
+   "飽和脂肪酸": "6.6g",
+   "トランス脂肪酸": "0.15g",
+   "ナトリウム": "167mg",
+   "カリウム": "177mg",
+   "カフェイン": "0mg"
+  }
+ },
+ "nutrition_variants": null,
+ "nutrition_note": "ミルクは標準(ミルク変更なし。ミルクを使わない商品はそのまま)の値です。ミルクの変更やカスタマイズで変わります。詳しくは公式サイトでご確認ください",
+ "nutrition_source": {
+  "label": "スターバックス 栄養成分情報",
+  "url": "https://product.starbucks.co.jp/allergy/nutrient/"
+ },
+ "allergens": {
+  "contains": [
+   "乳",
+   "大豆"
+  ],
+  "partial": []
+ },
+ "allergen_source": {
+  "label": "スターバックス アレルゲン情報",
+  "url": "https://product.starbucks.co.jp/allergy/allergen/"
+ },
+ "allergen_note": "ミルクは標準(ミルク変更なし)の場合の情報です",
+ "limited_kind": "定番",
+ "stores_note": "スターバックス コーヒー(一部店舗のみ)",
+ "official_url": "https://menu.starbucks.co.jp/4524785633544",
+ "first_seen_at": "2027-01-01T07:05:12+09:00",
+ "last_seen_at": "2027-01-01",
+ "status": "on_sale",
+ "ended_observed_at": null,
+ "missed_runs": 0,
+ "price_history": [
+  {
+   "date": "2027-01-01",
+   "price": 460
+  }
+ ],
+ "launch_search_runs": 0,
+ "source_list": [
+  "menu.starbucks.co.jp/api/v1/list?category_code=beverage",
+  "product.starbucks.co.jp/allergy/json/nutritions.json"
+ ],
+ "nutrition_label": "Short"
+}

@@ -1,19 +1,19 @@
 {
   "version": 1,
   "site": "cafe",
-  "generated_at": "2026-12-31T07:11:10+09:00",
+  "generated_at": "2027-01-01T07:09:30+09:00",
   "period": {
-    "start": "2026-12-24",
-    "end": "2026-12-30"
+    "start": "2026-12-25",
+    "end": "2026-12-31"
   },
   "items": [
     {
       "rank": 1,
-      "path": "/items/tullys-drink-coffee-caramael_vienna_coffee.html"
+      "path": "/items/starbucks-4524785661011.html"
     },
     {
       "rank": 2,
-      "path": "/items/starbucks-4524785661011.html"
+      "path": "/items/tullys-drink-coffee-caramael_vienna_coffee.html"
     },
     {
       "rank": 3,
@@ -25,11 +25,11 @@
     },
     {
       "rank": 5,
-      "path": "/items/starbucks-4524785660991.html"
+      "path": "/items/starbucks-4524785658585.html"
     },
     {
       "rank": 6,
-      "path": "/items/starbucks-4524785658585.html"
+      "path": "/items/starbucks-4524785660991.html"
     },
     {
       "rank": 7,
@@ -41,27 +41,27 @@
     },
     {
       "rank": 9,
-      "path": "/items/starbucks-4524785641877.html"
-    },
-    {
-      "rank": 10,
-      "path": "/items/starbucks-4524785658608.html"
-    },
-    {
-      "rank": 11,
       "path": "/items/tullys-drink-tea-ginger_honey_lemonade_tea.html"
     },
     {
+      "rank": 10,
+      "path": "/items/starbucks-4524785641877.html"
+    },
+    {
+      "rank": 11,
+      "path": "/items/starbucks-4524785658608.html"
+    },
+    {
       "rank": 12,
-      "path": "/items/tullys-drink-tea-2tiramisu_royal_milk_tea.html"
+      "path": "/items/tullys-drink-tea-27apple_ginger_tea.html"
     },
     {
       "rank": 13,
-      "path": "/items/komeda-10477.html"
+      "path": "/items/komeda-10061.html"
     },
     {
       "rank": 14,
-      "path": "/items/starbucks-4524785654648.html"
+      "path": "/items/komeda-10477.html"
     },
     {
       "rank": 15,
@@ -73,19 +73,19 @@
     },
     {
       "rank": 17,
-      "path": "/items/tullys-drink-tea-26h_cabernet_sauvignon_fruit_tea.html"
+      "path": "/items/tullys-drink-tea-2tiramisu_royal_milk_tea.html"
     },
     {
       "rank": 18,
-      "path": "/items/doutor-20261201161915.html"
-    },
-    {
-      "rank": 19,
       "path": "/items/excelsior-20241125152451.html"
     },
     {
-      "rank": 20,
+      "rank": 19,
       "path": "/items/komeda-10014.html"
+    },
+    {
+      "rank": 20,
+      "path": "/items/komeda-10017.html"
     }
   ]
 }

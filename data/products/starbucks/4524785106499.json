@@ -1,0 +1,148 @@
+{
+ "chain": "starbucks",
+ "product_id": "4524785106499",
+ "name": "抹茶 ティー ラテ",
+ "category": "ティー | TEAVANA™",
+ "price": 525,
+ "price_max": 675,
+ "price_note": "公式サイトのメニュー一覧の表示(税込)。サイズや店内飲食・持ち帰りで異なります",
+ "price_variants": null,
+ "launch_date": null,
+ "launch_date_source": null,
+ "news_title": null,
+ "news_url": null,
+ "news_date": null,
+ "listed_at": null,
+ "planned_end_text": null,
+ "nutrition": {
+  "kcal": 231,
+  "protein_g": 6.5,
+  "fat_g": 7.4,
+  "carbs_g": 34.9,
+  "sugar_g": 34.1,
+  "fiber_g": 0.8,
+  "salt_g": 0.17,
+  "other": {
+   "飽和脂肪酸": "4.2g",
+   "トランス脂肪酸": "0.17g",
+   "ナトリウム": "68mg",
+   "カリウム": "332mg",
+   "カフェイン": "56mg"
+  }
+ },
+ "nutrition_variants": [
+  {
+   "label": "Short",
+   "nutrition": {
+    "kcal": 172,
+    "protein_g": 4.6,
+    "fat_g": 5.1,
+    "carbs_g": 27.1,
+    "sugar_g": 26.3,
+    "fiber_g": 0.8,
+    "salt_g": 0.12,
+    "other": {
+     "飽和脂肪酸": "2.9g",
+     "トランス脂肪酸": "0.12g",
+     "ナトリウム": "47mg",
+     "カリウム": "241mg",
+     "カフェイン": "56mg"
+    }
+   }
+  },
+  {
+   "label": "Tall",
+   "nutrition": {
+    "kcal": 231,
+    "protein_g": 6.5,
+    "fat_g": 7.4,
+    "carbs_g": 34.9,
+    "sugar_g": 34.1,
+    "fiber_g": 0.8,
+    "salt_g": 0.17,
+    "other": {
+     "飽和脂肪酸": "4.2g",
+     "トランス脂肪酸": "0.17g",
+     "ナトリウム": "68mg",
+     "カリウム": "332mg",
+     "カフェイン": "56mg"
+    }
+   }
+  },
+  {
+   "label": "Grande",
+   "nutrition": {
+    "kcal": 323,
+    "protein_g": 8.6,
+    "fat_g": 9.7,
+    "carbs_g": 50.7,
+    "sugar_g": 49.6,
+    "fiber_g": 1.2,
+    "salt_g": 0.23,
+    "other": {
+     "飽和脂肪酸": "5.6g",
+     "トランス脂肪酸": "0.23g",
+     "ナトリウム": "90mg",
+     "カリウム": "444mg",
+     "カフェイン": "84mg"
+    }
+   }
+  },
+  {
+   "label": "Venti",
+   "nutrition": {
+    "kcal": 422,
+    "protein_g": 11.0,
+    "fat_g": 12.5,
+    "carbs_g": 67.1,
+    "sugar_g": 65.5,
+    "fiber_g": 1.6,
+    "salt_g": 0.29,
+    "other": {
+     "飽和脂肪酸": "7.1g",
+     "トランス脂肪酸": "0.29g",
+     "ナトリウム": "116mg",
+     "カリウム": "573mg",
+     "カフェイン": "112mg"
+    }
+   }
+  }
+ ],
+ "nutrition_note": "ミルクは標準(ミルク変更なし。ミルクを使わない商品はそのまま)の値です。ミルクの変更やカスタマイズで変わります。詳しくは公式サイトでご確認ください",
+ "nutrition_source": {
+  "label": "スターバックス 栄養成分情報",
+  "url": "https://product.starbucks.co.jp/allergy/nutrient/"
+ },
+ "allergens": {
+  "contains": [
+   "乳"
+  ],
+  "partial": []
+ },
+ "allergen_source": {
+  "label": "スターバックス アレルゲン情報",
+  "url": "https://product.starbucks.co.jp/allergy/allergen/"
+ },
+ "allergen_note": "ミルクは標準(ミルク変更なし)の場合の情報です",
+ "limited_kind": "定番",
+ "stores_note": "スターバックス コーヒー",
+ "official_url": "https://menu.starbucks.co.jp/4524785106499",
+ "first_seen_at": "2027-01-01T07:05:12+09:00",
+ "last_seen_at": "2027-01-01",
+ "status": "on_sale",
+ "ended_observed_at": null,
+ "missed_runs": 0,
+ "price_history": [
+  {
+   "date": "2027-01-01",
+   "price": 525,
+   "price_max": 675
+  }
+ ],
+ "launch_search_runs": 0,
+ "source_list": [
+  "menu.starbucks.co.jp/api/v1/list?category_code=beverage",
+  "product.starbucks.co.jp/allergy/json/nutritions.json"
+ ],
+ "nutrition_label": "Tall"
+}
