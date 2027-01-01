@@ -1,0 +1,52 @@
+{
+ "chain": "doutor",
+ "product_id": "20161108114019",
+ "name": "ホットサンド ツナチェダー",
+ "category": "ホットサンド",
+ "price": 450,
+ "price_max": null,
+ "price_note": null,
+ "price_variants": null,
+ "launch_date": null,
+ "launch_date_source": null,
+ "news_title": null,
+ "news_url": null,
+ "news_date": null,
+ "listed_at": null,
+ "planned_end_text": null,
+ "nutrition": null,
+ "nutrition_variants": null,
+ "nutrition_note": null,
+ "nutrition_source": {
+  "label": "ドトール アレルギー・栄養成分情報",
+  "url": "https://allergy.doutor.co.jp/allergy_check/doutor_coffee_shop/"
+ },
+ "allergens": null,
+ "allergen_source": {
+  "label": "ドトール アレルギー・栄養成分情報",
+  "url": "https://allergy.doutor.co.jp/allergy_check/doutor_coffee_shop/"
+ },
+ "allergen_note": null,
+ "limited_kind": "定番",
+ "stores_note": "店舗により取り扱いや価格が異なる場合があります",
+ "official_url": "https://www.doutor.co.jp/dcs/menu/detail/20161108114019.html",
+ "first_seen_at": "2027-01-02T07:06:51+09:00",
+ "last_seen_at": "2027-01-02",
+ "status": "on_sale",
+ "ended_observed_at": null,
+ "missed_runs": 0,
+ "price_history": [
+  {
+   "date": "2027-01-02",
+   "price": 450
+  }
+ ],
+ "launch_search_runs": 0,
+ "id_kind": "detail",
+ "source_list": [
+  "www.doutor.co.jp/dcs/menu/list/hotsandwich.html"
+ ],
+ "price_checked_at": "2027-01-02",
+ "price_from": false,
+ "detail_checked_at": "2027-01-02"
+}

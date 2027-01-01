@@ -1,0 +1,71 @@
+{
+ "chain": "tullys",
+ "product_id": "food-other-warm_vegetable_salad",
+ "name": "温野菜サラダ～バジルチーズ仕立て～",
+ "category": "その他（フード）",
+ "price": 280,
+ "price_max": 340,
+ "price_note": "税込。店内飲食・テイクアウトは同一価格(公式の表記)。店舗により異なる場合があります",
+ "price_variants": [
+  {
+   "label": "単品",
+   "price": 340
+  },
+  {
+   "label": "モーニングセットへの追加",
+   "price": 280
+  }
+ ],
+ "launch_date": null,
+ "launch_date_source": null,
+ "news_title": null,
+ "news_url": null,
+ "news_date": null,
+ "listed_at": null,
+ "planned_end_text": null,
+ "nutrition": {
+  "kcal": 89.0
+ },
+ "nutrition_variants": null,
+ "nutrition_note": "公式サイトの表示。HOT/COLD・サイズごとのエネルギー(kcal)のみ公表されています",
+ "nutrition_source": {
+  "label": "タリーズコーヒー 商品情報",
+  "url": "https://www.tullys.co.jp/menu/food/other/warm_vegetable_salad.html"
+ },
+ "allergens": {
+  "contains": [
+   "卵",
+   "乳"
+  ],
+  "partial": [],
+  "none_listed": false
+ },
+ "allergen_source": {
+  "label": "タリーズコーヒー 商品情報",
+  "url": "https://www.tullys.co.jp/menu/food/other/warm_vegetable_salad.html"
+ },
+ "allergen_note": "公式ページの「特定原材料 8品目」の表示です。「特定原材料に準ずるもの20品目」は公式サイトでご確認ください",
+ "limited_kind": "定番",
+ "stores_note": "店舗により取り扱いや価格が異なる場合があります",
+ "official_url": "https://www.tullys.co.jp/menu/food/other/warm_vegetable_salad.html",
+ "first_seen_at": "2027-01-02T07:05:54+09:00",
+ "last_seen_at": "2027-01-02",
+ "status": "on_sale",
+ "ended_observed_at": null,
+ "missed_runs": 0,
+ "price_history": [
+  {
+   "date": "2027-01-02",
+   "price": 280,
+   "price_max": 340
+  }
+ ],
+ "launch_search_runs": 0,
+ "source_list": [
+  "www.tullys.co.jp/menu/food/"
+ ],
+ "tullys_path": "/menu/food/other/warm_vegetable_salad.html",
+ "detail_checked_at": "2027-01-02",
+ "nutrition_label": "",
+ "price_checked_at": "2027-01-02"
+}

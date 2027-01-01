@@ -1,10 +1,10 @@
 {
   "version": 1,
   "site": "cafe",
-  "generated_at": "2027-01-01T07:09:30+09:00",
+  "generated_at": "2027-01-02T07:11:05+09:00",
   "period": {
-    "start": "2026-12-25",
-    "end": "2026-12-31"
+    "start": "2026-12-26",
+    "end": "2027-01-01"
   },
   "items": [
     {
@@ -21,15 +21,15 @@
     },
     {
       "rank": 4,
-      "path": "/items/starbucks-4524785661004.html"
+      "path": "/items/starbucks-4524785660991.html"
     },
     {
       "rank": 5,
-      "path": "/items/starbucks-4524785658585.html"
+      "path": "/items/starbucks-4524785661004.html"
     },
     {
       "rank": 6,
-      "path": "/items/starbucks-4524785660991.html"
+      "path": "/items/starbucks-4524785658585.html"
     },
     {
       "rank": 7,
@@ -41,15 +41,15 @@
     },
     {
       "rank": 9,
-      "path": "/items/tullys-drink-tea-ginger_honey_lemonade_tea.html"
+      "path": "/items/starbucks-4524785658608.html"
     },
     {
       "rank": 10,
-      "path": "/items/starbucks-4524785641877.html"
+      "path": "/items/tullys-drink-tea-ginger_honey_lemonade_tea.html"
     },
     {
       "rank": 11,
-      "path": "/items/starbucks-4524785658608.html"
+      "path": "/items/starbucks-4524785641877.html"
     },
     {
       "rank": 12,
@@ -57,35 +57,35 @@
     },
     {
       "rank": 13,
-      "path": "/items/komeda-10061.html"
-    },
-    {
-      "rank": 14,
       "path": "/items/komeda-10477.html"
     },
     {
+      "rank": 14,
+      "path": "/items/komeda-10002.html"
+    },
+    {
       "rank": 15,
-      "path": "/items/starbucks-4524785657922.html"
+      "path": "/items/komeda-10061.html"
     },
     {
       "rank": 16,
-      "path": "/items/starbucks-4524785658578.html"
+      "path": "/items/starbucks-4524785165816.html"
     },
     {
       "rank": 17,
-      "path": "/items/tullys-drink-tea-2tiramisu_royal_milk_tea.html"
+      "path": "/items/starbucks-4524785657922.html"
     },
     {
       "rank": 18,
-      "path": "/items/excelsior-20241125152451.html"
+      "path": "/items/starbucks-4524785658578.html"
     },
     {
       "rank": 19,
-      "path": "/items/komeda-10014.html"
+      "path": "/items/tullys-drink-tea-2tiramisu_royal_milk_tea.html"
     },
     {
       "rank": 20,
-      "path": "/items/komeda-10017.html"
+      "path": "/items/excelsior-20241125152451.html"
     }
   ]
 }
